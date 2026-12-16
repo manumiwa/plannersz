@@ -666,6 +666,19 @@ label.fld{display:block;font-weight:700;font-size:13px;color:var(--choc2);margin
 
 .sync-banner{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 14px;padding:10px 12px 10px 16px;border-radius:22px;border:2px solid var(--pink-line);background:var(--white);font-weight:600;font-size:14px;color:var(--choc)}
 .sync-banner span{flex:1 1 200px;min-width:0}
+
+/* menu lateral que pode ser escondido (celular e tablet) */
+.nav-close,.nav-open{display:none}
+@media(max-width:899px){
+  .nav-close{display:grid;place-items:center;width:100%;min-height:44px;margin:0 0 8px;padding:0;border:0;border-radius:14px;background:rgba(255,255,255,.1);color:var(--pink);cursor:pointer;flex:none}
+  .nav-close svg{width:22px;height:22px}
+  body.nav-off{padding-left:max(10px,env(safe-area-inset-left,0px))}
+  body.nav-off .topband{margin-left:calc(-1 * max(10px,env(safe-area-inset-left,0px)))}
+  body.nav-off .nav{display:none}
+  body.nav-off .toast{left:50%}
+  body.nav-off .nav-open{display:grid;position:fixed;left:max(10px,env(safe-area-inset-left,0px));top:calc(10px + env(safe-area-inset-top,0px));z-index:60;width:46px;height:46px;place-items:center;padding:0;border-radius:50%;border:2px solid var(--pink-line);background:var(--choc);color:var(--pink-soft);box-shadow:0 4px 12px rgba(58,33,20,.3);cursor:pointer}
+  body.nav-off .nav-open svg{width:22px;height:22px}
+}
 </style></head><body>
 <script>
 (() => {
@@ -3096,13 +3109,22 @@ function buildShell() {
   const hero = h('header', { class: 'hero' },
     h('img', { class: 'mascot-hero', src: MASCOT, alt: '' }),
     h('div', { class: 'hero-info', 'aria-hidden': 'true' }, h('div', null, ico('semana'), clockD), h('div', null, ico('hoje'), clockT)));
+  const svgIcon = d => { const sv = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); sv.setAttribute('viewBox', '0 0 24 24'); sv.setAttribute('aria-hidden', 'true'); sv.setAttribute('fill', 'none'); sv.setAttribute('stroke', 'currentColor'); sv.setAttribute('stroke-width', '2.4'); sv.setAttribute('stroke-linecap', 'round'); sv.setAttribute('stroke-linejoin', 'round'); const pth = document.createElementNS('http://www.w3.org/2000/svg', 'path'); pth.setAttribute('d', d); sv.append(pth); return sv; };
+  const setNav = off => {
+    document.body.classList.toggle('nav-off', off);
+    try { localStorage.setItem('pd_navoff', off ? '1' : '0'); } catch (e) { /* ignora */ }
+    const o = $('.nav-open'); if (o) o.setAttribute('aria-expanded', off ? 'false' : 'true');
+    const f = off ? o : $('.tab[aria-selected=true]'); if (f && f.focus) { try { f.focus({ preventScroll: true }); } catch (e) { /* ignora */ } }
+  };
   const nav = h('nav', { class: 'nav', 'aria-label': 'Seções do planner' },
+    h('button', { class: 'nav-close', type: 'button', 'aria-label': 'Esconder o menu', title: 'Esconder o menu', onclick: () => setNav(true) }, svgIcon('M15 5l-7 7 7 7')),
     h('div', { class: 'side-brand' }, h('small', null, 'Bem-vinda ao'), h('b', null, 'Planner')),
     h('div', { class: 'nav-in', role: 'tablist' }, TABS.map(([k, l]) =>
       h('button', { class: 'tab', type: 'button', role: 'tab', 'data-tab': k, 'aria-selected': 'false', 'aria-label': l, title: l, onclick: () => go(k) }, ico(k), l))),
     h('img', { class: 'mascot-side', src: MASCOT, alt: '' }));
   document.body.prepend(h('div', { class: 'topband' }), hero, app);
-  document.body.append(nav);
+  document.body.append(nav, h('button', { class: 'nav-open', type: 'button', 'aria-label': 'Mostrar o menu', title: 'Mostrar o menu', 'aria-expanded': 'true', onclick: () => setNav(false) }, svgIcon('M4 7h16M4 12h16M4 17h16')));
+  try { if (localStorage.getItem('pd_navoff') === '1') { document.body.classList.add('nav-off'); $('.nav-open').setAttribute('aria-expanded', 'false'); } } catch (e) { /* ignora */ }
 }
 
 (async function boot() {
