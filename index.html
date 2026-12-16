@@ -566,6 +566,33 @@ label.fld{display:block;font-weight:700;font-size:13px;color:var(--choc2);margin
 .pomo input[type=checkbox]{width:22px;height:22px;accent-color:var(--choc)}
 .pomo-pill{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:30;min-height:44px;padding:0 18px;border-radius:999px;border:2px solid var(--choc);background:var(--choc);color:var(--pink-soft);font-weight:700;font-variant-numeric:tabular-nums;cursor:pointer;box-shadow:0 6px 18px -8px rgba(58,33,20,.6)}
 @media(max-width:420px){.pomo-time{font-size:54px}}
+
+/* ===== só celulares (até 640px): mais espaço para o conteúdo. Computador e tablet não mudam ===== */
+@media(max-width:640px){
+  body{padding-left:calc(56px + 8px);padding-right:max(10px,env(safe-area-inset-right,0px))}
+  .topband{margin-left:-64px}
+  .nav{width:56px;padding:10px 4px calc(10px + env(safe-area-inset-bottom,0px)) max(4px,env(safe-area-inset-left,0px))}
+  .nav-in{gap:4px}
+  .tab{font-size:0;gap:0;min-height:50px;padding:0;border-radius:14px}
+  .tab svg{width:25px;height:25px}
+  .app{padding-block:10px 40px}
+  .brand h1{font-size:34px}
+  .brand{margin:2px 0}
+  .card{padding:16px 14px 18px;margin-bottom:14px;border-radius:22px}
+  .card h3,.day-title h3{font-size:25px}
+  .page-head h2{font-size:34px}
+  .add-row .input,.add-row .select,.add-row .time,.add-row .money{flex:1 1 100%;width:100%}
+  .add-row .btn{order:9;flex:1 1 100%}
+  .card .card-head{gap:6px 10px}
+  .wish-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .toast{left:calc(50% + 32px)}
+}
+@media(max-width:640px){
+  /* títulos de pasta/cartão não ficam espremidos pelos botões: botões descem para a linha de baixo */
+  .folder .fhead>h3,.card .card-head>h3,.card .card-head>div:first-child{flex:1 1 100%;min-width:0}
+  .folder .fhead .acts,.card .card-head>.row,.card .card-head>.btn{flex:1 1 100%}
+  .card .card-head>.btn{width:100%}
+}
 </style></head><body>
 <script>
 (() => {
@@ -2677,7 +2704,7 @@ function buildShell() {
   const nav = h('nav', { class: 'nav', 'aria-label': 'Seções do planner' },
     h('div', { class: 'side-brand' }, h('small', null, 'Bem-vinda ao'), h('b', null, 'Planner')),
     h('div', { class: 'nav-in', role: 'tablist' }, TABS.map(([k, l]) =>
-      h('button', { class: 'tab', type: 'button', role: 'tab', 'data-tab': k, 'aria-selected': 'false', onclick: () => go(k) }, ico(k), l))),
+      h('button', { class: 'tab', type: 'button', role: 'tab', 'data-tab': k, 'aria-selected': 'false', 'aria-label': l, title: l, onclick: () => go(k) }, ico(k), l))),
     h('img', { class: 'mascot-side', src: MASCOT, alt: '' }));
   document.body.prepend(h('div', { class: 'topband' }), hero, app);
   document.body.append(nav);
