@@ -546,6 +546,14 @@ label.fld{display:block;font-weight:700;font-size:13px;color:var(--choc2);margin
   .hero .mascot-hero{left:48px;right:auto;bottom:12px;height:126px}
 }
 @media(min-width:900px) and (max-width:1150px){.hero .mascot-hero{height:112px;left:36px}}
+
+/* banner: cor única (sem área clara atrás do desenho) e desenho menor */
+@media(min-width:900px){
+  .hero{background-image:radial-gradient(circle at 50% 50%,#f08fb0 1.1px,rgba(240,143,176,0) 1.9px);background-size:22.5px 22.5px;background-color:#f9c7da}
+  .hero::before{display:none}
+  .hero .mascot-hero{height:98px;left:56px;bottom:14px}
+}
+@media(min-width:900px) and (max-width:1150px){.hero .mascot-hero{height:88px}}
 </style></head><body>
 <script>
 (() => {
