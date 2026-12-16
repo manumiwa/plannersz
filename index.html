@@ -4,7 +4,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Allura&family=Dancing+Script:wght@600&family=Quicksand:wght@400;500;600;700&display=swap">
-<style>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script><style>
 /* Layout: uma coluna central em cartões, barra inferior rolável, folhas deslizantes (sheets) para formulários.
    Tema único choco-pink, travado em claro. */
 :root{
@@ -593,6 +593,79 @@ label.fld{display:block;font-weight:700;font-size:13px;color:var(--choc2);margin
   .folder .fhead .acts,.card .card-head>.row,.card .card-head>.btn{flex:1 1 100%}
   .card .card-head>.btn{width:100%}
 }
+
+/* paginação dos links */
+.pager{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px;margin:12px 0 6px}
+.pager-n{font-weight:700;color:var(--muted);font-size:14px}
+
+/* sincronização */
+.sync-box{margin:0 0 4px}
+.sync-h{margin:0;font-family:'Dancing Script',cursive;font-size:22px;color:var(--choc)}
+.sync-hr{border:0;border-top:2px dashed #f2bfd2;margin:16px 0}
+.sync-box .row{display:flex;flex-wrap:wrap;gap:8px}
+
+/* calendário do dia (vista semanal / mensal) */
+.day-strip{display:none}
+.cal{margin:6px 0 4px}
+.cal-head{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin-bottom:10px}
+.cal-pill{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 12px 0 8px;border-radius:999px;border:2px solid var(--pink-line);background:var(--white);cursor:pointer}
+.cal-pill:hover{background:var(--pink-bg)}
+.cal-pill .clover{width:30px;height:30px}
+.caret{width:0;height:0;border-left:6px solid transparent;border-right:6px solid transparent;border-top:8px solid var(--choc)}
+.cal-title{flex:1 1 140px;min-width:0;font-weight:700;font-size:19px;color:var(--choc);line-height:1.2}
+.cal-ctl{display:flex;align-items:center;gap:6px;margin-left:auto}
+.cal-segs{display:inline-flex;border:2px solid var(--pink-line);border-radius:999px;overflow:hidden;background:var(--white)}
+.cal-seg{min-width:44px;min-height:40px;border:0;background:transparent;font-weight:700;color:var(--choc2);cursor:pointer}
+.cal-seg[aria-pressed=true]{background:var(--choc);color:var(--pink-soft)}
+.cal-nav{width:44px;height:44px;border-radius:50%;border:2px solid var(--pink-line);background:var(--white);font-size:24px;line-height:1;color:var(--choc);cursor:pointer;display:grid;place-items:center;padding:0 0 3px}
+.cal-nav:hover{background:var(--pink-bg)}
+.cal-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px 0}
+.cal-dow{text-align:center;font-weight:700;font-size:14px;color:var(--choc);padding:2px 0 4px}
+.cal-dow.sat,.cal-day.sat .cal-num{color:#9b6a86}
+.cal-dow.sun,.cal-day.sun .cal-num{color:var(--rose)}
+.cal-day{display:flex;flex-direction:column;align-items:center;gap:2px;min-height:44px;padding:4px 0 6px;border:0;background:transparent;cursor:pointer;border-radius:14px;min-width:0}
+.cal-day:hover{background:var(--pink-bg)}
+.clover{width:44px;height:44px;max-width:100%;display:block}
+.clover-n{font-size:15px;font-weight:700;font-family:inherit}
+.cal-num{min-width:28px;height:28px;padding:0 4px;border-radius:999px;display:grid;place-items:center;font-weight:600;font-size:16px;color:var(--ink)}
+.cal-day.today .cal-num{box-shadow:inset 0 0 0 2px var(--rose)}
+.cal-day.sel .cal-num{background:var(--choc);color:#fff;box-shadow:none}
+.cal-day:focus-visible,.cal-pill:focus-visible,.cal-seg:focus-visible,.cal-nav:focus-visible{outline:3px solid rgba(217,98,143,.45);outline-offset:2px}
+.tf-list{display:flex;flex-direction:column;gap:6px}
+.tf-row{display:flex;align-items:center;gap:12px;min-height:48px;padding:6px 14px;border-radius:16px;border:2px solid var(--pink-line);background:var(--white);font-weight:600;text-align:left;cursor:pointer}
+.tf-row .clover{width:28px;height:28px}
+.tf-row .cdot{width:16px;height:16px;margin:0 6px}
+.tf-row[aria-pressed=true]{background:var(--choc);border-color:var(--choc);color:var(--pink-soft)}
+@media (max-width:640px){
+  .cal-title{font-size:17px;flex-basis:100%;order:3}
+  .cal-pill{order:1}.cal-ctl{order:2}
+  .clover{width:38px;height:38px}
+  .cal-num{font-size:15px}
+  .cal{margin-left:-10px;margin-right:-10px}
+  .cal-head{padding:0 10px}
+}
+
+.cal-title{text-transform:none;letter-spacing:0}
+.cal-seg{min-height:44px}
+.cal-day[aria-pressed=true],.cal-day[aria-pressed=true]:hover{background:transparent;color:inherit;border:0;box-shadow:none}
+.cal-day[aria-pressed=true] .clover{filter:drop-shadow(0 0 0 transparent)}
+.cal-day.sel .clover{transform:scale(1.06)}
+@media (max-width:640px){.cal{margin-left:-12px;margin-right:-12px}.cal-head{padding:0 12px}}
+
+/* cores dos tópicos */
+.sw-custom{position:relative;width:40px;height:40px;border-radius:50%;overflow:hidden;display:grid;place-items:center;cursor:pointer;border:3px solid var(--white);box-shadow:0 0 0 2px var(--pink-line);background:conic-gradient(#f4a7c0,#f6d38a,#b7e0b0,#a9d4ef,#c9b2e6,#f4a7c0);font-weight:700;font-size:20px;color:var(--choc)}
+.sw-custom span{pointer-events:none;text-shadow:0 0 4px #fff}
+.sw-input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;border:0;padding:0}
+.dot-btn{min-width:44px;min-height:44px;border:0;background:transparent;cursor:pointer;display:grid;place-items:center;border-radius:50%}
+.dot-btn:hover{background:var(--pink-bg)}
+.dot-btn .cdot{width:22px;height:22px;box-shadow:0 0 0 3px var(--white),0 0 0 5px var(--pink-line)}
+.tf-line{display:flex;gap:8px;align-items:center}
+.tf-line .tf-row{flex:1;min-width:0}
+.tf-color{flex:none;width:48px;height:48px;border-radius:50%;border:2px solid var(--pink-line);background:var(--white);display:grid;place-items:center;cursor:pointer}
+.tf-pal{width:22px;height:22px;border-radius:50%;display:block;box-shadow:0 0 0 2px var(--white)}
+
+.sync-banner{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 14px;padding:10px 12px 10px 16px;border-radius:22px;border:2px solid var(--pink-line);background:var(--white);font-weight:600;font-size:14px;color:var(--choc)}
+.sync-banner span{flex:1 1 200px;min-width:0}
 </style></head><body>
 <script>
 (() => {
@@ -714,7 +787,7 @@ function gripEl() {
 /* ========= armazenamento =========
    Cada área é um documento. Fica sempre numa cópia local (IndexedDB) e, quando o visualizador
    oferece o banco de dados privado da conta, também lá (data/users/<id>/). Vale a edição mais recente. */
-const Store = { data: {}, dirty: new Set(), timer: null, chain: Promise.resolve(), db: null, col: null, imgCol: null, idb: null, mode: 'local', unsynced: new Set(), warn: '' };
+const Store = { data: {}, dirty: new Set(), timer: null, chain: Promise.resolve(), db: null, col: null, imgCol: null, idb: null, mode: 'local', unsynced: new Set(), warn: '', cap: 245000, fb: false };
 const DEFAULTS = {
   habits: () => ({ list: [] }),
   topics: () => ({ list: [['geral', '#b69aa8'], ['estudos', '#d9628f'], ['faculdade', '#4a2c1d'], ['trabalho', '#8f5b3e'], ['pessoal', '#f4a7c0'], ['saúde', '#c9507f'], ['finanças', '#6b4230'], ['casa', '#e9a3bd']].map(([name, color], i) => ({ id: 't' + i, name, color })) }),
@@ -748,18 +821,23 @@ function flush() {
   Store.chain = Store.chain.then(flushNow).catch(() => {});
   return Store.chain;
 }
+const withTimeout = (p, ms) => Promise.race([p, new Promise((_, rej) => setTimeout(() => rej(Object.assign(new Error('tempo'), { code: 'timeout' })), ms))]);
 async function flushNow() {
   const keys = [...Store.dirty];
   Store.dirty.clear();
   for (const k of keys) {
+    if (!Store.data[k]) continue;
     const snap = JSON.parse(JSON.stringify(Store.data[k]));
     try { await idbPut('docs', k, snap); } catch (e) { /* sem cópia local */ }
     if (Store.col) {
       try {
-        if (JSON.stringify(snap).length > 245000) throw Object.assign(new Error('grande'), { code: 'invalid_argument' });
-        await Store.col.doc(k).set(snap);
+        if (JSON.stringify(snap).length > Store.cap) throw Object.assign(new Error('grande'), { code: 'invalid_argument' });
+        await withTimeout(Store.col.doc(k).set(snap), 8000);
         Store.warn = '';
-      } catch (e) { Store.warn = 'Não consegui salvar na nuvem agora. A cópia deste navegador está guardada.'; }
+      } catch (e) {
+        Store.warn = 'Não consegui salvar na nuvem agora. A cópia deste aparelho está guardada.';
+        if (!e || e.code !== 'invalid_argument') Store.dirty.add(k); /* tenta de novo quando voltar a conexão */
+      }
     }
   }
   setStatus();
@@ -769,7 +847,9 @@ function setStatus(txt) {
   if (!el) return;
   if (txt) { el.textContent = txt; return; }
   if (Store.warn) el.textContent = Store.warn;
-  else el.textContent = Store.mode === 'cloud' ? 'Tudo salvo na sua conta' : 'Tudo salvo neste navegador';
+  else if (Store.mode === 'cloud') el.textContent = 'Tudo salvo e sincronizado';
+  else if (window.fbSyncAvailable && window.fbSyncAvailable()) el.textContent = 'Salvo neste aparelho (sem sincronizar)';
+  else el.textContent = 'Tudo salvo neste navegador';
 }
 document.addEventListener('visibilitychange', () => { if (document.hidden) flush(); });
 window.addEventListener('pagehide', () => flush());
@@ -809,6 +889,14 @@ function idbDel(store, key) {
     tx.objectStore(store).delete(key);
     tx.oncomplete = () => res();
     tx.onerror = () => res();
+  });
+}
+function idbKeys(store) {
+  if (!Store.idb) return Promise.resolve([]);
+  return new Promise(res => {
+    const rq = Store.idb.transaction(store).objectStore(store).getAllKeys();
+    rq.onsuccess = () => res(rq.result || []);
+    rq.onerror = () => res([]);
   });
 }
 function idbAll(store) {
@@ -873,6 +961,45 @@ async function initStore() {
   } catch (e) { /* ignora */ }
   setStatus();
 }
+/* junta os documentos da nuvem com os locais: vale o mais recente */
+function mergeRemote(docs) {
+  let changed = false;
+  const remoteKeys = new Set();
+  docs.forEach(({ id: k, data: rd }) => {
+    remoteKeys.add(k);
+    const ld = Store.data[k];
+    if (!ld || (rd._t || 0) > (ld._t || 0)) {
+      Store.data[k] = JSON.parse(JSON.stringify(rd));
+      idbPut('docs', k, Store.data[k]).catch(() => {});
+      try { localStorage.setItem('pd_' + k, JSON.stringify(Store.data[k])); } catch (e) { /* ignora */ }
+      changed = true;
+    } else if ((ld._t || 0) > (rd._t || 0)) Store.dirty.add(k);
+  });
+  return { changed, remoteKeys };
+}
+/* redesenha a tela quando chegam dados de outro aparelho, sem atrapalhar quem está digitando */
+function editingNow() {
+  if ($('.overlay')) return true;
+  const a = document.activeElement;
+  if (!a) return false;
+  if (a.isContentEditable) return true;
+  return /^(INPUT|TEXTAREA)$/.test(a.tagName) && a.type !== 'checkbox' && a.type !== 'radio' && String(a.value || '').trim() !== '';
+}
+/* um campo vazio com o cursor piscando não conta como digitação: redesenha e devolve o foco */
+function renderKeepFocus() {
+  const a = document.activeElement;
+  const id = a && a.id && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName) ? a.id : null;
+  render();
+  if (id) { const n = document.getElementById(id); if (n) { try { n.focus({ preventScroll: true }); } catch (e) { /* ignora */ } } }
+}
+function renderSoon() {
+  if (!editingNow()) { renderKeepFocus(); return; }
+  Store.pendingRender = true;
+}
+setInterval(() => { if (Store.pendingRender && !editingNow()) { Store.pendingRender = false; renderKeepFocus(); } }, 1500);
+window.addEventListener('online', () => { if (Store.col && Store.dirty.size) flush(); });
+setInterval(() => { if (Store.col && Store.dirty.size && !document.hidden) flush(); }, 30000);
+
 async function connectCloud() {
   if (!window.claude || !window.claude.use) return;
   try {
@@ -886,15 +1013,7 @@ async function connectCloud() {
     Store.col = col;
     Store.db = db;
     Store.mode = 'cloud';
-    let changed = false;
-    const remoteKeys = new Set();
-    snap.docs.forEach(s => {
-      const k = s.id, rd = s.data();
-      remoteKeys.add(k);
-      const ld = Store.data[k];
-      if (!ld || (rd._t || 0) > (ld._t || 0)) { Store.data[k] = JSON.parse(JSON.stringify(rd)); idbPut('docs', k, Store.data[k]).catch(() => {}); changed = true; }
-      else if ((ld._t || 0) > (rd._t || 0)) Store.dirty.add(k);
-    });
+    const { changed, remoteKeys } = mergeRemote(snap.docs.map(s => ({ id: s.id, data: s.data() })));
     for (const k of Object.keys(Store.data)) if (!remoteKeys.has(k) && Store.data[k]._t) Store.dirty.add(k);
     for (const id2 of [...Store.unsynced]) { const d = Img.cache.get(id2) || await idbGet('imgs', id2); if (d) { try { await Store.imgCol.doc(id2).set({ d }); Store.unsynced.delete(id2); } catch (e) { /* ignora */ } } }
     if (Store.dirty.size) flush();
@@ -1295,16 +1414,160 @@ function photoField({ imgId, shape = '', link = true, defaultMode = 'card' }) {
   };
 }
 
+/* ========= sincronização entre aparelhos (Firebase) =========
+   Só existe no site publicado: as bibliotecas do Firebase são carregadas na página.
+   Dentro do Claude elas não carregam e o app segue com o salvamento da própria conta. */
+const FB_CONFIG = { apiKey: 'AIzaSyBm7vZTJ3J3AQC1hNrCtD-3bA5tFpg_HQY', authDomain: 'planner-f52ba.firebaseapp.com', projectId: 'planner-f52ba', appId: '1:297421772272:web:6ded4c78bf3b91731d3935' };
+const FB = { auth: null, fs: null, unsub: null, ready: false };
+window.fbSyncAvailable = () => FB.ready;
+
+/* fotos grandes são partidas em pedaços para caber no limite de cada documento */
+function fbImgs(col, uid) {
+  const SZ = 900000, key = 'pd_imgsynced_' + uid;
+  const mark = id => { try { const a = JSON.parse(localStorage.getItem(key) || '[]'); if (!a.includes(id)) { a.push(id); localStorage.setItem(key, JSON.stringify(a)); } } catch (e) { /* ignora */ } };
+  const part = (id, i) => col.doc(i ? id + '~' + i : id);
+  return { doc: id => ({
+    async get() {
+      const s = await part(id, 0).get();
+      if (!s.exists) return { exists: false };
+      const d = s.data();
+      let str = d.d;
+      for (let i = 1; i < (d.n || 1); i++) { const p = await part(id, i).get(); if (p.exists) str += p.data().d; }
+      return { exists: true, data: () => ({ d: str }) };
+    },
+    async set(v) {
+      const str = v.d, n = Math.max(1, Math.ceil(str.length / SZ));
+      for (let i = n - 1; i >= 0; i--) await part(id, i).set(i ? { d: str.slice(i * SZ, (i + 1) * SZ) } : { d: str.slice(0, SZ), n });
+      mark(id);
+    },
+    async delete() {
+      const s = await part(id, 0).get();
+      const n = s.exists ? (s.data().n || 1) : 1;
+      for (let i = 0; i < n; i++) await part(id, i).delete();
+    },
+  }) };
+}
+function fbSyncedSet(uid) { try { return new Set(JSON.parse(localStorage.getItem('pd_imgsynced_' + uid) || '[]')); } catch (e) { return new Set(); } }
+
+async function fbAttach(u) {
+  const root = FB.fs.collection('users').doc(u.uid);
+  const col = root.collection('docs');
+  try {
+    const snap = await col.get();
+    Store.fb = true; Store.cap = 800000;
+    Store.col = col; Store.mode = 'cloud';
+    Store.imgCol = fbImgs(root.collection('imgs'), u.uid);
+    const { changed, remoteKeys } = mergeRemote(snap.docs.map(s => ({ id: s.id, data: s.data() })));
+    for (const k of Object.keys(Store.data)) if (!remoteKeys.has(k) && Store.data[k]._t) Store.dirty.add(k);
+    const done = fbSyncedSet(u.uid);
+    (await idbKeys('imgs')).forEach(k => { if (!done.has(k)) Store.unsynced.add(k); });
+    Store.warn = '';
+    setStatus();
+    if (changed) renderSoon();
+    if (FB.unsub) FB.unsub();
+    FB.unsub = col.onSnapshot(s => {
+      const r = mergeRemote(s.docs.map(d => ({ id: d.id, data: d.data() })));
+      if (r.changed) renderSoon();
+      if (Store.dirty.size) flush();
+    }, () => {});
+    await flush();
+    for (const id of [...Store.unsynced]) {
+      const d = Img.cache.get(id) || await idbGet('imgs', id);
+      if (!d) { Store.unsynced.delete(id); continue; }
+      try { await withTimeout(Store.imgCol.doc(id).set({ d }), 30000); Store.unsynced.delete(id); } catch (e) { break; }
+    }
+  } catch (e) {
+    Store.col = null; Store.imgCol = null; Store.mode = 'local';
+    Store.warn = 'Sem conexão com a conta agora. Seus dados estão salvos neste aparelho.';
+    setStatus();
+  }
+}
+function fbDetach() {
+  if (FB.unsub) { FB.unsub(); FB.unsub = null; }
+  Store.col = null; Store.imgCol = null; Store.mode = 'local'; Store.fb = false; Store.cap = 245000; Store.warn = '';
+  setStatus();
+}
+function fbInit() {
+  try {
+    if (!window.firebase || !window.firebase.initializeApp) return false;
+    if (!firebase.apps.length) firebase.initializeApp(FB_CONFIG);
+    FB.auth = firebase.auth(); FB.fs = firebase.firestore();
+    try { FB.auth.languageCode = 'pt-BR'; } catch (e) { /* ignora */ }
+    FB.ready = true;
+    setStatus();
+    FB.auth.onAuthStateChanged(u => { if (u) fbAttach(u); else fbDetach(); renderSoon(); });
+    window.addEventListener('online', () => { const u = FB.auth.currentUser; if (u && !Store.col) fbAttach(u); });
+    document.addEventListener('visibilitychange', () => { const u = FB.auth.currentUser; if (!document.hidden && u && !Store.col) fbAttach(u); });
+    return true;
+  } catch (e) { FB.ready = false; return false; }
+}
+function fbErr(e) {
+  const c = (e && e.code) || '';
+  if (/invalid-email/.test(c)) return 'Esse e-mail não parece certo.';
+  if (/user-not-found|wrong-password|invalid-credential|invalid-login/.test(c)) return 'E-mail ou senha incorretos.';
+  if (/email-already-in-use/.test(c)) return 'Esse e-mail já tem conta. Toque em "Entrar".';
+  if (/weak-password/.test(c)) return 'A senha precisa ter pelo menos 6 caracteres.';
+  if (/network/.test(c)) return 'Sem internet agora. Tente de novo.';
+  if (/too-many/.test(c)) return 'Muitas tentativas. Espere um pouco e tente de novo.';
+  return 'Não consegui agora. Tente de novo.';
+}
+/* bloco "sincronizar" que aparece na folha de salvar */
+function fbSection() {
+  const box = h('div', { class: 'sync-box' });
+  const draw = () => {
+    box.replaceChildren();
+    const u = FB.auth.currentUser;
+    const msg = h('div', { class: 'hint', style: 'margin:8px 0 0;min-height:18px', role: 'status' });
+    if (u) {
+      box.append(
+        h('h4', { class: 'sync-h' }, 'Sincronização'),
+        h('p', { style: 'margin:4px 0 10px;font-weight:600' }, 'Conectada como ' + u.email + '. O que você adiciona aqui aparece nos seus outros aparelhos.'),
+        h('div', { class: 'row' },
+          h('button', { class: 'btn', type: 'button', onclick: async () => {
+            msg.textContent = 'Sincronizando…';
+            await fbAttach(u);
+            msg.textContent = Store.col ? 'Tudo sincronizado.' : 'Sem conexão agora.';
+          } }, 'Sincronizar agora'),
+          h('button', { class: 'btn ghost', type: 'button', onclick: async () => { await flush(); await FB.auth.signOut(); draw(); } }, 'Sair da conta')),
+        msg);
+      return;
+    }
+    const em = h('input', { class: 'input', type: 'email', placeholder: 'seu e-mail', autocomplete: 'username', autocapitalize: 'none', 'aria-label': 'E-mail' });
+    const pw = h('input', { class: 'input', type: 'password', placeholder: 'senha (mínimo 6 letras ou números)', autocomplete: 'current-password', 'aria-label': 'Senha' });
+    const run = fn => async () => {
+      const e = em.value.trim(), p = pw.value;
+      if (!e || !p) { msg.textContent = 'Preencha o e-mail e a senha.'; return; }
+      msg.textContent = 'Um instante…';
+      try { await fn(e, p); draw(); } catch (err) { msg.textContent = fbErr(err); }
+    };
+    box.append(
+      h('h4', { class: 'sync-h' }, 'Sincronizar PC e celular'),
+      h('p', { class: 'hint', style: 'margin:4px 0 10px' }, 'Crie uma conta uma vez e entre com a mesma nos seus aparelhos. Se os dois já têm coisas salvas, entre primeiro no que tem mais e baixe um backup do outro antes.'),
+      h('div', { class: 'field' }, em), h('div', { class: 'field' }, pw),
+      h('div', { class: 'row' },
+        h('button', { class: 'btn', type: 'button', onclick: run((e, p) => FB.auth.signInWithEmailAndPassword(e, p)) }, 'Entrar'),
+        h('button', { class: 'btn ghost', type: 'button', onclick: run((e, p) => FB.auth.createUserWithEmailAndPassword(e, p)) }, 'Criar conta'),
+        h('button', { class: 'btn ghost', type: 'button', onclick: async () => {
+          const e = em.value.trim();
+          if (!e) { msg.textContent = 'Escreva seu e-mail acima primeiro.'; return; }
+          try { await FB.auth.sendPasswordResetEmail(e); msg.textContent = 'Enviei um e-mail para refazer a senha.'; } catch (err) { msg.textContent = fbErr(err); }
+        } }, 'Esqueci a senha')),
+      msg);
+  };
+  draw();
+  return box;
+}
+
 /* ========= estado de tela (não salvo) ========= */
 const UI = {
   tab: 'hoje', date: todayIso(), week: mondayOf(todayIso()),
   finMonth: ymOf(todayIso()), wFilter: 'all', linkQ: '', visMonth: String(new Date().getMonth() + 1).padStart(2, '0'),
-  addSub: null, calMonth: ymOf(todayIso()), catF: 'all',
+  addSub: null, linkPage: {}, calMonth: ymOf(todayIso()), catF: 'all',
 };
 const topicsList = () => D('topics').list;
 const catNames = () => topicsList().map(t => t.name);
 const catColor = c => (topicsList().find(t => t.name === c) || {}).color || '#b69aa8';
-const TOPIC_COLORS = ['#b69aa8', '#d9628f', '#4a2c1d', '#8f5b3e', '#f4a7c0', '#c9507f', '#6b4230', '#e9a3bd', '#a3243f', '#d4a574'];
+const TOPIC_COLORS = ['#b69aa8', '#d9628f', '#4a2c1d', '#8f5b3e', '#f4a7c0', '#c9507f', '#6b4230', '#e9a3bd', '#a3243f', '#d4a574', '#f28fb0', '#b0497a', '#7a3b2e', '#c98a6b', '#9a7bb0', '#6c8ebf', '#7fae8a', '#e0b341', '#5a8f8c', '#6b6b7a'];
 const PRIOS = [{ v: 'alta', l: 'prioridade alta' }, { v: 'media', l: 'prioridade média' }, { v: 'baixa', l: 'prioridade baixa' }];
 const catDot = c => h('i', { class: 'cdot', style: 'background:' + catColor(c) });
 const PRIO_L = { alta: 'alta', media: 'média', baixa: 'baixa' };
@@ -1409,10 +1672,10 @@ const catsOf = tasks => { const n = catNames(); return [...n.filter(c => tasks.s
 UI.closed = new Set();
 function catFilter(tasks) {
   const cats = catsOf(tasks);
-  if (UI.catF !== 'all' && !cats.includes(UI.catF)) UI.catF = 'all';
-  if (cats.length < 2) return null;
+  if (cats.length < 2 && UI.catF === 'all') return null;
   const chip = (v, l) => h('button', { class: 'fchip sm', type: 'button', 'aria-pressed': UI.catF === v ? 'true' : 'false', onclick: () => { UI.catF = v; render(); } }, l);
-  return h('div', { class: 'filters left', role: 'group', 'aria-label': 'Filtrar por tópico' }, chip('all', 'todos'), cats.map(c => chip(c, c)));
+  const all = UI.catF !== 'all' && !cats.includes(UI.catF) ? [...cats, UI.catF] : cats;
+  return h('div', { class: 'filters left', role: 'group', 'aria-label': 'Filtrar por tópico' }, chip('all', 'todos'), all.map(c => chip(c, c)));
 }
 function groupedTasks(tasks) {
   const out = [];
@@ -1428,6 +1691,7 @@ function groupedTasks(tasks) {
         h('button', { class: 'icon-btn sm-btn', type: 'button', 'aria-label': 'Adicionar tarefa em ' + c, title: 'Adicionar tarefa neste tópico', onclick: () => { const sel = $('#nt-cat'); if (sel) sel.value = c; const i = $('#nt-title'); if (i) { i.scrollIntoView({ block: 'center' }); i.focus(); } } }, ico('plus'))),
       closed ? null : h('div', { class: 'rows' }, g.map(taskLine))));
   }
+  if (!out.length && UI.catF !== 'all') out.push(h('p', { class: 'hint', style: 'margin:14px 4px 4px' }, `Nenhuma tarefa de “${UI.catF}” neste dia. Toque em “todos” para ver as outras.`));
   return h('div', null, out);
 }
 
@@ -1442,15 +1706,34 @@ function renameTopic(oldName, newName) {
   if (UI.catF === oldName) UI.catF = newName;
   if (UI.closed.has(oldName)) { UI.closed.delete(oldName); UI.closed.add(newName); }
 }
+/* escolha de cor: paleta pronta + qualquer cor pelo seletor do aparelho */
+function swatchPicker(initial, onPick) {
+  let color = initial || TOPIC_COLORS[1];
+  const el = h('div', { class: 'swatches', role: 'radiogroup', 'aria-label': 'Cor do tópico' });
+  const draw = () => {
+    el.replaceChildren();
+    const list = TOPIC_COLORS.includes(color) ? TOPIC_COLORS : [...TOPIC_COLORS, color];
+    list.forEach(c => el.append(h('button', { class: 'sw' + (c === color ? ' on' : ''), type: 'button', role: 'radio', 'aria-checked': c === color ? 'true' : 'false', 'aria-label': 'Cor ' + c, style: 'background:' + c,
+      onclick: () => { color = c; draw(); if (onPick) onPick(c); } })));
+    const inp = h('input', { type: 'color', class: 'sw-input', value: /^#[0-9a-f]{6}$/i.test(color) ? color : '#d9628f', 'aria-label': 'Escolher outra cor' });
+    inp.addEventListener('change', () => { color = inp.value; draw(); if (onPick) onPick(color); });
+    el.append(h('label', { class: 'sw-custom', title: 'Outra cor' }, inp, h('span', { 'aria-hidden': 'true' }, '+')));
+  };
+  draw();
+  return { el, get: () => color };
+}
+function colorSheet(tp, done) {
+  const pk = swatchPicker(tp.color, c => { tp.color = c; save('topics'); render(); if (done) done(); });
+  const sh = openSheet('Cor de “' + tp.name + '”', h('div', null, pk.el, h('p', { class: 'hint', style: 'margin:12px 0 0' }, 'A cor muda na hora em todo o planner. Toque no “+” para escolher qualquer outra cor.'),
+    h('div', { class: 'row', style: 'margin-top:14px' }, h('button', { class: 'btn', type: 'button', onclick: () => sh.close() }, 'Pronto'))));
+}
 function topicForm(tp, done) {
   const isNew = !tp;
   const cur = tp || { name: '', color: TOPIC_COLORS[1] };
-  let color = cur.color;
-  const sw = h('div', { class: 'swatches', role: 'radiogroup', 'aria-label': 'Cor do tópico' }, TOPIC_COLORS.map(c =>
-    h('button', { class: 'sw' + (c === color ? ' on' : ''), type: 'button', role: 'radio', 'aria-checked': c === color ? 'true' : 'false', 'aria-label': 'Cor ' + c, style: 'background:' + c, onclick: e => { color = c; $$('.sw', sw).forEach(b => { b.classList.toggle('on', b === e.currentTarget); b.setAttribute('aria-checked', b === e.currentTarget ? 'true' : 'false'); }); } })));
+  const pk = swatchPicker(cur.color);
   formSheet({
     title: isNew ? 'Novo tópico' : 'Editar tópico', values: cur,
-    fields: [{ k: 'name', label: 'Nome do tópico', ph: 'Ex.: Viagem, Leitura, Academia' }, { k: 'color', label: 'Cor', type: 'node', node: sw, get: () => color }],
+    fields: [{ k: 'name', label: 'Nome do tópico', ph: 'Ex.: Viagem, Leitura, Academia' }, { k: 'color', label: 'Cor', type: 'node', node: pk.el, get: pk.get }],
     extra: isNew ? [] : [sh => h('button', { class: 'btn danger', type: 'button', onclick: async () => {
       if (topicsList().length < 2) { toast('Mantenha pelo menos um tópico'); return; }
       const rest = topicsList().filter(x => x.id !== tp.id);
@@ -1477,13 +1760,115 @@ function topicsSheet() {
     list.replaceChildren();
     const L = topicsList();
     L.forEach((tp, i) => list.append(h('div', { class: 'line' },
-      h('span', { class: 'tap', style: 'min-width:30px' }, catDot(tp.name)),
+      h('button', { class: 'dot-btn', type: 'button', 'aria-label': 'Mudar a cor de ' + tp.name, title: 'Mudar a cor', onclick: () => colorSheet(tp, again) }, catDot(tp.name)),
       h('div', { class: 'body' }, h('div', { class: 't' }, tp.name)),
       h('button', { class: 'icon-btn', type: 'button', 'aria-label': 'Subir ' + tp.name, disabled: i === 0, onclick: () => { [L[i - 1], L[i]] = [L[i], L[i - 1]]; save('topics'); fill(); render(); } }, '↑'),
       h('button', { class: 'icon-btn', type: 'button', 'aria-label': 'Descer ' + tp.name, disabled: i === L.length - 1, onclick: () => { [L[i + 1], L[i]] = [L[i], L[i + 1]]; save('topics'); fill(); render(); } }, '↓'),
       editBtn('Editar tópico ' + tp.name, () => topicForm(tp, again)))));
   }
   fill();
+}
+
+
+/* ---- calendário do dia: vista semanal (7 dias) ou mensal ---- */
+const CAL_L = ['S', 'T', 'Q', 'Q', 'S', 'S', 'D'];
+function calView() {
+  if (!UI.calView) { try { UI.calView = localStorage.getItem('pd_calview') === 'month' ? 'month' : 'week'; } catch (e) { UI.calView = 'week'; } }
+  return UI.calView;
+}
+function setCalView(v) { UI.calView = v; try { localStorage.setItem('pd_calview', v); } catch (e) { /* ignora */ } render(); }
+function shiftMonth(date, n) {
+  const d = fromIso(date), day = d.getDate();
+  d.setDate(1); d.setMonth(d.getMonth() + n);
+  const last = new Date(d.getFullYear(), d.getMonth() + 1, 0).getDate();
+  d.setDate(Math.min(day, last));
+  return iso(d);
+}
+function weekOfMonth(date) {
+  const d = fromIso(date), off = (new Date(d.getFullYear(), d.getMonth(), 1).getDay() + 6) % 7;
+  return Math.floor((d.getDate() + off - 1) / 7) + 1;
+}
+function colorLum(hex) {
+  const m = /^#?([0-9a-f]{6})$/i.exec(hex || ''); if (!m) return 0.5;
+  const n = parseInt(m[1], 16), f = v => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); };
+  return 0.2126 * f(n >> 16) + 0.7152 * f((n >> 8) & 255) + 0.0722 * f(n & 255);
+}
+/* trevo de 4 círculos: cada círculo leva a cor de um tópico do dia */
+function clover(cols, num) {
+  const NS = 'http://www.w3.org/2000/svg', s = document.createElementNS(NS, 'svg');
+  s.setAttribute('viewBox', '0 0 44 44'); s.setAttribute('class', 'clover'); s.setAttribute('aria-hidden', 'true');
+  const n = cols.length;
+  const fill = !n ? ['#f1e2e9', '#f1e2e9', '#f1e2e9', '#f1e2e9'] : n === 1 ? [cols[0], cols[0], cols[0], cols[0]] : n === 2 ? [cols[0], cols[0], cols[1], cols[1]] : n === 3 ? [cols[0], cols[1], cols[0], cols[2]] : cols.slice(0, 4);
+  [[14.5, 14.5], [29.5, 14.5], [14.5, 29.5], [29.5, 29.5]].forEach(([x, y], i) => {
+    const c = document.createElementNS(NS, 'circle');
+    c.setAttribute('cx', x); c.setAttribute('cy', y); c.setAttribute('r', 12.5); c.setAttribute('fill', fill[i]); c.setAttribute('fill-opacity', n ? '.82' : '1');
+    s.append(c);
+  });
+  if (num) {
+    const lum = fill.reduce((a, c) => a + colorLum(c), 0) / 4;
+    const t = document.createElementNS(NS, 'text');
+    t.setAttribute('x', 22); t.setAttribute('y', 22); t.setAttribute('text-anchor', 'middle'); t.setAttribute('dominant-baseline', 'central');
+    t.setAttribute('class', 'clover-n'); t.setAttribute('fill', lum > 0.32 ? '#3a2114' : '#ffffff');
+    t.textContent = num;
+    s.append(t);
+  }
+  return s;
+}
+function topicFilterSheet() {
+  const list = h('div', { class: 'tf-list' });
+  const sh = openSheet('Mostrar tópico', list);
+  const pick = v => { UI.catF = v; sh.close(); render(); };
+  const row = (v, l, tp) => h('div', { class: 'tf-line' },
+    h('button', { class: 'tf-row', type: 'button', 'aria-pressed': UI.catF === v ? 'true' : 'false', onclick: () => pick(v) },
+      tp ? h('i', { class: 'cdot', style: 'background:' + tp.color }) : clover(topicsList().slice(0, 4).map(t => t.color), 0), h('span', null, l)),
+    tp ? h('button', { class: 'tf-color', type: 'button', 'aria-label': 'Mudar a cor de ' + l, title: 'Mudar a cor', onclick: () => colorSheet(tp, fill) }, h('i', { class: 'tf-pal', style: 'background:' + tp.color })) : null);
+  function fill() {
+    list.replaceChildren(row('all', 'Todos os tópicos'), ...topicsList().map(tp => row(tp.name, tp.name, tp)),
+      h('button', { class: 'btn ghost small', type: 'button', style: 'margin-top:12px', onclick: () => { sh.close(); topicsSheet(); } }, '+ criar / editar tópicos'));
+  }
+  fill();
+}
+function dayCal(date) {
+  const view = calView();
+  const cache = {};
+  const info = d => {
+    const k = dayKey(d);
+    let dts = (cache[k] || (cache[k] = D(k))).tasks.filter(t => t.date === d);
+    if (UI.catF !== 'all') dts = dts.filter(t => t.cat === UI.catF);
+    const names = catNames();
+    const cats = [...names.filter(c => dts.some(t => t.cat === c)), ...[...new Set(dts.map(t => t.cat))].filter(c => !names.includes(c))];
+    return { n: dts.length, cols: cats.map(catColor) };
+  };
+  const dt = fromIso(date);
+  let days;
+  if (view === 'week') { const m = mondayOf(date); days = Array.from({ length: 7 }, (_, i) => addDays(m, i)); }
+  else {
+    const first = iso(new Date(dt.getFullYear(), dt.getMonth(), 1)), last = new Date(dt.getFullYear(), dt.getMonth() + 1, 0).getDate();
+    days = Array.from({ length: (fromIso(first).getDay() + 6) % 7 }, () => null);
+    for (let i = 0; i < last; i++) days.push(addDays(first, i));
+  }
+  const title = MES3[dt.getMonth()].replace(/^./, c => c.toUpperCase()) + ' ' + dt.getFullYear() + (view === 'week' ? ', Semana ' + weekOfMonth(date) : '');
+  const step = dir => { UI.date = view === 'week' ? addDays(date, dir * 7) : shiftMonth(date, dir); render(); };
+  const fcols = UI.catF === 'all' ? catNames().slice(0, 4).map(catColor) : Array(4).fill(catColor(UI.catF));
+  const seg = (v, l, full) => h('button', { class: 'cal-seg', type: 'button', 'aria-pressed': view === v ? 'true' : 'false', 'aria-label': 'Vista ' + full, title: 'Vista ' + full, onclick: () => { if (view !== v) setCalView(v); } }, l);
+  const grid = h('div', { class: 'cal-grid ' + view, role: 'group', 'aria-label': 'Escolher o dia' },
+    CAL_L.map((l, i) => h('div', { class: 'cal-dow' + (i === 5 ? ' sat' : i === 6 ? ' sun' : ''), 'aria-hidden': 'true' }, l)),
+    days.map((d, i) => {
+      if (!d) return h('div', { class: 'cal-blank', 'aria-hidden': 'true' });
+      const x = info(d), dn = fromIso(d), col = (dn.getDay() + 6) % 7;
+      return h('button', { class: 'cal-day' + (d === date ? ' sel' : '') + (d === todayIso() ? ' today' : '') + (col === 5 ? ' sat' : col === 6 ? ' sun' : ''), type: 'button', 'data-d': d, 'aria-pressed': d === date ? 'true' : 'false',
+        'aria-label': fmtLong(d) + (x.n ? `, ${x.n} tarefa${x.n > 1 ? 's' : ''}` : ', sem tarefas'), onclick: () => { UI.date = d; render(); } },
+        clover(x.cols, x.n || ''), h('span', { class: 'cal-num' }, dn.getDate()));
+    }));
+  return h('div', { class: 'cal' },
+    h('div', { class: 'cal-head' },
+      h('button', { class: 'cal-pill', type: 'button', 'aria-label': 'Filtrar por tópico', title: 'Filtrar por tópico', onclick: topicFilterSheet }, clover(fcols, 0), h('span', { class: 'caret', 'aria-hidden': 'true' })),
+      h('div', { class: 'cal-title', 'aria-live': 'polite' }, title),
+      h('div', { class: 'cal-ctl' },
+        h('div', { class: 'cal-segs', role: 'group', 'aria-label': 'Tipo de vista' }, seg('week', 'S', 'semanal'), seg('month', 'M', 'mensal')),
+        h('button', { class: 'cal-nav', type: 'button', 'aria-label': view === 'week' ? 'Semana anterior' : 'Mês anterior', onclick: () => step(-1) }, '‹'),
+        h('button', { class: 'cal-nav', type: 'button', 'aria-label': view === 'week' ? 'Próxima semana' : 'Próximo mês', onclick: () => step(1) }, '›'))),
+    grid);
 }
 
 /* ---- aba Hoje ---- */
@@ -1510,21 +1895,6 @@ function renderHoje(root) {
   };
   tIn.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); addTask(); } });
   const done = tasks.filter(t => t.done).length;
-  const strip = h('div', { class: 'day-strip', role: 'group', 'aria-label': 'Escolher o dia' });
-  let from = addDays(todayIso(), -14), to = addDays(todayIso(), 75);
-  if (date < from) from = addDays(date, -3);
-  if (date > to) to = addDays(date, 14);
-  const cache = {};
-  for (let d = from; d <= to; d = addDays(d, 1)) {
-    const k = dayKey(d);
-    const dts = (cache[k] || (cache[k] = D(k))).tasks.filter(t => t.date === d);
-    const cats = catNames().filter(c => dts.some(t => t.cat === c)).slice(0, 4);
-    const dn = fromIso(d);
-    strip.append(h('button', { class: 'dchip' + (d === date ? ' sel' : '') + (d === todayIso() ? ' today' : ''), type: 'button', 'data-d': d, 'aria-pressed': d === date ? 'true' : 'false',
-      'aria-label': fmtLong(d) + (dts.length ? `, ${dts.length} tarefa${dts.length > 1 ? 's' : ''}` : ''), onclick: () => { UI.date = d; render(); } },
-      h('small', null, DIA3[(dn.getDay() + 6) % 7]), h('b', null, pad(dn.getDate())),
-      h('span', { class: 'cal-dots' }, cats.map(c => h('i', { class: 'cdot', style: 'background:' + catColor(c) })))));
-  }
   const nav = (lbl, dir) => h('button', { class: 'icon-btn', type: 'button', 'aria-label': lbl, onclick: () => { UI.date = addDays(date, dir); render(); } }, dir < 0 ? '‹' : '›');
   root.append(h('section', { class: 'card day-card', 'aria-labelledby': 'h-tasks' },
     h('div', { class: 'card-head' },
@@ -1533,12 +1903,11 @@ function renderHoje(root) {
         h('div', { class: 'hint' }, tasks.length ? `${tasks.length} tarefa${tasks.length > 1 ? 's' : ''} · ${done} feita${done === 1 ? '' : 's'}` : 'Sem tarefas')),
       h('div', { class: 'row' }, nav('Dia anterior', -1), isToday ? null : h('button', { class: 'btn ghost small', type: 'button', onclick: () => { UI.date = todayIso(); render(); } }, 'Hoje'), isToday ? h('span', { class: 'btn ghost small', 'aria-hidden': 'true', style: 'pointer-events:none' }, 'Hoje') : null, nav('Próximo dia', 1))),
     bar(tasks.length ? (done / tasks.length) * 100 : 0),
-    strip,
+    dayCal(date),
     h('div', { class: 'row', style: 'justify-content:flex-end;margin-top:2px' }, h('button', { class: 'small-link', type: 'button', onclick: topicsSheet }, '+ criar / editar tópicos')),
     tasks.length ? catFilter(tasks) : null,
     tasks.length ? groupedTasks(tasks) : h('p', { class: 'hint', style: 'margin:14px 4px 4px' }, 'Nenhuma tarefa neste dia.'),
     h('div', { class: 'add-row' }, tIn, h('button', { class: 'btn', type: 'button', onclick: addTask }, 'adicionar'), tTime, tCat, tPrio)));
-  requestAnimationFrame(() => { const sel = $('.dchip.sel', strip); if (sel) strip.scrollLeft = sel.offsetLeft - (strip.clientWidth - sel.offsetWidth) / 2; });
 
   /* compromissos */
   const appts = apptsOf(date).slice().sort(byTime);
@@ -2069,13 +2438,22 @@ function matchLink(l, q) {
   q = q.toLowerCase();
   return (l.title || '').toLowerCase().includes(q) || (l.note || '').toLowerCase().includes(q) || siteOf(l.url).toLowerCase().includes(q) || l.url.toLowerCase().includes(q);
 }
+const LINK_PER = 10;
+function linkPager(fo, pg, pages) {
+  const goPage = n => { UI.linkPage[fo.id] = n; render(); const el = $(`[data-dz="link"][data-did="${fo.id}"]`); if (el) el.scrollIntoView({ block: 'start' }); };
+  return h('nav', { class: 'pager', 'aria-label': 'Páginas da pasta ' + fo.name },
+    h('button', { class: 'btn ghost', type: 'button', disabled: pg === 0, onclick: () => goPage(pg - 1) }, '‹ Anterior'),
+    h('span', { class: 'pager-n' }, `Página ${pg + 1} de ${pages}`),
+    h('button', { class: 'btn ghost', type: 'button', disabled: pg >= pages - 1, onclick: () => goPage(pg + 1) }, 'Próxima ›'));
+}
+function showLink(l) { const d = D('links'); const n = d.links.filter(x => x.folder === l.folder).findIndex(x => x.id === l.id); if (n >= 0) UI.linkPage[l.folder] = Math.floor(n / LINK_PER); }
 function renderLinks(root) {
   const d = D('links');
   const q = UI.linkQ.trim();
   root.append(h('header', { class: 'page-head' }, h('h2', null, 'Links'),
     h('div', { class: 'row center', style: 'margin-top:12px' }, h('button', { class: 'btn big', id: 'new-kfolder', type: 'button', onclick: () => folderNameSheet({ title: 'Nova pasta', onSave: n => { d.folders.push({ id: uid(), name: n }); save('links'); render(); } }) }, '＋ Nova pasta'))));
   const search = h('input', { class: 'input', id: 'link-q', type: 'search', placeholder: 'buscar por título, anotação ou site…', 'aria-label': 'Buscar links', value: UI.linkQ, autocomplete: 'off' });
-  search.addEventListener('input', () => { UI.linkQ = search.value; clearTimeout(search._t); search._t = setTimeout(() => { render(); relaunchFocus('#link-q'); const el = $('#link-q'); if (el) nextTick(() => el.setSelectionRange(el.value.length, el.value.length)); }, 220); });
+  search.addEventListener('input', () => { UI.linkQ = search.value; UI.linkPage = {}; clearTimeout(search._t); search._t = setTimeout(() => { render(); relaunchFocus('#link-q'); const el = $('#link-q'); if (el) nextTick(() => el.setSelectionRange(el.value.length, el.value.length)); }, 220); });
   root.append(h('div', { style: 'margin-bottom:16px' }, search));
   let any = false;
   d.folders.forEach(fo => {
@@ -2083,14 +2461,20 @@ function renderLinks(root) {
     const ls = q ? all.filter(l => matchLink(l, q)) : all;
     if (q && !ls.length) return;
     any = true;
+    const pages = Math.max(1, Math.ceil(ls.length / LINK_PER));
+    const pg = Math.max(0, Math.min(UI.linkPage[fo.id] || 0, pages - 1));
+    UI.linkPage[fo.id] = pg;
+    const shown = ls.slice(pg * LINK_PER, pg * LINK_PER + LINK_PER);
     root.append(h('section', { class: 'card folder', 'data-dz': 'link', 'data-did': fo.id, 'aria-label': 'Pasta ' + fo.name },
       h('div', { class: 'fhead' },
-        h('div', { class: 'grow' }, h('h3', null, fo.name), h('div', { class: 'fsum' }, `${ls.length} ${ls.length === 1 ? 'link' : 'links'}`)),
+        h('div', { class: 'grow' }, h('h3', null, fo.name), h('div', { class: 'fsum' }, `${ls.length} ${ls.length === 1 ? 'link' : 'links'}` + (pages > 1 ? ` · mostrando ${pg * LINK_PER + 1}–${pg * LINK_PER + shown.length}` : ''))),
         h('div', { class: 'acts' },
           h('button', { class: 'btn small', type: 'button', onclick: () => linkForm(null, fo.id) }, '+ Novo link'),
           h('button', { class: 'btn ghost small', type: 'button', onclick: () => folderNameSheet({ title: 'Renomear pasta', current: fo.name, onSave: n => { fo.name = n; save('links'); render(); } }) }, 'Renomear'),
           fo.def ? null : h('button', { class: 'btn danger small', type: 'button', onclick: async () => { if (await deleteFolderFlow({ key: 'links', folderId: fo.id, itemsKey: 'links', itemName: ['link', 'links'] })) { render(); toast('Pasta excluída. Os links foram movidos.'); } } }, 'Excluir'))),
-      ls.length ? ls.map(linkCard) : empty('Nenhum link nesta pasta ainda.')));
+      pages > 1 ? linkPager(fo, pg, pages) : null,
+      ls.length ? shown.map(linkCard) : empty('Nenhum link nesta pasta ainda.'),
+      pages > 1 ? linkPager(fo, pg, pages) : null));
   });
   if (q && !any) root.append(h('div', { class: 'card' }, empty('Nenhum link encontrado para essa busca.')));
 }
@@ -2121,8 +2505,8 @@ function linkForm(l, folderId) {
   const isNew = !l;
   const cur = l || { url: '', title: '', note: '', folder: folderId || d.folders[0].id };
   const moves = isNew ? null : h('div', { class: 'field' }, h('label', { class: 'fld' }, 'Posição na pasta'), h('div', { class: 'moves' },
-    h('button', { class: 'btn ghost small', type: 'button', onclick: () => { toast(moveInGroup(d.links, l.id, -1, x => x.folder === l.folder) ? 'Movido para antes' : 'Já é o primeiro'); save('links'); render(); } }, '← Antes'),
-    h('button', { class: 'btn ghost small', type: 'button', onclick: () => { toast(moveInGroup(d.links, l.id, 1, x => x.folder === l.folder) ? 'Movido para depois' : 'Já é o último'); save('links'); render(); } }, 'Depois →')));
+    h('button', { class: 'btn ghost small', type: 'button', onclick: () => { toast(moveInGroup(d.links, l.id, -1, x => x.folder === l.folder) ? 'Movido para antes' : 'Já é o primeiro'); showLink(l); save('links'); render(); } }, '← Antes'),
+    h('button', { class: 'btn ghost small', type: 'button', onclick: () => { toast(moveInGroup(d.links, l.id, 1, x => x.folder === l.folder) ? 'Movido para depois' : 'Já é o último'); showLink(l); save('links'); render(); } }, 'Depois →')));
   formSheet({
     title: isNew ? 'Novo link' : 'Editar link', values: { ...cur, title: l && l.auto ? '' : cur.title },
     fields: [
@@ -2136,7 +2520,7 @@ function linkForm(l, folderId) {
       const url = normUrl(v.url);
       if (!url) return 'Cole o link para salvar.';
       let rec;
-      if (isNew) { rec = { id: uid(), url, title: v.title || provisionalTitle(url), auto: !v.title, note: v.note, folder: v.folder }; d.links.push(rec); }
+      if (isNew) { rec = { id: uid(), url, title: v.title || provisionalTitle(url), auto: !v.title, note: v.note, folder: v.folder }; d.links.push(rec); UI.linkQ = ''; showLink(rec); }
       else {
         rec = l;
         const urlChanged = rec.url !== url;
@@ -2626,6 +3010,14 @@ function render() {
   try { RENDER[UI.tab](root); } catch (e) { console.error(e); root.append(h('div', { class: 'card' }, empty('Algo deu errado ao mostrar esta aba. Recarregue a página.'))); }
   const ph = $('.page-head', root);
   if (ph) ph.prepend(h('div', { class: 'chip-top' }, 'Planner · ' + (TABS.find(t => t[0] === UI.tab) || ['', ''])[1]));
+  let hideBanner = false;
+  try { hideBanner = sessionStorage.getItem('pd_nobanner') === '1'; } catch (e) { /* ignora */ }
+  if (FB.ready && !FB.auth.currentUser && !hideBanner) {
+    root.prepend(h('div', { class: 'sync-banner', role: 'region', 'aria-label': 'Sincronização' },
+      h('span', null, 'Entre na sua conta para guardar tudo na nuvem e ver o mesmo planner no PC e no iPhone.'),
+      h('button', { class: 'btn small', type: 'button', onclick: openSaveSheet }, 'Entrar'),
+      h('button', { class: 'icon-btn sm-btn', type: 'button', 'aria-label': 'Fechar aviso', onclick: () => { try { sessionStorage.setItem('pd_nobanner', '1'); } catch (e) { /* ignora */ } render(); } }, '×')));
+  }
   window.scrollTo(0, y);
   requestAnimationFrame(() => { root.style.minHeight = ''; });
   $$('.tab').forEach(b => b.setAttribute('aria-selected', b.dataset.tab === UI.tab ? 'true' : 'false'));
@@ -2667,8 +3059,11 @@ function openSaveSheet() {
     const f = inp.files[0]; if (!f) return;
     try { await restoreBackup(f); msg.textContent = 'Backup restaurado.'; render(); } catch (e) { msg.textContent = 'Não consegui ler esse arquivo.'; }
   });
+  const sync = FB.ready ? fbSection() : null;
   const body = h('div', null,
-    h('p', { style: 'margin:4px 0 12px;font-weight:600' }, where),
+    sync,
+    sync ? h('hr', { class: 'sync-hr' }) : null,
+    h('p', { style: 'margin:4px 0 12px;font-weight:600' }, FB.ready ? 'Cópia de segurança' : where),
     h('div', { class: 'row' },
       h('button', { class: 'btn', type: 'button', onclick: async () => { await flush(); msg.textContent = 'Salvo agora.'; } }, 'Salvar agora'),
       h('button', { class: 'btn ghost', type: 'button', onclick: async () => {
@@ -2716,7 +3111,8 @@ function buildShell() {
   const t = location.hash.slice(1);
   if (RENDER[t]) UI.tab = t;
   render();
-  connectCloud();
+  try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist(); } catch (e) { /* ignora */ }
+  if (!fbInit()) connectCloud(); else render();
 })();
 
 })();
