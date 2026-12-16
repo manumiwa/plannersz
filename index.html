@@ -554,6 +554,18 @@ label.fld{display:block;font-weight:700;font-size:13px;color:var(--choc2);margin
   .hero .mascot-hero{height:98px;left:56px;bottom:14px}
 }
 @media(min-width:900px) and (max-width:1150px){.hero .mascot-hero{height:88px}}
+
+/* pomodoro */
+.pomo .filters{justify-content:center;margin:8px 0 4px}
+.pomo-time{font-size:68px;font-weight:700;text-align:center;font-variant-numeric:tabular-nums;color:var(--choc);letter-spacing:.02em;line-height:1.1;margin:6px 0 10px}
+.pomo-dots{display:flex;gap:8px;justify-content:center;margin-top:10px}
+.pdot{width:12px;height:12px;border-radius:50%;border:2px solid var(--pink-deep);background:var(--white)}
+.pdot.on{background:var(--choc);border-color:var(--choc)}
+.pomo-set{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
+.pomo-set label{display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:700;color:var(--muted)}
+.pomo input[type=checkbox]{width:22px;height:22px;accent-color:var(--choc)}
+.pomo-pill{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:30;min-height:44px;padding:0 18px;border-radius:999px;border:2px solid var(--choc);background:var(--choc);color:var(--pink-soft);font-weight:700;font-variant-numeric:tabular-nums;cursor:pointer;box-shadow:0 6px 18px -8px rgba(58,33,20,.6)}
+@media(max-width:420px){.pomo-time{font-size:54px}}
 </style></head><body>
 <script>
 (() => {
@@ -2165,6 +2177,8 @@ function renderGoals(root) {
     g.subjects.length ? h('div', { class: 'rows' }, g.subjects.map(s => h('div', { class: 'line' }, h('div', { class: 'body', style: 'padding-left:4px' }, h('div', { class: 't' }, s.name), h('div', { class: 'meta' }, h('span', { class: 'chip soft' }, fmtMin(minsOf(s.id)) + ' estudados'))), editBtn('Editar matéria', () => subjectForm(s))))) : empty('Adicione suas matérias para registrar as sessões.'),
     h('div', { class: 'add-row' }, sIn, h('button', { class: 'btn', type: 'button', onclick: addS }, 'adicionar'))));
 
+  root.append(pomodoroCard(g));
+
   /* sessões */
   const sessions = g.sessions.slice().sort((a, b) => (b.date || '').localeCompare(a.date || ''));
   const wk = mondayOf(todayIso());
@@ -2177,6 +2191,108 @@ function renderGoals(root) {
       return h('div', { class: 'line' }, h('div', { class: 'body', style: 'padding-left:4px' }, h('div', { class: 't' }, (sub ? sub.name : 'Sem matéria') + (s.topic ? ' · ' + s.topic : '')), h('div', { class: 'meta' }, h('span', { class: 'chip soft' }, fmtBR(s.date)), h('span', { class: 'chip' }, fmtMin(s.min)))), editBtn('Editar sessão', () => sessionForm(s)));
     })) : empty('Nenhuma sessão registrada ainda.')));
 }
+
+/* ===== Pomodoro (fica rodando em segundo plano; guarda o estado neste aparelho) ===== */
+const POMO_KEY = 'pd_pomo';
+const PH_L = { foco: 'Foco', curta: 'Pausa curta', longa: 'Pausa longa' };
+let P_AC = null;
+const P = (() => {
+  const d = { phase: 'foco', cycle: 0, running: false, endAt: 0, left: 25 * 60000, cfg: { foco: 25, curta: 5, longa: 15 }, subject: '', topic: '', auto: true };
+  try { const j = JSON.parse(localStorage.getItem(POMO_KEY)); if (j && j.cfg) return Object.assign(d, j, { cfg: Object.assign(d.cfg, j.cfg) }); } catch (e) { /* ignora */ }
+  return d;
+})();
+const savePomo = () => { try { localStorage.setItem(POMO_KEY, JSON.stringify(P)); } catch (e) { /* ignora */ } };
+const pDur = ph => Math.max(1, Math.min(180, Number(P.cfg[ph]) || 1)) * 60000;
+const pLeft = () => (P.running ? Math.max(0, P.endAt - Date.now()) : P.left);
+const fmtClock = ms => { const s = Math.ceil(ms / 1000); return pad(Math.floor(s / 60)) + ':' + pad(s % 60); };
+function pBeep() {
+  try {
+    const ctx = P_AC || (P_AC = new (window.AudioContext || window.webkitAudioContext)());
+    [0, 0.28, 0.56].forEach(t => {
+      const o = ctx.createOscillator(), gn = ctx.createGain();
+      o.frequency.value = 880; o.connect(gn); gn.connect(ctx.destination);
+      gn.gain.setValueAtTime(0.0001, ctx.currentTime + t);
+      gn.gain.exponentialRampToValueAtTime(0.25, ctx.currentTime + t + 0.02);
+      gn.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + t + 0.22);
+      o.start(ctx.currentTime + t); o.stop(ctx.currentTime + t + 0.24);
+    });
+  } catch (e) { /* sem som */ }
+}
+function pSetPhase(ph, run) {
+  P.phase = ph; P.left = pDur(ph); P.running = !!run; P.endAt = run ? Date.now() + P.left : 0;
+  savePomo();
+}
+function pComplete() {
+  pBeep();
+  let nxt = 'foco';
+  if (P.phase === 'foco') {
+    const g = D('goals');
+    g.sessions.push({ id: uid(), subject: g.subjects.some(x => x.id === P.subject) ? P.subject : '', date: todayIso(), min: Math.round(pDur('foco') / 60000), topic: P.topic || '' });
+    save('goals');
+    P.cycle++;
+    nxt = P.cycle % 4 === 0 ? 'longa' : 'curta';
+    toast('Foco concluído. Sessão registrada.');
+  } else toast('Pausa terminou.');
+  pSetPhase(nxt, P.auto);
+  if (UI.tab === 'metas' && !$('.overlay')) render();
+}
+function pTick() {
+  if (P.running && Date.now() >= P.endAt) pComplete();
+  pUpdate();
+}
+function pUpdate() {
+  const left = pLeft(), tot = pDur(P.phase);
+  const t = $('#pomo-time');
+  if (t) {
+    t.textContent = fmtClock(left);
+    const b = $('#pomo-bar i'); if (b) b.style.width = Math.max(0, Math.min(100, (1 - left / tot) * 100)) + '%';
+    const go1 = $('#pomo-go'); if (go1) go1.textContent = P.running ? 'Pausar' : (left < tot ? 'Continuar' : 'Iniciar');
+  }
+  try { document.title = P.running ? `${fmtClock(left)} · ${PH_L[P.phase]} — Planner` : 'Planner'; } catch (e) { /* ignora */ }
+  let pill = $('#pomo-pill');
+  if (P.running && UI.tab !== 'metas') {
+    if (!pill) {
+      pill = h('button', { id: 'pomo-pill', class: 'pomo-pill', type: 'button', 'aria-label': 'Cronômetro rodando. Abrir Metas', onclick: () => go('metas') });
+      document.body.append(pill);
+    }
+    pill.textContent = `${PH_L[P.phase]} ${fmtClock(left)}`;
+  } else if (pill) pill.remove();
+}
+setInterval(pTick, 500);
+
+function pomodoroCard(g) {
+  const num = ph => h('input', { class: 'input sm', type: 'number', min: 1, max: 180, inputmode: 'numeric', value: P.cfg[ph], 'aria-label': 'Minutos de ' + PH_L[ph].toLowerCase(),
+    onchange: e => { P.cfg[ph] = Math.max(1, Math.min(180, Math.round(Number(e.target.value) || 1))); e.target.value = P.cfg[ph]; if (!P.running && P.phase === ph) P.left = pDur(ph); savePomo(); pUpdate(); } });
+  const subj = h('select', { class: 'select sm', id: 'pomo-subj', 'aria-label': 'Matéria do foco', onchange: e => { P.subject = e.target.value; savePomo(); } },
+    h('option', { value: '' }, '(sem matéria)'), g.subjects.map(x => h('option', { value: x.id, selected: x.id === P.subject }, x.name)));
+  const topic = h('input', { class: 'input sm', id: 'pomo-topic', placeholder: 'tema (opcional)', value: P.topic || '', 'aria-label': 'Tema do foco', autocomplete: 'off', oninput: e => { P.topic = e.target.value; savePomo(); } });
+  const toggle = () => {
+    try { if (!P_AC) P_AC = new (window.AudioContext || window.webkitAudioContext)(); P_AC.resume(); } catch (e) { /* ignora */ }
+    if (P.running) { P.left = pLeft(); P.running = false; P.endAt = 0; }
+    else { P.running = true; P.endAt = Date.now() + P.left; }
+    savePomo(); pUpdate();
+  };
+  const phaseBtn = ph => h('button', { class: 'fchip sm', type: 'button', 'aria-pressed': P.phase === ph ? 'true' : 'false', onclick: () => { if (P.phase !== ph) { pSetPhase(ph, false); render(); } } }, PH_L[ph]);
+  const done = P.cycle % 4;
+  const card = h('section', { class: 'card pomo', 'aria-labelledby': 'h-pomo' },
+    h('div', { class: 'card-head' }, h('h3', { id: 'h-pomo' }, 'Pomodoro'), h('span', { class: 'hint' }, 'Registra a sessão sozinho quando o foco termina')),
+    h('div', { class: 'filters', role: 'group', 'aria-label': 'Fase' }, phaseBtn('foco'), phaseBtn('curta'), phaseBtn('longa')),
+    h('div', { class: 'pomo-time', id: 'pomo-time', role: 'timer', 'aria-live': 'off' }, fmtClock(pLeft())),
+    h('div', { class: 'bar', id: 'pomo-bar' }, h('i', { style: 'width:0%' })),
+    h('div', { class: 'pomo-dots', 'aria-label': `${done} de 4 focos neste ciclo` }, [0, 1, 2, 3].map(i => h('i', { class: 'pdot' + (i < done ? ' on' : '') }))),
+    h('div', { class: 'row center', style: 'margin:12px 0' },
+      h('button', { class: 'btn big', id: 'pomo-go', type: 'button', style: 'width:auto;min-width:170px', onclick: toggle }, 'Iniciar'),
+      h('button', { class: 'btn ghost', type: 'button', onclick: () => { pSetPhase(P.phase, false); render(); } }, 'Reiniciar'),
+      h('button', { class: 'btn ghost', type: 'button', onclick: () => { pSetPhase(P.phase === 'foco' ? 'curta' : 'foco', P.running); render(); } }, 'Pular')),
+    h('div', { class: 'add-row' }, subj, topic),
+    h('div', { class: 'pomo-set' },
+      h('label', null, h('span', null, 'foco (min)'), num('foco')), h('label', null, h('span', null, 'pausa (min)'), num('curta')), h('label', null, h('span', null, 'longa (min)'), num('longa'))),
+    h('label', { class: 'hint', style: 'display:flex;align-items:center;gap:8px;margin-top:10px;min-height:44px' },
+      h('input', { type: 'checkbox', checked: P.auto, onchange: e => { P.auto = e.target.checked; savePomo(); } }), 'começar a próxima fase sozinho (deixar rolando)'));
+  setTimeout(pUpdate, 0);
+  return card;
+}
+
 function fmtMin(m) { m = Math.round(m || 0); if (m < 60) return m + ' min'; const hh = Math.floor(m / 60), mm = m % 60; return mm ? `${hh} h ${mm} min` : `${hh} h`; }
 function goalForm(x) {
   const g = D('goals');
