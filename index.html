@@ -1,9 +1,9 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light}[hidden]{display:none!important}img{max-width:100%}</style><title>Planner</title>
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light}[hidden]{display:none!important}img{max-width:100%}</style><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Planner"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="theme-color" content="#f4f4f5"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" type="image/png" href="icon-192.png"><title>Planner</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="color-scheme" content="light only">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Allura&family=Dancing+Script:wght@600&family=Quicksand:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Allura&family=Dancing+Script:wght@600&family=Quicksand:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;1,500&display=swap">
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script><style>
 /* Layout: uma coluna central em cartões, barra inferior rolável, folhas deslizantes (sheets) para formulários.
    Tema único choco-pink, travado em claro. */
@@ -679,6 +679,122 @@ label.fld{display:block;font-weight:700;font-size:13px;color:var(--choc2);margin
   body.nav-off .nav-open{display:grid;position:fixed;left:max(10px,env(safe-area-inset-left,0px));top:calc(10px + env(safe-area-inset-top,0px));z-index:60;width:46px;height:46px;place-items:center;padding:0;border-radius:50%;border:2px solid var(--pink-line);background:var(--choc);color:var(--pink-soft);box-shadow:0 4px 12px rgba(58,33,20,.3);cursor:pointer}
   body.nav-off .nav-open svg{width:22px;height:22px}
 }
+/* ===== visual "cinza e pastel" (inspirado no estilo do sleep my angel; só cores, formas e tipografia) =====
+   Liga com body.look-sma. Sem essa classe vale o visual marrom e rosa original. */
+body.look-sma{
+  --choc:#18181a; --choc2:#27272a; --ink:#18181a;
+  --pink:#d4d4d8; --pink-bg:#f4f4f5; --pink-soft:#ffffff; --pink-line:#e2e2e5; --pink-deep:#c8c8cf;
+  --rose:#b34a66; --rose-soft:#fbe6eb; --muted:#73737a; --white:#ffffff;
+  --font-body:'Plus Jakarta Sans',ui-rounded,-apple-system,'Segoe UI',system-ui,sans-serif;
+  --font-script:'Playfair Display',Georgia,'Times New Roman',serif;
+  --font-title:'Playfair Display',Georgia,'Times New Roman',serif;
+  --radius:20px;
+  --sma-shadow:0 4px 20px rgba(0,0,0,.03);
+  background-color:#f4f4f5;background-image:none;font-size:15px;letter-spacing:-.005em;
+}
+body.look-sma ::placeholder{color:#9e9ea7}
+body.look-sma .topband,body.look-sma .nav::before{display:none}
+body.look-sma h1,body.look-sma h2,body.look-sma h3,body.look-sma h4{font-weight:500}
+body.look-sma .brand h1{font-size:30px;font-style:italic;font-weight:500;letter-spacing:-.01em}
+body.look-sma .page-head h2{font-size:34px;font-style:italic;font-weight:500;letter-spacing:-.01em}
+body.look-sma .page-head .sub{font-weight:500}
+body.look-sma .status{color:#73737a}
+body.look-sma .status button{color:#18181a}
+
+/* cartões */
+body.look-sma .card{background:#fff;border:1px solid #e2e2e5;border-radius:20px;box-shadow:var(--sma-shadow)}
+body.look-sma .card.white{background:#fff}
+body.look-sma .card.choc{background:#18181a;border-color:#18181a;color:#fff}
+body.look-sma .card.choc h3{color:#fff}
+body.look-sma .card.choc .hint{color:#c8c8cf}
+body.look-sma .card h3{font-family:var(--font-script);font-size:22px;font-weight:500;font-style:italic;letter-spacing:-.01em}
+body.look-sma .card .day-title h3{font-size:26px}
+body.look-sma .hint{font-weight:500;color:#73737a}
+
+/* botões */
+body.look-sma .btn{background:#18181a;color:#fff;border:1px solid #18181a;box-shadow:none;font-weight:600;font-size:14px;letter-spacing:0}
+body.look-sma .btn:hover{background:#27272a;border-color:#27272a}
+body.look-sma .btn.ghost{background:#f9f9fa;color:#18181a;border:1px solid #e2e2e5}
+body.look-sma .btn.ghost:hover{background:#ececed;border-color:#c8c8cf}
+body.look-sma .btn.danger{background:#fff;color:#b34a66;border-color:#f0c5d0}
+body.look-sma .btn.small{font-size:13px}
+body.look-sma .btn:focus-visible,body.look-sma .tab:focus-visible{outline:3px solid rgba(24,24,26,.22);outline-offset:2px}
+
+/* campos */
+body.look-sma .input,body.look-sma .select,body.look-sma .textarea{background:#fff;border:1px solid #e2e2e5;border-radius:14px;font-weight:500}
+body.look-sma .input:focus,body.look-sma .select:focus,body.look-sma .textarea:focus{border-color:#c8c8cf;box-shadow:0 0 0 3px rgba(24,24,26,.06)}
+body.look-sma .field>label,body.look-sma .lbl{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:#73737a;font-weight:600}
+
+/* filtros e etiquetas */
+body.look-sma .fchip{background:#e4e4e7;color:#27272a;border:0;font-weight:500;font-size:13px}
+body.look-sma .fchip:hover{background:#d4d4d8}
+body.look-sma .fchip[aria-pressed=true]{background:#27272a;color:#fff}
+body.look-sma .chip{background:#ececed;color:#52525b}
+body.look-sma .chip.soft{background:#ececed;color:#73737a}
+body.look-sma .chip.prio-alta{background:#fbe6eb;color:#b34a66}
+body.look-sma .chip.prio-media{background:#fdede2;color:#b25828}
+body.look-sma .chip.prio-baixa{background:#e3edf8;color:#345c8c}
+body.look-sma .chip.ok{background:#e2ece0;color:#3c6537}
+body.look-sma .chip.late{background:#fdede2;color:#b25828}
+
+/* janelas */
+body.look-sma .overlay{background:rgba(0,0,0,.3);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+body.look-sma .sheet{background:#fff;border:1px solid #e2e2e5;border-bottom:0;border-radius:20px 20px 0 0;box-shadow:0 16px 40px rgba(0,0,0,.12)}
+@media(min-width:640px){body.look-sma .sheet{border-radius:20px;border-bottom:1px solid #e2e2e5}}
+
+/* menu lateral / barra */
+body.look-sma .nav{background:#fff;border:0;border-right:1px solid #e2e2e5}
+body.look-sma .tab{color:#73737a;font-weight:600}
+body.look-sma .tab:hover{background:#f4f4f5;color:#18181a}
+body.look-sma .tab[aria-selected=true]{background:#ececed;color:#18181a}
+body.look-sma .nav-close{background:#f4f4f5;color:#18181a}
+body.look-sma .nav-open{background:#18181a;color:#fff;border-color:#fff}
+body.look-sma .side-brand{background:transparent;border:0;box-shadow:none;color:#18181a}
+body.look-sma .side-brand small{color:#73737a}
+body.look-sma .side-brand b{font-family:var(--font-title);font-style:italic;font-weight:500;color:#18181a}
+body.look-sma .mascot-side{display:none}
+
+/* cabeçalho do computador */
+body.look-sma .hero{background:#fff;background-image:none;border:0;border-bottom:1px solid #e2e2e5;border-radius:0;min-height:0}
+body.look-sma .hero::before,body.look-sma .hero::after{display:none}
+body.look-sma .hero-info>div,body.look-sma .hero-info{color:#18181a}
+body.look-sma .chip-top{background:#ececed;color:#73737a;border:0;box-shadow:none;font-weight:600}
+
+/* calendário do dia */
+body.look-sma .cal-pill,body.look-sma .cal-nav,body.look-sma .cal-segs{border:1px solid #e2e2e5;background:#fff}
+body.look-sma .cal-seg[aria-pressed=true]{background:#18181a;color:#fff}
+body.look-sma .cal-dow.sat,body.look-sma .cal-day.sat .cal-num{color:#594bb0}
+body.look-sma .cal-dow.sun,body.look-sma .cal-day.sun .cal-num{color:#b34a66}
+body.look-sma .cal-day.today .cal-num{box-shadow:inset 0 0 0 2px #18181a}
+body.look-sma .cal-day.sel .cal-num{background:#18181a;color:#fff}
+body.look-sma .cal-day:hover,body.look-sma .cal-nav:hover,body.look-sma .cal-pill:hover{background:#f4f4f5}
+body.look-sma .clover circle[fill-opacity="1"]{fill:#ececed}
+body.look-sma .tf-row{border:1px solid #e2e2e5}
+body.look-sma .tf-row[aria-pressed=true]{background:#18181a;border-color:#18181a;color:#fff}
+body.look-sma .sync-banner{border:1px solid #e2e2e5;background:#fff}
+body.look-sma .sync-h{font-family:var(--font-title);font-style:italic;color:#18181a}
+body.look-sma .sync-hr{border-top:1px dashed #e2e2e5}
+
+/* detalhes */
+body.look-sma .icon-btn{border:1px solid #e2e2e5;background:#fff}
+body.look-sma .icon-btn:hover{background:#f4f4f5}
+body.look-sma .chk{border:1.5px solid #c8c8cf;background:#fff}
+body.look-sma .chk[aria-checked=true]{background:#18181a;border-color:#18181a}
+body.look-sma .bar{height:10px;background:#ececed;border:0}
+body.look-sma .bar>i{background:#18181a}
+body.look-sma .line,body.look-sma .litem,body.look-sma .lk{border-bottom:1px solid #ececed}
+body.look-sma .kv .lead{border-bottom:1.5px dotted #c8c8cf}
+body.look-sma .sep{border-top:1.5px dotted #d4d4d8}
+body.look-sma .total-card{background:#18181a;box-shadow:none;border-radius:20px}
+body.look-sma .total-card .small{color:#c8c8cf}
+body.look-sma .wish-img{background:#f4f4f5}
+body.look-sma .photo-err{background:#fbe6eb;color:#b34a66}
+body.look-sma .folder.drop-zone-on{background:#ececed;border-color:#18181a}
+body.look-sma .hero{padding:14px 28px;min-height:84px;align-items:center}
+body.look-sma .hero .mascot-hero{height:58px!important;left:28px!important;bottom:13px!important}
+body.look-sma .hero-info{background:#f9f9fa;border:1px solid #e2e2e5;box-shadow:none;border-radius:14px}
+body.look-sma input::placeholder,body.look-sma textarea::placeholder{color:#9e9ea7!important}
+body.look-sma .month-btn,body.look-sma .mbtn{border:1px solid #e2e2e5}
 </style></head><body>
 <script>
 (() => {
@@ -3076,6 +3192,11 @@ function openSaveSheet() {
   const body = h('div', null,
     sync,
     sync ? h('hr', { class: 'sync-hr' }) : null,
+    h('h4', { class: 'sync-h' }, 'Visual'),
+    (() => { const w = h('div', { class: 'row', style: 'margin:8px 0 14px' });
+      const draw = () => { w.replaceChildren(...[['sma', 'Cinza e pastel'], ['choco', 'Marrom e rosa']].map(([v, l]) => h('button', { class: 'fchip', type: 'button', 'aria-pressed': currentLook() === v ? 'true' : 'false', onclick: () => { setLook(v); draw(); } }, l))); };
+      draw(); return w; })(),
+    /iPhone|iPad|iPod/.test(navigator.userAgent) && !navigator.standalone ? h('p', { class: 'hint', style: 'margin:0 0 12px' }, 'Dica: para abrir como app, toque em Compartilhar (o quadrado com a seta) e depois em “Adicionar à Tela de Início”.') : null,
     h('p', { style: 'margin:4px 0 12px;font-weight:600' }, FB.ready ? 'Cópia de segurança' : where),
     h('div', { class: 'row' },
       h('button', { class: 'btn', type: 'button', onclick: async () => { await flush(); msg.textContent = 'Salvo agora.'; } }, 'Salvar agora'),
@@ -3097,7 +3218,14 @@ function openSaveSheet() {
   openSheet('Salvar', body);
 }
 
+function currentLook() { try { return localStorage.getItem('pd_look') === 'choco' ? 'choco' : 'sma'; } catch (e) { return 'sma'; } }
+function setLook(v) {
+  try { localStorage.setItem('pd_look', v); } catch (e) { /* ignora */ }
+  document.body.classList.toggle('look-sma', v === 'sma');
+  const m = document.querySelector('meta[name=theme-color]'); if (m) m.setAttribute('content', v === 'sma' ? '#f4f4f5' : '#3a2114');
+}
 function buildShell() {
+  document.body.classList.toggle('look-sma', currentLook() === 'sma');
   document.documentElement.lang = 'pt-BR';
   const app = h('div', { class: 'app' },
     h('div', { class: 'brand' }, h('img', { class: 'mascot-brand', src: MASCOT, alt: '' }), h('h1', null, 'Planner')),
@@ -3134,6 +3262,7 @@ function buildShell() {
   if (RENDER[t]) UI.tab = t;
   render();
   try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist(); } catch (e) { /* ignora */ }
+  try { if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) navigator.serviceWorker.register('sw.js').catch(() => {}); } catch (e) { /* ignora */ }
   if (!fbInit()) connectCloud(); else render();
 })();
 
