@@ -1,9 +1,9 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light}[hidden]{display:none!important}img{max-width:100%}</style><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Planner"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="theme-color" content="#f4f4f5"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" type="image/png" href="icon-192.png"><title>Planner</title>
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light}[hidden]{display:none!important}img{max-width:100%}</style><script>try{var m=localStorage.getItem("pd_mode");if(m==="dark"||(m==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches))document.documentElement.classList.add("dark")}catch(e){}</script><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Planner"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="theme-color" content="#f4f4f5"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" type="image/png" href="icon-192.png"><title>Planner</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="color-scheme" content="light only">
+<meta name="color-scheme" content="light dark">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Allura&family=Dancing+Script:wght@600&family=Quicksand:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;1,500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Allura&family=Dancing+Script:wght@600&family=Quicksand:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script><style>
 /* Layout: uma coluna central em cartões, barra inferior rolável, folhas deslizantes (sheets) para formulários.
    Tema único choco-pink, travado em claro. */
@@ -679,122 +679,275 @@ label.fld{display:block;font-weight:700;font-size:13px;color:var(--choc2);margin
   body.nav-off .nav-open{display:grid;position:fixed;left:max(10px,env(safe-area-inset-left,0px));top:calc(10px + env(safe-area-inset-top,0px));z-index:60;width:46px;height:46px;place-items:center;padding:0;border-radius:50%;border:2px solid var(--pink-line);background:var(--choc);color:var(--pink-soft);box-shadow:0 4px 12px rgba(58,33,20,.3);cursor:pointer}
   body.nav-off .nav-open svg{width:22px;height:22px}
 }
+
+/* rótulos alternativos do calendário (o visual cinza e pastel mostra a versão minimalista) */
+.cal-dots,.cal-pill-label,.cal-dow .l3,.cal-seg .l3{display:none}
+
+html.dark{color-scheme:dark;background:#121214}
+
+/* ===== modo noturno (Marrom e rosa) ===== */
+body.dark:not(.look-sma){
+  --choc:#f7d7e2; --choc2:#f0bcd0; --ink:#f4e4ea;
+  --pink:#4a2a38; --pink-bg:#24171a; --pink-soft:#2c1d21; --pink-line:#5a3a48; --pink-deep:#7a4a5e;
+  --rose:#f08aaa; --rose-soft:#42262f; --muted:#c79aac; --white:#2c1d21;
+  background-color:#1d1215;
+  background-image:radial-gradient(circle at 50% 50%,#3a2229 0.95px,rgba(58,34,41,.55) 1.25px,rgba(58,34,41,0) 1.7px);
+}
+body.dark:not(.look-sma) .topband{background:#120b0d}
+body.dark:not(.look-sma) .chip.prio-media{background:#42262f;color:#f2b4c8}
+body.dark:not(.look-sma) .chip.late{background:#4a3018;color:#f2c08a}
+body.dark:not(.look-sma) .bar{background:#2c1d21}
+body.dark:not(.look-sma) .wish-img{background:repeating-linear-gradient(45deg,#2c1d21,#2c1d21 8px,#33222a 8px,#33222a 16px)}
+body.dark:not(.look-sma) .photo-err{background:#4a2330;color:#ff9db3}
+body.dark:not(.look-sma) .folder.drop-zone-on{background:#42262f}
+body.dark:not(.look-sma) .sheet{background:#2c1d21}
+body.dark:not(.look-sma) .crop-stage canvas{background:#2c1d21}
+body.dark:not(.look-sma) .hero{background-color:#3a2229;background-image:radial-gradient(circle at 50% 50%,#4d2d3a 1.1px,rgba(77,45,58,0) 1.9px),linear-gradient(135deg,#3a2229,#2c1a20)}
+body.dark:not(.look-sma) .nav{background:#120b0d}
+body.dark:not(.look-sma) .clover circle{fill:#3a2a30}
+body.dark:not(.look-sma) button.primary,body.dark:not(.look-sma) .btn.primary{color:#24171a}
+@media (min-width:900px){body.dark:not(.look-sma) .tab{color:#e8bccb}body.dark:not(.look-sma) .tab[aria-selected=true]{color:#f7d7e2;background:#3a2229}}
+@media (max-width:899px){body.dark:not(.look-sma) .tab{color:#e8bccb}}
+body.dark:not(.look-sma) .hero-info{background:rgba(44,29,33,.92)}
+body.dark:not(.look-sma) .select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%23f0bcd0' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+body.dark:not(.look-sma) .input::placeholder,body.dark:not(.look-sma) .textarea::placeholder{color:#a07888}
+
+/* listas como pastas */
+.list-grid{display:grid;gap:14px;grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(min-width:700px){.list-grid{grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}}
+.lt{background:var(--white);border:2px solid var(--pink-line);border-radius:22px;overflow:hidden;display:flex;flex-direction:column;min-width:0}
+.lt-open{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;gap:2px;padding:0 0 6px;min-width:0}
+.lt-open:focus-visible{outline:3px solid var(--rose);outline-offset:-3px}
+.lt-cover{aspect-ratio:4/3;background:var(--pink-bg);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.lt-cover img{width:100%;height:100%;object-fit:cover;display:block}
+.lt-ph{font-size:44px;font-weight:700;color:var(--pink-deep)}
+.lt-name{padding:8px 12px 0;font-weight:700;color:var(--choc);overflow-wrap:anywhere}
+.lt-sum{padding:0 12px;font-size:12.5px;color:var(--muted)}
+.lt-bar{display:flex;gap:4px;align-items:center;justify-content:flex-end;padding:4px 8px 8px;border-top:1px solid var(--pink-line)}
+.lt-bar .icon-btn[disabled]{opacity:.35}
+.lo-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.lo-title{display:flex;align-items:center;gap:12px;flex:1;min-width:0}
+.lo-cover{width:56px;height:56px;border-radius:14px;overflow:hidden;flex:none}
+.lo-cover img{width:100%;height:100%;object-fit:cover;display:block}
+.lo-note{min-height:140px;width:100%}
+.lt-bar{flex-wrap:wrap;justify-content:center}
+.lt-bar .icon-btn,.lt-bar .handle{min-width:44px;min-height:44px;width:44px;height:44px}
+
+/* hábitos: quadradinhos */
+.hcell[aria-checked=true]{background:var(--hc,var(--choc));border-color:var(--hc,var(--choc))}
+.hab{background:var(--white);border:2px solid var(--pink-line);border-radius:22px;padding:14px 16px 16px;margin:0 0 14px}
+.hab-head{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.hab-name{display:flex;align-items:center;gap:8px;font-size:19px;margin:0}
+.hab-name .cdot{width:12px;height:12px;flex:none}
+.hab-month{min-width:150px;text-align:center}
+.hab-today{width:44px;height:44px;border-radius:50%;border:2px solid var(--hc);background:transparent;cursor:pointer;position:relative;flex:none;padding:0}
+.hab-today.on{background:var(--hc)}
+.hab-today.on::after{content:"";position:absolute;left:15px;top:8px;width:8px;height:15px;border:solid #fff;border-width:0 3px 3px 0;transform:rotate(45deg)}
+.hsq-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
+.hsq-dow{text-align:center;font-size:11px;font-weight:700;color:var(--muted);padding-bottom:2px}
+.hsq{aspect-ratio:1;border:0;border-radius:8px;background:var(--pink-bg);color:var(--muted);font:inherit;font-size:12px;font-weight:600;cursor:pointer;padding:0;min-width:0;min-height:36px}
+.hsq.on{background:var(--hc);color:#fff}
+.hsq.today{outline:2px solid var(--hc);outline-offset:2px}
+.hsq:focus-visible,.hab-today:focus-visible{outline:3px solid var(--rose);outline-offset:2px}
+
+.pomo-rain{align-items:center;margin-top:10px}
+.pomo-vol{flex:1;min-width:90px;min-height:44px;accent-color:var(--rose)}
+
+.word-img{display:flex;justify-content:center;align-items:center;min-height:120px;margin:4px auto 0;max-width:100%}
+.word-img img{max-width:100%;max-height:340px;border-radius:18px;display:block;object-fit:contain}
+
+/* imagem do ano */
+.word-img{all:unset;box-sizing:border-box;display:flex;justify-content:center;align-items:center;width:100%;min-height:160px;margin-top:10px;cursor:pointer;border-radius:20px}
+.word-img:focus-visible{outline:3px solid var(--rose);outline-offset:3px}
+.word-img.empty{border:2px dashed var(--pink-deep);color:var(--pink);text-align:center;padding:24px;flex-direction:column}
+.word-img.empty span{display:flex;flex-direction:column;align-items:center;gap:6px;font-weight:600}
+.word-img.empty b{font-size:34px;line-height:1;font-weight:400}
+/* hábitos: visão do ano */
+.hyear{display:grid;gap:18px 16px;grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}
+.hmonth-t{font-weight:700;text-transform:capitalize;margin-bottom:6px;color:var(--choc)}
+.hyear .hsq{min-height:0;font-size:10.5px;border-radius:6px}
+.hyear .hsq-grid{gap:3px}
+/* seletor de cor */
+.swatches{display:grid;grid-template-columns:repeat(auto-fill,minmax(48px,1fr));gap:12px;padding:14px;background:var(--pink-bg);border-radius:20px;border:2px solid var(--pink-line)}
+.sw,.sw-custom{width:44px;height:44px;border-radius:50%;border:0;box-shadow:inset 0 0 0 2px rgba(255,255,255,.55),0 2px 6px rgba(0,0,0,.14);transition:transform .12s;position:relative;justify-self:center}
+.sw:hover,.sw-custom:hover{transform:scale(1.08)}
+.sw.on{box-shadow:inset 0 0 0 2px rgba(255,255,255,.7),0 0 0 3px var(--white),0 0 0 6px var(--choc);transform:scale(1.04)}
+.sw.on::after{content:"";position:absolute;left:16px;top:9px;width:9px;height:17px;border:solid #fff;border-width:0 3px 3px 0;transform:rotate(45deg);filter:drop-shadow(0 0 2px rgba(0,0,0,.45))}
+.sw-custom{border:0;font-size:22px;font-weight:700;color:#fff}
+.sw:focus-visible,.sw-custom:focus-within{outline:3px solid var(--rose);outline-offset:3px}
 /* ===== visual "cinza e pastel" (inspirado no estilo do sleep my angel; só cores, formas e tipografia) =====
    Liga com body.look-sma. Sem essa classe vale o visual marrom e rosa original. */
 body.look-sma{
-  --choc:#18181a; --choc2:#27272a; --ink:#18181a;
-  --pink:#d4d4d8; --pink-bg:#f4f4f5; --pink-soft:#ffffff; --pink-line:#e2e2e5; --pink-deep:#c8c8cf;
-  --rose:#b34a66; --rose-soft:#fbe6eb; --muted:#73737a; --white:#ffffff;
+  --s-bg:#f4f4f5; --s-surface:#ffffff; --s-card:#f9f9fa; --s-subtle:#ececed; --s-pill:#e4e4e7; --s-pill-h:#d4d4d8;
+  --s-line:#e2e2e5; --s-line2:#c8c8cf; --s-ink:#18181a; --s-ink2:#27272a; --s-on-ink:#ffffff; --s-muted:#73737a; --s-light:#9e9ea7;
+  --s-pink:#fbe6eb; --s-pink-t:#b34a66; --s-peach:#fdede2; --s-peach-t:#b25828; --s-blue:#e3edf8; --s-blue-t:#345c8c; --s-green:#e2ece0; --s-green-t:#3c6537; --s-lav-t:#594bb0; --s-pink-line:#f0c5d0; --s-sun:#e8617e;
+  --s-ring:rgba(24,24,26,.22); --s-ring2:rgba(24,24,26,.06); --s-shadow:0 4px 20px rgba(0,0,0,.03); --s-backdrop:rgba(0,0,0,.3);
+  --choc:var(--s-ink); --choc2:var(--s-ink2); --ink:var(--s-ink);
+  --pink:var(--s-line2); --pink-bg:var(--s-bg); --pink-soft:var(--s-on-ink); --pink-line:var(--s-line); --pink-deep:var(--s-line2);
+  --rose:var(--s-pink-t); --rose-soft:var(--s-pink); --muted:var(--s-muted); --white:var(--s-surface);
   --font-body:'Plus Jakarta Sans',ui-rounded,-apple-system,'Segoe UI',system-ui,sans-serif;
-  --font-script:'Playfair Display',Georgia,'Times New Roman',serif;
-  --font-title:'Playfair Display',Georgia,'Times New Roman',serif;
+  --font-script:'Plus Jakarta Sans',ui-rounded,-apple-system,'Segoe UI',system-ui,sans-serif;
+  --font-mono:'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;
+  --font-cal:'Plus Jakarta Sans',ui-rounded,-apple-system,'Segoe UI',system-ui,sans-serif;
+  --font-title:'Plus Jakarta Sans',ui-rounded,-apple-system,'Segoe UI',system-ui,sans-serif;
   --radius:20px;
-  --sma-shadow:0 4px 20px rgba(0,0,0,.03);
-  background-color:#f4f4f5;background-image:none;font-size:15px;letter-spacing:-.005em;
+  --sma-shadow:var(--s-shadow);
+  background-color:var(--s-bg);background-image:none;font-size:15px;letter-spacing:-.005em;
 }
-body.look-sma ::placeholder{color:#9e9ea7}
+body.look-sma ::placeholder{color:var(--s-light)}
 body.look-sma .topband,body.look-sma .nav::before{display:none}
-body.look-sma h1,body.look-sma h2,body.look-sma h3,body.look-sma h4{font-weight:500}
-body.look-sma .brand h1{font-size:30px;font-style:italic;font-weight:500;letter-spacing:-.01em}
-body.look-sma .page-head h2{font-size:34px;font-style:italic;font-weight:500;letter-spacing:-.01em}
+body.look-sma h1,body.look-sma h2,body.look-sma h3,body.look-sma h4{font-weight:600}
+body.look-sma .brand h1{font-size:26px;font-weight:600;letter-spacing:-.01em}
+body.look-sma .page-head h2{font-size:30px;font-weight:600;letter-spacing:-.01em}
 body.look-sma .page-head .sub{font-weight:500}
-body.look-sma .status{color:#73737a}
-body.look-sma .status button{color:#18181a}
+body.look-sma .status{color:var(--s-muted)}
+body.look-sma .status button{color:var(--s-ink)}
 
 /* cartões */
-body.look-sma .card{background:#fff;border:1px solid #e2e2e5;border-radius:20px;box-shadow:var(--sma-shadow)}
-body.look-sma .card.white{background:#fff}
-body.look-sma .card.choc{background:#18181a;border-color:#18181a;color:#fff}
-body.look-sma .card.choc h3{color:#fff}
-body.look-sma .card.choc .hint{color:#c8c8cf}
-body.look-sma .card h3{font-family:var(--font-script);font-size:22px;font-weight:500;font-style:italic;letter-spacing:-.01em}
-body.look-sma .card .day-title h3{font-size:26px}
-body.look-sma .hint{font-weight:500;color:#73737a}
+body.look-sma .card{background:var(--s-surface);border:1px solid var(--s-line);border-radius:20px;box-shadow:var(--sma-shadow)}
+body.look-sma .card.white{background:var(--s-surface)}
+body.look-sma .card.choc{background:var(--s-ink);border-color:var(--s-ink);color:var(--s-on-ink)}
+body.look-sma .card.choc h3{color:var(--s-on-ink)}
+body.look-sma .card.choc .hint{color:var(--s-line2)}
+body.look-sma .card h3{font-family:var(--font-script);font-size:19px;font-weight:700;letter-spacing:-.02em}
+body.look-sma .card .day-title h3{font-size:24px}
+body.look-sma .hint{font-weight:500;color:var(--s-muted)}
 
 /* botões */
-body.look-sma .btn{background:#18181a;color:#fff;border:1px solid #18181a;box-shadow:none;font-weight:600;font-size:14px;letter-spacing:0}
-body.look-sma .btn:hover{background:#27272a;border-color:#27272a}
-body.look-sma .btn.ghost{background:#f9f9fa;color:#18181a;border:1px solid #e2e2e5}
-body.look-sma .btn.ghost:hover{background:#ececed;border-color:#c8c8cf}
-body.look-sma .btn.danger{background:#fff;color:#b34a66;border-color:#f0c5d0}
+body.look-sma .btn{background:var(--s-ink);color:var(--s-on-ink);border:1px solid var(--s-ink);box-shadow:none;font-weight:600;font-size:14px;letter-spacing:0}
+body.look-sma .btn:hover{background:var(--s-ink2);border-color:var(--s-ink2)}
+body.look-sma .btn.ghost{background:var(--s-card);color:var(--s-ink);border:1px solid var(--s-line)}
+body.look-sma .btn.ghost:hover{background:var(--s-subtle);border-color:var(--s-line2)}
+body.look-sma .btn.danger{background:var(--s-surface);color:var(--s-pink-t);border-color:var(--s-pink-line)}
 body.look-sma .btn.small{font-size:13px}
-body.look-sma .btn:focus-visible,body.look-sma .tab:focus-visible{outline:3px solid rgba(24,24,26,.22);outline-offset:2px}
+body.look-sma .btn:focus-visible,body.look-sma .tab:focus-visible{outline:3px solid var(--s-ring);outline-offset:2px}
 
 /* campos */
-body.look-sma .input,body.look-sma .select,body.look-sma .textarea{background:#fff;border:1px solid #e2e2e5;border-radius:14px;font-weight:500}
-body.look-sma .input:focus,body.look-sma .select:focus,body.look-sma .textarea:focus{border-color:#c8c8cf;box-shadow:0 0 0 3px rgba(24,24,26,.06)}
-body.look-sma .field>label,body.look-sma .lbl{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:#73737a;font-weight:600}
+body.look-sma .input,body.look-sma .select,body.look-sma .textarea{background:var(--s-surface);border:1px solid var(--s-line);border-radius:14px;font-weight:500}
+body.look-sma .input:focus,body.look-sma .select:focus,body.look-sma .textarea:focus{border-color:var(--s-line2);box-shadow:0 0 0 3px var(--s-ring2)}
+body.look-sma .field>label,body.look-sma .lbl{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--s-muted);font-weight:600}
 
 /* filtros e etiquetas */
-body.look-sma .fchip{background:#e4e4e7;color:#27272a;border:0;font-weight:500;font-size:13px}
-body.look-sma .fchip:hover{background:#d4d4d8}
-body.look-sma .fchip[aria-pressed=true]{background:#27272a;color:#fff}
-body.look-sma .chip{background:#ececed;color:#52525b}
-body.look-sma .chip.soft{background:#ececed;color:#73737a}
-body.look-sma .chip.prio-alta{background:#fbe6eb;color:#b34a66}
-body.look-sma .chip.prio-media{background:#fdede2;color:#b25828}
-body.look-sma .chip.prio-baixa{background:#e3edf8;color:#345c8c}
-body.look-sma .chip.ok{background:#e2ece0;color:#3c6537}
-body.look-sma .chip.late{background:#fdede2;color:#b25828}
+body.look-sma .fchip{background:var(--s-pill);color:var(--s-ink2);border:0;font-weight:500;font-size:13px}
+body.look-sma .fchip:hover{background:var(--s-pill-h)}
+body.look-sma .fchip[aria-pressed=true]{background:var(--s-ink2);color:var(--s-on-ink)}
+body.look-sma .chip{background:var(--s-subtle);color:var(--s-muted)}
+body.look-sma .chip.soft{background:var(--s-subtle);color:var(--s-muted)}
+body.look-sma .chip.prio-alta{background:var(--s-pink);color:var(--s-pink-t)}
+body.look-sma .chip.prio-media{background:var(--s-peach);color:var(--s-peach-t)}
+body.look-sma .chip.prio-baixa{background:var(--s-blue);color:var(--s-blue-t)}
+body.look-sma .chip.ok{background:var(--s-green);color:var(--s-green-t)}
+body.look-sma .chip.late{background:var(--s-peach);color:var(--s-peach-t)}
 
 /* janelas */
-body.look-sma .overlay{background:rgba(0,0,0,.3);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
-body.look-sma .sheet{background:#fff;border:1px solid #e2e2e5;border-bottom:0;border-radius:20px 20px 0 0;box-shadow:0 16px 40px rgba(0,0,0,.12)}
-@media(min-width:640px){body.look-sma .sheet{border-radius:20px;border-bottom:1px solid #e2e2e5}}
+body.look-sma .overlay{background:var(--s-backdrop);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+body.look-sma .sheet{background:var(--s-surface);border:1px solid var(--s-line);border-bottom:0;border-radius:20px 20px 0 0;box-shadow:0 16px 40px rgba(0,0,0,.12)}
+@media(min-width:640px){body.look-sma .sheet{border-radius:20px;border-bottom:1px solid var(--s-line)}}
 
 /* menu lateral / barra */
-body.look-sma .nav{background:#fff;border:0;border-right:1px solid #e2e2e5}
-body.look-sma .tab{color:#73737a;font-weight:600}
-body.look-sma .tab:hover{background:#f4f4f5;color:#18181a}
-body.look-sma .tab[aria-selected=true]{background:#ececed;color:#18181a}
-body.look-sma .nav-close{background:#f4f4f5;color:#18181a}
-body.look-sma .nav-open{background:#18181a;color:#fff;border-color:#fff}
-body.look-sma .side-brand{background:transparent;border:0;box-shadow:none;color:#18181a}
-body.look-sma .side-brand small{color:#73737a}
-body.look-sma .side-brand b{font-family:var(--font-title);font-style:italic;font-weight:500;color:#18181a}
+body.look-sma .nav{background:var(--s-surface);border:0;border-right:1px solid var(--s-line)}
+body.look-sma .tab{color:var(--s-muted);font-weight:600}
+body.look-sma .tab:hover{background:var(--s-bg);color:var(--s-ink)}
+body.look-sma .tab[aria-selected=true]{background:var(--s-subtle);color:var(--s-ink)}
+body.look-sma .nav-close{background:var(--s-bg);color:var(--s-ink)}
+body.look-sma .nav-open{background:var(--s-ink);color:var(--s-on-ink);border-color:var(--s-surface)}
+body.look-sma .side-brand{background:transparent;border:0;box-shadow:none;color:var(--s-ink)}
+body.look-sma .side-brand small{color:var(--s-muted)}
+body.look-sma .side-brand b{font-family:var(--font-title);font-weight:600;font-size:22px;letter-spacing:-.01em;color:var(--s-ink)}
 body.look-sma .mascot-side{display:none}
 
 /* cabeçalho do computador */
-body.look-sma .hero{background:#fff;background-image:none;border:0;border-bottom:1px solid #e2e2e5;border-radius:0;min-height:0}
+body.look-sma .hero{background:var(--s-surface);background-image:none;border:0;border-bottom:1px solid var(--s-line);border-radius:0;min-height:0}
 body.look-sma .hero::before,body.look-sma .hero::after{display:none}
-body.look-sma .hero-info>div,body.look-sma .hero-info{color:#18181a}
-body.look-sma .chip-top{background:#ececed;color:#73737a;border:0;box-shadow:none;font-weight:600}
+body.look-sma .hero-info>div,body.look-sma .hero-info{color:var(--s-ink)}
+body.look-sma .chip-top{background:var(--s-subtle);color:var(--s-muted);border:0;box-shadow:none;font-weight:600}
 
 /* calendário do dia */
-body.look-sma .cal-pill,body.look-sma .cal-nav,body.look-sma .cal-segs{border:1px solid #e2e2e5;background:#fff}
-body.look-sma .cal-seg[aria-pressed=true]{background:#18181a;color:#fff}
-body.look-sma .cal-dow.sat,body.look-sma .cal-day.sat .cal-num{color:#594bb0}
-body.look-sma .cal-dow.sun,body.look-sma .cal-day.sun .cal-num{color:#b34a66}
-body.look-sma .cal-day.today .cal-num{box-shadow:inset 0 0 0 2px #18181a}
-body.look-sma .cal-day.sel .cal-num{background:#18181a;color:#fff}
-body.look-sma .cal-day:hover,body.look-sma .cal-nav:hover,body.look-sma .cal-pill:hover{background:#f4f4f5}
-body.look-sma .clover circle[fill-opacity="1"]{fill:#ececed}
-body.look-sma .tf-row{border:1px solid #e2e2e5}
-body.look-sma .tf-row[aria-pressed=true]{background:#18181a;border-color:#18181a;color:#fff}
-body.look-sma .sync-banner{border:1px solid #e2e2e5;background:#fff}
-body.look-sma .sync-h{font-family:var(--font-title);font-style:italic;color:#18181a}
-body.look-sma .sync-hr{border-top:1px dashed #e2e2e5}
+body.look-sma .cal-pill,body.look-sma .cal-nav,body.look-sma .cal-segs{border:1px solid var(--s-line);background:var(--s-surface)}
+body.look-sma .cal-seg[aria-pressed=true]{background:var(--s-ink);color:var(--s-on-ink)}
+body.look-sma .cal-dow.sat,body.look-sma .cal-day.sat .cal-num{color:var(--s-lav-t)}
+body.look-sma .cal-dow.sun,body.look-sma .cal-day.sun .cal-num{color:var(--s-pink-t)}
+body.look-sma .cal-day.today .cal-num{box-shadow:inset 0 0 0 2px var(--s-ink)}
+body.look-sma .cal-day.sel .cal-num{background:var(--s-ink);color:var(--s-on-ink)}
+body.look-sma .cal-day:hover,body.look-sma .cal-nav:hover,body.look-sma .cal-pill:hover{background:var(--s-bg)}
+body.look-sma .clover circle[fill-opacity="1"]{fill:var(--s-subtle)}
+body.look-sma .tf-row{border:1px solid var(--s-line)}
+body.look-sma .tf-row[aria-pressed=true]{background:var(--s-ink);border-color:var(--s-ink);color:var(--s-on-ink)}
+body.look-sma .sync-banner{border:1px solid var(--s-line);background:var(--s-surface)}
+body.look-sma .sync-h{font-family:var(--font-title);font-weight:600;color:var(--s-ink)}
+body.look-sma .sync-hr{border-top:1px dashed var(--s-line)}
 
 /* detalhes */
-body.look-sma .icon-btn{border:1px solid #e2e2e5;background:#fff}
-body.look-sma .icon-btn:hover{background:#f4f4f5}
-body.look-sma .chk{border:1.5px solid #c8c8cf;background:#fff}
-body.look-sma .chk[aria-checked=true]{background:#18181a;border-color:#18181a}
-body.look-sma .bar{height:10px;background:#ececed;border:0}
-body.look-sma .bar>i{background:#18181a}
-body.look-sma .line,body.look-sma .litem,body.look-sma .lk{border-bottom:1px solid #ececed}
-body.look-sma .kv .lead{border-bottom:1.5px dotted #c8c8cf}
-body.look-sma .sep{border-top:1.5px dotted #d4d4d8}
-body.look-sma .total-card{background:#18181a;box-shadow:none;border-radius:20px}
-body.look-sma .total-card .small{color:#c8c8cf}
-body.look-sma .wish-img{background:#f4f4f5}
-body.look-sma .photo-err{background:#fbe6eb;color:#b34a66}
-body.look-sma .folder.drop-zone-on{background:#ececed;border-color:#18181a}
+body.look-sma .icon-btn{border:1px solid var(--s-line);background:var(--s-surface)}
+body.look-sma .icon-btn:hover{background:var(--s-bg)}
+body.look-sma .chk{border:1.5px solid var(--s-line2);background:var(--s-surface)}
+body.look-sma .chk[aria-checked=true]{background:var(--s-ink);border-color:var(--s-ink)}
+body.look-sma .bar{height:10px;background:var(--s-subtle);border:0}
+body.look-sma .bar>i{background:var(--s-ink)}
+body.look-sma .line,body.look-sma .litem,body.look-sma .lk{border-bottom:1px solid var(--s-subtle)}
+body.look-sma .kv .lead{border-bottom:1.5px dotted var(--s-line2)}
+body.look-sma .sep{border-top:1.5px dotted var(--s-pill-h)}
+body.look-sma .total-card{background:var(--s-ink);box-shadow:none;border-radius:20px}
+body.look-sma .total-card .small{color:var(--s-line2)}
+body.look-sma .wish-img{background:var(--s-bg)}
+body.look-sma .photo-err{background:var(--s-pink);color:var(--s-pink-t)}
+body.look-sma .folder.drop-zone-on{background:var(--s-subtle);border-color:var(--s-ink)}
 body.look-sma .hero{padding:14px 28px;min-height:84px;align-items:center}
 body.look-sma .hero .mascot-hero{height:58px!important;left:28px!important;bottom:13px!important}
-body.look-sma .hero-info{background:#f9f9fa;border:1px solid #e2e2e5;box-shadow:none;border-radius:14px}
-body.look-sma input::placeholder,body.look-sma textarea::placeholder{color:#9e9ea7!important}
-body.look-sma .month-btn,body.look-sma .mbtn{border:1px solid #e2e2e5}
+body.look-sma .hero-info{background:var(--s-card);border:1px solid var(--s-line);box-shadow:none;border-radius:14px}
+body.look-sma input::placeholder,body.look-sma textarea::placeholder{color:var(--s-light)!important}
+body.look-sma .month-btn,body.look-sma .mbtn{border:1px solid var(--s-line)}
+
+/* tipografia: textos pequenos em fonte mono, como no site de referência */
+body.look-sma .status,body.look-sma .chip-top,body.look-sma .hero-info,body.look-sma .status button{font-family:var(--font-mono);letter-spacing:.02em}
+body.look-sma .status,body.look-sma .status button{font-size:11.5px}
+body.look-sma .hero-info{font-size:12px;font-weight:500}
+body.look-sma .chip-top{font-size:10.5px;font-weight:500}
+
+/* calendário minimalista */
+body.look-sma .cal .clover,body.look-sma .tf-row .clover{display:none}
+body.look-sma .cal-head{gap:6px 12px;margin-bottom:6px}
+body.look-sma .cal-title{font-family:var(--font-cal);font-weight:700;font-size:19px;letter-spacing:0;color:var(--s-ink)}
+body.look-sma .cal-pill{border:0;background:transparent;min-height:44px;padding:0 6px 0 0;gap:7px;font-family:var(--font-mono);font-size:12px;font-weight:500;color:var(--s-muted)}
+body.look-sma .cal-pill:hover{background:transparent;color:var(--s-ink)}
+body.look-sma .cal-pill-label{display:inline}
+body.look-sma .caret{border-left-width:4px;border-right-width:4px;border-top-width:5px;border-top-color:var(--s-light)}
+body.look-sma .cal-ctl{gap:2px}
+body.look-sma .cal-segs{border:0;background:transparent;gap:2px;overflow:visible}
+body.look-sma .cal-seg{min-width:44px;padding:0 8px;border-radius:0;background:transparent;font-family:var(--font-mono);font-size:12px;font-weight:500;color:var(--s-light);border-bottom:2px solid transparent}
+body.look-sma .cal-seg .l1,body.look-sma .cal-dow .l1{display:none}
+body.look-sma .cal-seg .l3,body.look-sma .cal-dow .l3{display:inline}
+body.look-sma .cal-seg[aria-pressed=true]{background:transparent;color:var(--s-ink);border-bottom-color:var(--s-ink)}
+body.look-sma .cal-nav{border:0;background:transparent;width:44px;color:var(--s-muted);font-size:22px}
+body.look-sma .cal-nav:hover{background:var(--s-bg);color:var(--s-ink)}
+body.look-sma .cal-grid{gap:0}
+body.look-sma .cal-dow{font-family:var(--font-mono);font-size:10.5px;font-weight:500;color:var(--s-light);letter-spacing:.04em;padding:6px 0 4px}
+body.look-sma .cal-dow.sat{color:var(--s-light)}
+body.look-sma .cal-dow.sun,body.look-sma .cal-day.sun .cal-num{color:var(--s-sun)}
+body.look-sma .cal-day.sat .cal-num{color:var(--s-ink)}
+body.look-sma .cal-day{gap:3px;padding:4px 0 6px;min-height:50px;border-radius:12px}
+body.look-sma .cal-day:hover{background:var(--s-bg)}
+body.look-sma .cal-num{font-family:var(--font-cal);font-weight:700;font-size:16px;min-width:34px;height:34px;color:var(--s-ink)}
+body.look-sma .cal-day.today .cal-num{background:rgba(232,97,126,.12);box-shadow:none}
+body.look-sma .cal-day.sel .cal-num{background:var(--s-ink);color:var(--s-on-ink)}
+body.look-sma .cal-dots{display:flex;gap:3px;height:6px;align-items:center;justify-content:center}
+body.look-sma .cal-dots i{width:5px;height:5px;border-radius:50%;display:block}
+body.look-sma .cal-day[aria-pressed=true] .cal-num{background:var(--s-ink);color:var(--s-on-ink)}
+@media (max-width:640px){
+  body.look-sma .cal-title{font-size:17px}
+  body.look-sma .cal-num{min-width:32px;height:32px;font-size:15px}
+}
+
+/* ===== modo noturno ===== */
+body.look-sma.dark{
+  --s-bg:#121214; --s-surface:#1c1c1f; --s-card:#232327; --s-subtle:#2a2a2f; --s-pill:#2e2e33; --s-pill-h:#3a3a40;
+  --s-line:#2f2f35; --s-line2:#46464e; --s-ink:#f4f4f5; --s-ink2:#e4e4e7; --s-on-ink:#18181a; --s-muted:#a1a1aa; --s-light:#71717a;
+  --s-pink:#3a2128; --s-pink-t:#f08aa3; --s-peach:#3a2a1e; --s-peach-t:#f0a274; --s-blue:#1f2b3a; --s-blue-t:#8db4e6; --s-green:#223024; --s-green-t:#8fc387; --s-lav-t:#a99cf0; --s-pink-line:#5a3440; --s-sun:#f0708a;
+  --s-ring:rgba(244,244,245,.35); --s-ring2:rgba(244,244,245,.1); --s-shadow:0 4px 20px rgba(0,0,0,.35); --s-backdrop:rgba(0,0,0,.6);
+}
+body.look-sma.dark .cal-day.today .cal-num{background:rgba(240,112,138,.2)}
+body.look-sma.dark img.mascot-hero,body.look-sma.dark img.mascot-brand{background:#f4f4f5;border-radius:50%;padding:2px}
+body.look-sma.dark .input,body.look-sma.dark .select,body.look-sma.dark .textarea{background:var(--s-card)}
 </style></head><body>
 <script>
 (() => {
@@ -877,6 +1030,7 @@ function reorder(arr, id, overId, after) {
 /* ========= ícones ========= */
 const ICONS = {
   hoje: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+  habitos: '<rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><path d="M14 17.5l2.5 2.5 4.5-5"/>',
   semana: '<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/>',
   financas: '<path d="M4 7h15a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h12"/><circle cx="17" cy="13.5" r="1.3"/>',
   wishlist: '<rect x="3" y="8" width="18" height="4" rx="1"/><path d="M5 12v8a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-8M12 8v13M12 8c-1.5-4-6-4-6-1.5C6 8 9 8 12 8zM12 8c1.5-4 6-4 6-1.5C18 8 15 8 12 8z"/>',
@@ -1626,7 +1780,12 @@ function fbInit() {
     setStatus();
     FB.auth.onAuthStateChanged(u => { if (u) fbAttach(u); else fbDetach(); renderSoon(); });
     window.addEventListener('online', () => { const u = FB.auth.currentUser; if (u && !Store.col) fbAttach(u); });
-    document.addEventListener('visibilitychange', () => { const u = FB.auth.currentUser; if (!document.hidden && u && !Store.col) fbAttach(u); });
+    let lastPull = 0;
+    const pull = () => { const u = FB.auth.currentUser; if (!u || document.hidden || Date.now() - lastPull < 4000) return; lastPull = Date.now(); fbAttach(u); };
+    document.addEventListener('visibilitychange', pull);
+    window.addEventListener('focus', pull);
+    window.addEventListener('pageshow', pull);
+    setInterval(pull, 60000);
     return true;
   } catch (e) { FB.ready = false; return false; }
 }
@@ -1691,7 +1850,7 @@ function fbSection() {
 const UI = {
   tab: 'hoje', date: todayIso(), week: mondayOf(todayIso()),
   finMonth: ymOf(todayIso()), wFilter: 'all', linkQ: '', visMonth: String(new Date().getMonth() + 1).padStart(2, '0'),
-  addSub: null, linkPage: {}, calMonth: ymOf(todayIso()), catF: 'all',
+  addSub: null, habMonth: null, habView: 'mes', listOpen: null, linkPage: {}, calMonth: ymOf(todayIso()), catF: 'all',
 };
 const topicsList = () => D('topics').list;
 const catNames = () => topicsList().map(t => t.name);
@@ -1791,14 +1950,22 @@ function taskLine(t) {
     editBtn('Editar tarefa', () => taskForm(t)));
 }
 function apptLine(a) {
-  return h('div', { class: 'line' },
-    h('div', { class: 'body', style: 'padding-left:6px' }, h('div', { class: 't' }, a.title), a.time ? h('div', { class: 'meta' }, h('span', { class: 'chip soft' }, a.time)) : null),
+  return h('div', { class: 'line' + (a.done ? ' done' : '') },
+    chk(!!a.done, v => { a.done = v; save(dayKey(a.date)); render(); }, 'Marcar compromisso como feito: ' + a.title),
+    h('div', { class: 'body' }, h('div', { class: 't' }, a.title), a.time ? h('div', { class: 'meta' }, h('span', { class: 'chip soft' }, a.time)) : null),
     editBtn('Editar compromisso', () => apptForm(a)));
 }
 
 
 const catsOf = tasks => { const n = catNames(); return [...n.filter(c => tasks.some(t => t.cat === c)), ...[...new Set(tasks.map(t => t.cat))].filter(c => !n.includes(c))]; };
 UI.closed = new Set();
+UI.stF = 'all';
+const stMatch = t => UI.stF === 'all' || (UI.stF === 'done' ? !!t.done : !t.done);
+function statusFilter(tasks) {
+  const nd = tasks.filter(t => t.done).length, nt = tasks.length - nd;
+  const chip = (v, l) => h('button', { class: 'fchip sm', type: 'button', 'aria-pressed': UI.stF === v ? 'true' : 'false', onclick: () => { UI.stF = v; render(); } }, l);
+  return h('div', { class: 'filters left', role: 'group', 'aria-label': 'Filtrar por situação' }, chip('all', `todas (${tasks.length})`), chip('todo', `a fazer (${nt})`), chip('done', `feitas (${nd})`));
+}
 function catFilter(tasks) {
   const cats = catsOf(tasks);
   if (cats.length < 2 && UI.catF === 'all') return null;
@@ -1810,16 +1977,18 @@ function groupedTasks(tasks) {
   const out = [];
   for (const c of catsOf(tasks)) {
     if (UI.catF !== 'all' && UI.catF !== c) continue;
-    const g = tasks.filter(t => t.cat === c);
+    const all = tasks.filter(t => t.cat === c);
+    const g = all.filter(stMatch);
     if (!g.length) continue;
     const closed = UI.closed.has(c);
     out.push(h('div', { class: 'cat-group' },
       h('div', { class: 'cat-h2' },
         h('button', { class: 'cat-toggle', type: 'button', 'aria-expanded': closed ? 'false' : 'true', onclick: () => { if (closed) UI.closed.delete(c); else UI.closed.add(c); render(); } },
-          h('span', { class: 'chev' + (closed ? ' shut' : '') }, ico('chevron')), catDot(c), h('b', null, c), h('span', { class: 'pct' }, `${g.filter(t => t.done).length}/${g.length}`)),
+          h('span', { class: 'chev' + (closed ? ' shut' : '') }, ico('chevron')), catDot(c), h('b', null, c), h('span', { class: 'pct' }, `${all.filter(t => t.done).length}/${all.length}`)),
         h('button', { class: 'icon-btn sm-btn', type: 'button', 'aria-label': 'Adicionar tarefa em ' + c, title: 'Adicionar tarefa neste tópico', onclick: () => { const sel = $('#nt-cat'); if (sel) sel.value = c; const i = $('#nt-title'); if (i) { i.scrollIntoView({ block: 'center' }); i.focus(); } } }, ico('plus'))),
       closed ? null : h('div', { class: 'rows' }, g.map(taskLine))));
   }
+  if (!out.length && UI.catF === 'all' && UI.stF !== 'all') out.push(h('p', { class: 'hint', style: 'margin:14px 4px 4px' }, UI.stF === 'done' ? 'Nenhuma tarefa feita neste dia ainda.' : 'Tudo feito por aqui!'));
   if (!out.length && UI.catF !== 'all') out.push(h('p', { class: 'hint', style: 'margin:14px 4px 4px' }, `Nenhuma tarefa de “${UI.catF}” neste dia. Toque em “todos” para ver as outras.`));
   return h('div', null, out);
 }
@@ -1901,6 +2070,8 @@ function topicsSheet() {
 
 /* ---- calendário do dia: vista semanal (7 dias) ou mensal ---- */
 const CAL_L = ['S', 'T', 'Q', 'Q', 'S', 'S', 'D'];
+const CAL_3 = ['seg', 'ter', 'qua', 'qui', 'sex', 'sáb', 'dom'];
+const twoLabels = (a, b) => [h('span', { class: 'l1' }, a), h('span', { class: 'l3' }, b)];
 function calView() {
   if (!UI.calView) { try { UI.calView = localStorage.getItem('pd_calview') === 'month' ? 'month' : 'week'; } catch (e) { UI.calView = 'week'; } }
   return UI.calView;
@@ -1979,19 +2150,20 @@ function dayCal(date) {
   const title = MES3[dt.getMonth()].replace(/^./, c => c.toUpperCase()) + ' ' + dt.getFullYear() + (view === 'week' ? ', Semana ' + weekOfMonth(date) : '');
   const step = dir => { UI.date = view === 'week' ? addDays(date, dir * 7) : shiftMonth(date, dir); render(); };
   const fcols = UI.catF === 'all' ? catNames().slice(0, 4).map(catColor) : Array(4).fill(catColor(UI.catF));
-  const seg = (v, l, full) => h('button', { class: 'cal-seg', type: 'button', 'aria-pressed': view === v ? 'true' : 'false', 'aria-label': 'Vista ' + full, title: 'Vista ' + full, onclick: () => { if (view !== v) setCalView(v); } }, l);
+  const seg = (v, l, full) => h('button', { class: 'cal-seg', type: 'button', 'aria-pressed': view === v ? 'true' : 'false', 'aria-label': 'Vista ' + full, title: 'Vista ' + full, onclick: () => { if (view !== v) setCalView(v); } }, twoLabels(l, full === 'semanal' ? 'semana' : 'mês'));
   const grid = h('div', { class: 'cal-grid ' + view, role: 'group', 'aria-label': 'Escolher o dia' },
-    CAL_L.map((l, i) => h('div', { class: 'cal-dow' + (i === 5 ? ' sat' : i === 6 ? ' sun' : ''), 'aria-hidden': 'true' }, l)),
+    CAL_L.map((l, i) => h('div', { class: 'cal-dow' + (i === 5 ? ' sat' : i === 6 ? ' sun' : ''), 'aria-hidden': 'true' }, twoLabels(l, CAL_3[i]))),
     days.map((d, i) => {
       if (!d) return h('div', { class: 'cal-blank', 'aria-hidden': 'true' });
       const x = info(d), dn = fromIso(d), col = (dn.getDay() + 6) % 7;
       return h('button', { class: 'cal-day' + (d === date ? ' sel' : '') + (d === todayIso() ? ' today' : '') + (col === 5 ? ' sat' : col === 6 ? ' sun' : ''), type: 'button', 'data-d': d, 'aria-pressed': d === date ? 'true' : 'false',
         'aria-label': fmtLong(d) + (x.n ? `, ${x.n} tarefa${x.n > 1 ? 's' : ''}` : ', sem tarefas'), onclick: () => { UI.date = d; render(); } },
-        clover(x.cols, x.n || ''), h('span', { class: 'cal-num' }, dn.getDate()));
+        clover(x.cols, x.n || ''), h('span', { class: 'cal-num' }, dn.getDate()),
+        h('span', { class: 'cal-dots', 'aria-hidden': 'true' }, x.cols.slice(0, 4).map(c => h('i', { style: 'background:' + c }))));
     }));
   return h('div', { class: 'cal' },
     h('div', { class: 'cal-head' },
-      h('button', { class: 'cal-pill', type: 'button', 'aria-label': 'Filtrar por tópico', title: 'Filtrar por tópico', onclick: topicFilterSheet }, clover(fcols, 0), h('span', { class: 'caret', 'aria-hidden': 'true' })),
+      h('button', { class: 'cal-pill', type: 'button', 'aria-label': 'Filtrar por tópico', title: 'Filtrar por tópico', onclick: topicFilterSheet }, clover(fcols, 0), h('span', { class: 'cal-pill-label' }, UI.catF === 'all' ? 'tópicos' : UI.catF), h('span', { class: 'caret', 'aria-hidden': 'true' })),
       h('div', { class: 'cal-title', 'aria-live': 'polite' }, title),
       h('div', { class: 'cal-ctl' },
         h('div', { class: 'cal-segs', role: 'group', 'aria-label': 'Tipo de vista' }, seg('week', 'S', 'semanal'), seg('month', 'M', 'mensal')),
@@ -2035,6 +2207,7 @@ function renderHoje(root) {
     dayCal(date),
     h('div', { class: 'row', style: 'justify-content:flex-end;margin-top:2px' }, h('button', { class: 'small-link', type: 'button', onclick: topicsSheet }, '+ criar / editar tópicos')),
     tasks.length ? catFilter(tasks) : null,
+    tasks.length ? statusFilter(tasks) : null,
     tasks.length ? groupedTasks(tasks) : h('p', { class: 'hint', style: 'margin:14px 4px 4px' }, 'Nenhuma tarefa neste dia.'),
     h('div', { class: 'add-row' }, tIn, h('button', { class: 'btn', type: 'button', onclick: addTask }, 'adicionar'), tTime, tCat, tPrio)));
 
@@ -2050,7 +2223,8 @@ function renderHoje(root) {
   };
   aIn.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); addAppt(); } });
   root.append(h('section', { class: 'card', 'aria-labelledby': 'h-appts' },
-    h('div', { class: 'card-head' }, h('h3', { id: 'h-appts' }, 'Compromissos')),
+    h('div', { class: 'card-head' }, h('div', { class: 'grow' }, h('h3', { id: 'h-appts' }, 'Compromissos'), h('div', { class: 'hint' }, fmtLong(date))),
+      h('div', { class: 'row' }, nav('Dia anterior', -1), isToday ? null : h('button', { class: 'btn ghost small', type: 'button', onclick: () => { UI.date = todayIso(); render(); } }, 'Hoje'), nav('Próximo dia', 1))),
     appts.length ? h('div', { class: 'rows' }, appts.map(apptLine)) : empty('Nenhum compromisso neste dia.'),
     h('div', { class: 'add-row' }, aIn, h('button', { class: 'btn', type: 'button', onclick: addAppt }, 'adicionar'), aTime)));
 
@@ -2081,31 +2255,43 @@ function renderHoje(root) {
 }
 
 function habitsCard(date) {
-  const hd = D('habits');
+  const hd = D('habits'); habFix(hd);
   const wk = mondayOf(date);
   const days = Array.from({ length: 7 }, (_, i) => addDays(wk, i));
   const nIn = h('input', { class: 'input', id: 'nh-name', placeholder: 'novo hábito… (ex.: skincare, ler, treinar)', 'aria-label': 'Novo hábito', autocomplete: 'off' });
-  const addH = () => { const n = nIn.value.trim(); if (!n) { nIn.focus(); toast('Escreva o nome do hábito'); return; } hd.list.push({ id: uid(), name: n, days: [] }); save('habits'); render(); relaunchFocus('#nh-name'); };
+  const addH = () => { const n = nIn.value.trim(); if (!n) { nIn.focus(); toast('Escreva o nome do hábito'); return; } hd.list.push({ id: uid(), name: n, days: [], color: HAB_COLORS[hd.list.length % HAB_COLORS.length] }); save('habits'); render(); relaunchFocus('#nh-name'); };
   nIn.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); addH(); } });
   const grid = h('div', { class: 'hgrid' }, h('div'), days.map((d, i) => h('div', { class: 'dh' + (d === todayIso() ? ' today' : '') }, DIA3[i], h('br'), fromIso(d).getDate())));
   hd.list.forEach(hb => {
     grid.append(h('div', { class: 'hname' }, h('span', null, hb.name), h('button', { class: 'icon-btn', style: 'width:32px;height:32px;border-width:1px', type: 'button', 'aria-label': 'Editar hábito ' + hb.name, onclick: () => habitForm(hb) }, ico('pencil'))));
     days.forEach((d, i) => {
       const on = hb.days.includes(d);
-      grid.append(h('button', { class: 'hcell', type: 'button', role: 'checkbox', 'aria-checked': on ? 'true' : 'false', 'aria-label': `${hb.name}, ${DIAS[fromIso(d).getDay()]}`, onclick: () => { hb.days = on ? hb.days.filter(x => x !== d) : [...hb.days, d]; save('habits'); render(); } }));
+      grid.append(h('button', { class: 'hcell', style: '--hc:' + habColor(hb), type: 'button', role: 'checkbox', 'aria-checked': on ? 'true' : 'false', 'aria-label': `${hb.name}, ${DIAS[fromIso(d).getDay()]}`, onclick: () => { hb.days = on ? hb.days.filter(x => x !== d) : [...hb.days, d]; save('habits'); render(); } }));
     });
   });
   return h('section', { class: 'card', 'aria-labelledby': 'h-hab' },
-    h('div', { class: 'card-head' }, h('h3', { id: 'h-hab' }, 'Hábitos'), h('span', { class: 'hint' }, `${fmtShort(days[0])} a ${fmtShort(days[6])}`)),
+    h('div', { class: 'card-head' }, h('h3', { id: 'h-hab' }, 'Hábitos'), h('span', { class: 'hint' }, `${fmtShort(days[0])} a ${fmtShort(days[6])}`), h('button', { class: 'small-link', type: 'button', onclick: () => go('habitos') }, 'ver mês ›')),
     hd.list.length ? h('div', { class: 'habits' }, grid) : empty('Nenhum hábito ainda. Crie um para acompanhar sua semana.'),
     h('div', { class: 'add-row' }, nIn, h('button', { class: 'btn', type: 'button', onclick: addH }, 'adicionar')));
 }
 function habitForm(hb) {
+  const isNew = !hb;
+  const d = D('habits');
+  const cur = hb || { name: '', color: HAB_COLORS[d.list.length % HAB_COLORS.length] };
+  const pk = swatchPicker(cur.color || HAB_COLORS[0]);
+  const moves = isNew ? null : h('div', { class: 'field' }, h('label', { class: 'fld' }, 'Posição'), h('div', { class: 'moves' },
+    h('button', { class: 'btn ghost small', type: 'button', onclick: () => { toast(moveInGroup(d.list, hb.id, -1, () => true) ? 'Movido para antes' : 'Já é o primeiro'); save('habits'); render(); } }, '← Antes'),
+    h('button', { class: 'btn ghost small', type: 'button', onclick: () => { toast(moveInGroup(d.list, hb.id, 1, () => true) ? 'Movido para depois' : 'Já é o último'); save('habits'); render(); } }, 'Depois →')));
   formSheet({
-    title: 'Editar hábito', values: { name: hb.name },
-    fields: [{ k: 'name', label: 'Nome do hábito' }],
-    extra: [sh => h('button', { class: 'btn danger', type: 'button', onclick: async () => { if (await confirmDlg(`Excluir o hábito “${hb.name}” e os dias marcados?`)) { const d = D('habits'); d.list = d.list.filter(x => x.id !== hb.id); save('habits'); sh.close(); render(); } } }, 'Excluir')],
-    onSubmit: v => { if (!v.name) return 'Escreva um nome.'; hb.name = v.name; save('habits'); render(); },
+    title: isNew ? 'Novo hábito' : 'Editar hábito', values: cur,
+    fields: [{ k: 'name', label: 'Nome do hábito', ph: 'Ex.: ler, treinar, skincare' }, { k: 'color', label: 'Cor', type: 'node', node: pk.el, get: pk.get }, ...(moves ? [{ k: '_m', type: 'node', node: moves, get: () => null }] : [])],
+    extra: isNew ? [] : [sh => h('button', { class: 'btn danger', type: 'button', onclick: async () => { if (await confirmDlg(`Excluir o hábito “${hb.name}” e os dias marcados?`)) { d.list = d.list.filter(x => x.id !== hb.id); save('habits'); sh.close(); render(); } } }, 'Excluir')],
+    onSubmit: v => {
+      if (!v.name) return 'Escreva um nome.';
+      if (isNew) d.list.push({ id: uid(), name: v.name, days: [], color: v.color });
+      else { hb.name = v.name; hb.color = v.color; }
+      save('habits'); render();
+    },
   });
 }
 
@@ -2136,6 +2322,77 @@ function renderSemana(root) {
     grid.append(card);
   });
   root.append(grid);
+}
+
+/* ========= aba Hábitos (quadradinhos do mês) ========= */
+const HAB_COLORS = ['#6c8ebf', '#d9628f', '#7fae8a', '#e0b341', '#9a7bb0', '#5a8f8c', '#f28fb0', '#c98a6b'];
+const habColor = hb => hb.color || HAB_COLORS[0];
+function habStreak(hb) {
+  const set = new Set(hb.days || []);
+  let d = todayIso();
+  if (!set.has(d)) d = addDays(d, -1);
+  let n = 0;
+  while (set.has(d)) { n++; d = addDays(d, -1); }
+  return n;
+}
+function toggleHabDay(hb, d) {
+  hb.days = hb.days.includes(d) ? hb.days.filter(x => x !== d) : [...hb.days, d];
+  save('habits'); render();
+}
+function habFix(hd) {
+  if (!hd || !Array.isArray(hd.list)) return { list: [] };
+  hd.list.forEach((hb, i) => { if (!Array.isArray(hb.days)) hb.days = []; if (!hb.color) hb.color = HAB_COLORS[i % HAB_COLORS.length]; if (!hb.id) hb.id = uid(); });
+  return hd;
+}
+function renderHabitos(root) {
+  const hd = D('habits'); habFix(hd);
+  const ym = UI.habMonth || ymOf(todayIso());
+  const [y, m] = ym.split('-').map(Number);
+  const shift = dir => { const dt = new Date(y, m - 1 + dir, 1); UI.habMonth = `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}`; render(); };
+  root.append(h('header', { class: 'page-head' }, h('h2', null, 'Hábitos'),
+    h('div', { class: 'row center', style: 'margin-top:12px' },
+      h('button', { class: 'icon-btn', type: 'button', 'aria-label': 'Mês anterior', onclick: () => shift(-1) }, '‹'),
+      h('strong', { class: 'hab-month' }, monthLabel(ym)),
+      h('button', { class: 'icon-btn', type: 'button', 'aria-label': 'Próximo mês', onclick: () => shift(1) }, '›'),
+      ym === ymOf(todayIso()) ? null : h('button', { class: 'btn ghost small', type: 'button', onclick: () => { UI.habMonth = ymOf(todayIso()); render(); } }, 'Este mês')),
+    h('div', { class: 'filters', role: 'group', 'aria-label': 'Visão', style: 'justify-content:center;margin-top:12px' },
+      [['mes', 'Mês'], ['ano', 'Ano todo']].map(([k, l]) => h('button', { class: 'fchip sm', type: 'button', 'aria-pressed': (UI.habView || 'mes') === k ? 'true' : 'false', onclick: () => { UI.habView = k; render(); } }, l))),
+    h('div', { class: 'row center', style: 'margin-top:12px' }, h('button', { class: 'btn big', id: 'new-habit', type: 'button', onclick: () => habitForm(null) }, '＋ Novo hábito'))));
+  if (!hd.list.length) { root.append(empty('Nenhum hábito ainda. Crie o primeiro e escolha uma cor.')); return; }
+  hd.list.forEach(hb => root.append(habitTile(hb, y, m)));
+}
+function habGrid(hb, y, m) {
+  const first = new Date(y, m - 1, 1), n = new Date(y, m, 0).getDate();
+  const lead = (first.getDay() + 6) % 7;
+  const t = todayIso();
+  const grid = h('div', { class: 'hsq-grid', role: 'group', 'aria-label': `${hb.name}, ${MESES[m - 1]} de ${y}` });
+  DIA3.forEach(l => grid.append(h('div', { class: 'hsq-dow', 'aria-hidden': 'true' }, l.charAt(0))));
+  for (let i = 0; i < lead; i++) grid.append(h('div', { class: 'hsq-pad', 'aria-hidden': 'true' }));
+  for (let i = 1; i <= n; i++) {
+    const iso = `${y}-${String(m).padStart(2, '0')}-${String(i).padStart(2, '0')}`;
+    const on = hb.days.includes(iso);
+    grid.append(h('button', { class: 'hsq' + (on ? ' on' : '') + (iso === t ? ' today' : ''), type: 'button', role: 'checkbox', 'aria-checked': on ? 'true' : 'false',
+      'aria-label': `${hb.name}, ${i} de ${MESES[m - 1]}`, onclick: () => toggleHabDay(hb, iso) }, h('span', null, String(i))));
+  }
+  return grid;
+}
+function habitTile(hb, y, m) {
+  const col = habColor(hb);
+  const first = new Date(y, m - 1, 1), n = new Date(y, m, 0).getDate();
+  const lead = (first.getDay() + 6) % 7;
+  const t = todayIso();
+  const doneT = hb.days.includes(t);
+  const monthDone = hb.days.filter(d => d.startsWith(`${y}-${String(m).padStart(2, '0')}`)).length;
+  const st = habStreak(hb);
+  const year = (UI.habView || 'mes') === 'ano';
+  const body = year ? h('div', { class: 'hyear' }, Array.from({ length: 12 }, (_, i) => h('div', { class: 'hmonth' }, h('div', { class: 'hmonth-t' }, MESES[i]), habGrid(hb, y, i + 1)))) : habGrid(hb, y, m);
+  return h('article', { class: 'hab', style: '--hc:' + col, 'data-hid': hb.id, 'aria-label': 'Hábito ' + hb.name },
+    h('div', { class: 'hab-head' },
+      h('div', { class: 'grow' }, h('h3', { class: 'hab-name' }, h('i', { class: 'cdot', style: 'background:' + col }), hb.name),
+        h('div', { class: 'hint' }, `${st} ${st === 1 ? 'dia seguido' : 'dias seguidos'} · ${monthDone} no mês`)),
+      h('button', { class: 'hab-today' + (doneT ? ' on' : ''), type: 'button', role: 'checkbox', 'aria-checked': doneT ? 'true' : 'false', 'aria-label': 'Hoje: ' + hb.name, onclick: () => toggleHabDay(hb, t) }),
+      h('button', { class: 'icon-btn', type: 'button', 'aria-label': 'Editar hábito ' + hb.name, onclick: () => habitForm(hb) }, ico('pencil'))),
+    body);
 }
 
 /* ========= Finanças ========= */
@@ -2368,27 +2625,42 @@ DROP.wish = ({ id, over }) => {
 /* ========= Listas ========= */
 function renderLists(root) {
   const d = D('lists');
+  const open = UI.listOpen && d.lists.find(l => l.id === UI.listOpen);
+  if (UI.listOpen && !open) UI.listOpen = null;
+  if (open) return renderListOpen(root, open);
   root.append(h('header', { class: 'page-head' }, h('h2', null, 'Listas'),
-    h('div', { class: 'row center', style: 'margin-top:12px' }, h('button', { class: 'btn big', id: 'new-lfolder', type: 'button', onclick: () => folderNameSheet({ title: 'Nova pasta', onSave: n => { d.folders.push({ id: uid(), name: n }); save('lists'); render(); } }) }, '＋ Nova pasta'))));
-  d.folders.forEach(fo => {
-    const ls = d.lists.filter(l => l.folder === fo.id);
-    root.append(h('section', { class: 'card folder', 'data-dz': 'list', 'data-did': fo.id, 'aria-label': 'Pasta ' + fo.name },
-      h('div', { class: 'fhead' },
-        h('div', { class: 'grow' }, h('h3', null, fo.name), h('div', { class: 'fsum' }, `${ls.length} ${ls.length === 1 ? 'lista' : 'listas'}`)),
-        h('div', { class: 'acts' },
-          h('button', { class: 'btn small', type: 'button', onclick: () => listForm(null, fo.id) }, '＋ Nova lista'),
-          h('button', { class: 'btn ghost small', type: 'button', onclick: () => folderNameSheet({ title: 'Renomear pasta', current: fo.name, onSave: n => { fo.name = n; save('lists'); render(); } }) }, 'Renomear'),
-          fo.def ? null : h('button', { class: 'btn danger small', type: 'button', onclick: async () => { if (await deleteFolderFlow({ key: 'lists', folderId: fo.id, itemsKey: 'lists', itemName: ['lista', 'listas'] })) { render(); toast('Pasta excluída. As listas foram movidas.'); } } }, 'Excluir'))),
-      ls.length ? ls.map(listCard) : empty('Nenhuma lista nesta pasta ainda.')));
-  });
+    h('div', { class: 'row center', style: 'margin-top:12px' }, h('button', { class: 'btn big', id: 'new-list', type: 'button', onclick: () => listForm(null) }, '＋ Nova lista'))));
+  if (!d.lists.length) { root.append(empty('Nenhuma lista ainda. Crie a primeira, com uma capa se quiser.')); return; }
+  root.append(h('div', { class: 'list-grid' }, d.lists.map((L, i) => listTile(L, i, d.lists.length))));
+}
+function listTile(L, i, n) {
+  const p = listProgress(L);
+  const mv = (dir, lbl) => h('button', { class: 'icon-btn', type: 'button', 'aria-label': lbl + ' ' + L.name, disabled: dir < 0 ? i === 0 : i === n - 1,
+    onclick: () => { moveInGroup(D('lists').lists, L.id, dir, () => true); save('lists'); render(); } }, dir < 0 ? '‹' : '›');
+  const cover = h('div', { class: 'lt-cover' }, L.cover ? imgEl(L.cover, null, '') : h('span', { class: 'lt-ph', 'aria-hidden': 'true' }, (L.name || '?').trim().charAt(0).toUpperCase()));
+  return h('article', { class: 'lt', 'data-dk': 'list', 'data-did': L.id, 'aria-label': 'Lista ' + L.name },
+    h('button', { class: 'lt-open', type: 'button', 'aria-label': 'Abrir lista ' + L.name, onclick: () => { UI.listOpen = L.id; window.scrollTo(0, 0); render(); } },
+      cover, h('span', { class: 'lt-name' }, L.name),
+      h('span', { class: 'lt-sum' }, L.mark === 'check' && p.total ? `${p.done} de ${p.total} feitos` : `${p.total} ${p.total === 1 ? 'item' : 'itens'}`)),
+    h('div', { class: 'lt-bar' }, dragHandle('list', L.id), mv(-1, 'Mover para antes:'), mv(1, 'Mover para depois:'), editBtn('Editar lista ' + L.name, () => listForm(L))));
+}
+function renderListOpen(root, L) {
+  root.append(h('header', { class: 'page-head lo-head' },
+    h('button', { class: 'btn ghost small', type: 'button', id: 'list-back', onclick: () => { UI.listOpen = null; render(); } }, '‹ Listas'),
+    h('div', { class: 'lo-title' }, L.cover ? h('div', { class: 'lo-cover' }, imgEl(L.cover, null, '')) : null, h('h2', null, L.name)),
+    h('button', { class: 'btn ghost small', type: 'button', onclick: () => listForm(L) }, 'Editar')));
+  const note = h('textarea', { class: 'textarea lo-note', id: 'list-note', placeholder: 'Escreva aqui dentro da lista…', 'aria-label': 'Anotações da lista ' + L.name }, L.note || '');
+  note.addEventListener('input', () => { L.note = note.value; save('lists'); });
+  root.append(h('section', { class: 'card' }, h('div', { class: 'card-head' }, h('h3', null, 'Anotações')), note));
+  root.append(h('section', { class: 'card' }, listCard(L, true)));
 }
 function listProgress(L) {
   const done = L.items.filter(i => i.done).length;
   return { done, total: L.items.length };
 }
-function listCard(L) {
+function listCard(L, bare) {
   const card = h('article', { class: 'lcard', 'data-dk': 'list', 'data-did': L.id, 'aria-label': 'Lista ' + L.name });
-  card.append(h('div', { class: 'lhead' }, dragHandle('list', L.id), h('h4', null, L.name), h('span', { class: 'chip soft' }, MARK_NAME[L.mark]), editBtn('Editar lista ' + L.name, () => listForm(L))));
+  if (!bare) card.append(h('div', { class: 'lhead' }, dragHandle('list', L.id), h('h4', null, L.name), h('span', { class: 'chip soft' }, MARK_NAME[L.mark]), editBtn('Editar lista ' + L.name, () => listForm(L))));
   if (L.mark === 'check' && L.items.length) {
     const p = listProgress(L);
     card.append(h('div', { style: 'margin:6px 0 4px' }, bar(p.total ? (p.done / p.total) * 100 : 0)),
@@ -2439,23 +2711,25 @@ function listItem(L, it, idx) {
 function listForm(L, folderId) {
   const d = D('lists');
   const isNew = !L;
-  const cur = L || { name: '', mark: 'check', folder: folderId || d.folders[0].id };
+  const cur = L || { name: '', mark: 'check', folder: folderId || d.folders[0].id, cover: null };
+  const photo = photoField({ imgId: cur.cover, shape: 'wide', link: false, defaultMode: 'card' });
   const moves = isNew ? null : h('div', { class: 'field' }, h('label', { class: 'fld' }, 'Posição na pasta'), h('div', { class: 'moves' },
     h('button', { class: 'btn ghost small', type: 'button', onclick: () => { toast(moveInGroup(d.lists, L.id, -1, x => x.folder === L.folder) ? 'Movida para antes' : 'Já é a primeira'); save('lists'); render(); } }, '← Antes'),
     h('button', { class: 'btn ghost small', type: 'button', onclick: () => { toast(moveInGroup(d.lists, L.id, 1, x => x.folder === L.folder) ? 'Movida para depois' : 'Já é a última'); save('lists'); render(); } }, 'Depois →')));
   formSheet({
     title: isNew ? 'Nova lista' : 'Editar lista', values: cur,
+    top: [h('div', { class: 'field' }, h('label', { class: 'fld' }, 'Capa (opcional)'), photo.el)],
     fields: [
       { k: 'name', label: 'Nome da lista', ph: 'Ex.: mercado, filmes, ideias' },
       { k: 'mark', label: 'Marcador dos itens', type: 'pills', options: MARKS },
-      { k: 'folder', label: 'Pasta', type: 'select', options: d.folders.map(f => ({ v: f.id, l: f.name })) },
       ...(moves ? [{ k: '_m', type: 'node', node: moves, get: () => null }] : []),
     ],
-    extra: isNew ? [] : [sh => h('button', { class: 'btn danger', type: 'button', onclick: async () => { if (await confirmDlg(`Excluir a lista “${L.name}” e todos os itens dela?`)) { d.lists = d.lists.filter(x => x.id !== L.id); save('lists'); sh.close(); render(); } } }, 'Excluir')],
-    onSubmit: v => {
+    extra: isNew ? [] : [sh => h('button', { class: 'btn danger', type: 'button', onclick: async () => { if (await confirmDlg(`Excluir a lista “${L.name}” e todos os itens dela?`)) { if (L.cover) Img.del(L.cover); if (UI.listOpen === L.id) UI.listOpen = null; d.lists = d.lists.filter(x => x.id !== L.id); save('lists'); sh.close(); render(); } } }, 'Excluir')],
+    onSubmit: async v => {
       const name = v.name || 'Lista sem nome';
-      if (isNew) d.lists.push({ id: uid(), name, mark: v.mark, folder: v.folder, items: [] });
-      else { Object.assign(L, { name, mark: v.mark }); if (L.folder !== v.folder) { L.folder = v.folder; d.lists.splice(d.lists.indexOf(L), 1); d.lists.push(L); } }
+      const cover = await photo.commit();
+      if (isNew) d.lists.push({ id: uid(), name, mark: v.mark, folder: cur.folder, cover, note: '', items: [] });
+      else Object.assign(L, { name, mark: v.mark, cover });
       save('lists'); render();
     },
   });
@@ -2737,7 +3011,7 @@ const POMO_KEY = 'pd_pomo';
 const PH_L = { foco: 'Foco', curta: 'Pausa curta', longa: 'Pausa longa' };
 let P_AC = null;
 const P = (() => {
-  const d = { phase: 'foco', cycle: 0, running: false, endAt: 0, left: 25 * 60000, cfg: { foco: 25, curta: 5, longa: 15 }, subject: '', topic: '', auto: true };
+  const d = { phase: 'foco', cycle: 0, running: false, endAt: 0, left: 25 * 60000, cfg: { foco: 25, curta: 5, longa: 15 }, subject: '', topic: '', auto: true, sound: 'off', vol: 0.5 };
   try { const j = JSON.parse(localStorage.getItem(POMO_KEY)); if (j && j.cfg) return Object.assign(d, j, { cfg: Object.assign(d.cfg, j.cfg) }); } catch (e) { /* ignora */ }
   return d;
 })();
@@ -2776,6 +3050,76 @@ function pComplete() {
   pSetPhase(nxt, P.auto);
   if (UI.tab === 'metas' && !$('.overlay')) render();
 }
+
+/* ---- sons de chuva (sintetizados, sem arquivos) ---- */
+const RAINS = [['off', 'Sem som'], ['leve', 'Chuva leve'], ['forte', 'Chuva forte'], ['telhado', 'Chuva no telhado'], ['janela', 'Chuva na janela'], ['trovoes', 'Tempestade com trovões']];
+const RN = { key: null, nodes: [], timers: [], master: null, buf: null };
+function rainBuf(ctx) {
+  if (RN.buf && RN.buf.sampleRate === ctx.sampleRate) return RN.buf;
+  const len = ctx.sampleRate * 3, b = ctx.createBuffer(1, len, ctx.sampleRate), d = b.getChannelData(0);
+  let last = 0;
+  for (let i = 0; i < len; i++) { const w = Math.random() * 2 - 1; last = (last + 0.04 * w) / 1.04; d[i] = (w * 0.5 + last * 6); }
+  RN.buf = b; return b;
+}
+function rainStop() {
+  RN.timers.forEach(t => { clearTimeout(t); clearInterval(t); });
+  RN.timers = [];
+  const m = RN.master, ctx = P_AC, nodes = RN.nodes;
+  RN.nodes = []; RN.master = null; RN.key = null;
+  if (m && ctx) { try { m.gain.cancelScheduledValues(ctx.currentTime); m.gain.setTargetAtTime(0.0001, ctx.currentTime, 0.15); } catch (e) { /* ignora */ } }
+  setTimeout(() => nodes.forEach(n => { try { n.stop && n.stop(); n.disconnect(); } catch (e) { /* ignora */ } }), 700);
+}
+function rainStart(key) {
+  const ctx = P_AC; if (!ctx || key === 'off') return;
+  rainStop();
+  RN.key = key;
+  const master = ctx.createGain(); master.gain.value = 0.0001; master.connect(ctx.destination);
+  RN.master = master; RN.nodes.push(master);
+  master.gain.setTargetAtTime(Math.max(0.0001, P.vol), ctx.currentTime, 0.4);
+  const layer = (type, freq, q, gain, rate) => {
+    const src = ctx.createBufferSource(); src.buffer = rainBuf(ctx); src.loop = true; if (rate) src.playbackRate.value = rate;
+    const f = ctx.createBiquadFilter(); f.type = type; f.frequency.value = freq; f.Q.value = q;
+    const g = ctx.createGain(); g.gain.value = gain;
+    src.connect(f); f.connect(g); g.connect(master); src.start(ctx.currentTime, Math.random() * 2);
+    RN.nodes.push(src, f, g); return g;
+  };
+  const drop = (hz, dur, vol, q) => {
+    const src = ctx.createBufferSource(); src.buffer = rainBuf(ctx);
+    const f = ctx.createBiquadFilter(); f.type = 'bandpass'; f.frequency.value = hz; f.Q.value = q || 6;
+    const g = ctx.createGain(); const t = ctx.currentTime;
+    g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    src.connect(f); f.connect(g); g.connect(master); src.start(t, Math.random() * 2, dur + 0.05);
+  };
+  const every = (fn, min, max) => { const loop = () => { fn(); RN.timers.push(setTimeout(loop, min + Math.random() * (max - min))); }; RN.timers.push(setTimeout(loop, min)); };
+  if (key === 'leve') { layer('lowpass', 3800, 0.5, 0.22); layer('highpass', 900, 0.5, 0.12); }
+  else if (key === 'forte') { layer('lowpass', 6000, 0.5, 0.5); layer('bandpass', 1800, 0.4, 0.45, 1.1); }
+  else if (key === 'telhado') { layer('lowpass', 5000, 0.5, 0.2); layer('highpass', 1500, 0.7, 0.14); every(() => drop(2500 + Math.random() * 3500, 0.04, 0.5 + Math.random() * 0.4, 8), 40, 170); }
+  else if (key === 'janela') { layer('lowpass', 2600, 0.6, 0.18); every(() => drop(1100 + Math.random() * 900, 0.09, 0.6 + Math.random() * 0.4, 12), 350, 1600); }
+  else if (key === 'trovoes') {
+    layer('lowpass', 6000, 0.5, 0.5); layer('bandpass', 1800, 0.4, 0.4, 1.1);
+    every(() => {
+      const src = ctx.createBufferSource(); src.buffer = rainBuf(ctx); src.playbackRate.value = 0.35;
+      const f = ctx.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = 140;
+      const g = ctx.createGain(); const t = ctx.currentTime, dur = 3 + Math.random() * 2.5;
+      g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(1.6, t + 0.5 + Math.random() * 0.6); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+      src.connect(f); f.connect(g); g.connect(master); src.start(t, Math.random() * 2, dur + 0.1);
+    }, 9000, 24000);
+  }
+}
+let rainPreview = null;
+function rainSync() {
+  const want = P.running && P.sound !== 'off' && !rainPreview;
+  if (want) { if (RN.key !== P.sound) rainStart(P.sound); }
+  else if (!rainPreview && RN.key) rainStop();
+}
+function rainSetVol() { if (RN.master && P_AC) RN.master.gain.setTargetAtTime(Math.max(0.0001, P.vol), P_AC.currentTime, 0.1); }
+function rainTry(key) {
+  clearTimeout(rainPreview); rainPreview = null;
+  try { if (!P_AC) P_AC = new (window.AudioContext || window.webkitAudioContext)(); P_AC.resume(); } catch (e) { return; }
+  if (key === 'off') { rainSync(); return; }
+  if (!P.running) { rainPreview = setTimeout(() => { rainPreview = null; rainSync(); }, 5000); rainStart(key); }
+  else rainSync();
+}
 function pTick() {
   if (P.running && Date.now() >= P.endAt) pComplete();
   pUpdate();
@@ -2788,6 +3132,7 @@ function pUpdate() {
     const b = $('#pomo-bar i'); if (b) b.style.width = Math.max(0, Math.min(100, (1 - left / tot) * 100)) + '%';
     const go1 = $('#pomo-go'); if (go1) go1.textContent = P.running ? 'Pausar' : (left < tot ? 'Continuar' : 'Iniciar');
   }
+  rainSync();
   try { document.title = P.running ? `${fmtClock(left)} · ${PH_L[P.phase]} — Planner` : 'Planner'; } catch (e) { /* ignora */ }
   let pill = $('#pomo-pill');
   if (P.running && UI.tab !== 'metas') {
@@ -2825,6 +3170,10 @@ function pomodoroCard(g) {
       h('button', { class: 'btn ghost', type: 'button', onclick: () => { pSetPhase(P.phase, false); render(); } }, 'Reiniciar'),
       h('button', { class: 'btn ghost', type: 'button', onclick: () => { pSetPhase(P.phase === 'foco' ? 'curta' : 'foco', P.running); render(); } }, 'Pular')),
     h('div', { class: 'add-row' }, subj, topic),
+    h('div', { class: 'add-row pomo-rain' },
+      h('select', { class: 'select sm', id: 'pomo-sound', 'aria-label': 'Som de chuva', onchange: e => { P.sound = e.target.value; savePomo(); rainTry(P.sound); } }, RAINS.map(([v, l]) => h('option', { value: v, selected: v === P.sound }, l))),
+      h('input', { type: 'range', min: 0.05, max: 1, step: 0.05, value: P.vol, class: 'pomo-vol', 'aria-label': 'Volume da chuva', oninput: e => { P.vol = Number(e.target.value); savePomo(); rainSetVol(); } })),
+    h('div', { class: 'hint', style: 'margin:2px 0 0' }, 'O som toca enquanto o cronômetro estiver rodando.'),
     h('div', { class: 'pomo-set' },
       h('label', null, h('span', null, 'foco (min)'), num('foco')), h('label', null, h('span', null, 'pausa (min)'), num('curta')), h('label', null, h('span', null, 'longa (min)'), num('longa'))),
     h('label', { class: 'hint', style: 'display:flex;align-items:center;gap:8px;margin-top:10px;min-height:44px' },
@@ -2892,14 +3241,12 @@ function renderVision(root) {
   const v = D('vision');
   root.append(h('header', { class: 'page-head' }, h('div', { class: 'sub' }, 'meu ano contando uma história'), h('h2', null, 'Vision Board 2027')));
 
-  /* palavra do ano + frase guia */
-  const wIn = h('input', { class: 'input wd', id: 'v-word', placeholder: 'sua palavra…', 'aria-label': 'Palavra do ano', value: v.word, autocomplete: 'off' });
-  const pIn = h('input', { class: 'input', id: 'v-phrase', placeholder: 'uma frase pra guiar o seu 2027…', 'aria-label': 'Frase guia', value: v.phrase, autocomplete: 'off', style: 'text-align:center' });
-  const saveWP = () => { if (v.word === wIn.value.trim() && v.phrase === pIn.value.trim()) return; v.word = wIn.value.trim(); v.phrase = pIn.value.trim(); save('vision'); toast('Salvo'); };
-  [wIn, pIn].forEach(i => { i.addEventListener('blur', saveWP); i.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); i.blur(); } }); });
-  root.append(h('section', { class: 'card choc word', 'aria-label': 'Palavra do ano' },
-    h('div', { class: 'lab' }, 'palavra do ano'), wIn, h('div', { style: 'height:8px' }), pIn,
-    h('div', { style: 'margin-top:12px' }, h('button', { class: 'btn ghost small', type: 'button', onclick: saveWP }, 'salvar'))));
+  /* imagem do ano */
+  const has = !!v.wordImg;
+  root.append(h('section', { class: 'card choc word', 'aria-label': 'Imagem do ano' },
+    h('div', { class: 'lab' }, 'imagem do ano'),
+    h('button', { class: 'word-img' + (has ? '' : ' empty'), id: 'v-wimg', type: 'button', 'aria-label': has ? 'Trocar a imagem do ano' : 'Adicionar a imagem do ano', onclick: () => wordImgForm() },
+      has ? imgEl(v.wordImg, null, 'Imagem do ano') : h('span', null, h('b', null, '+'), 'toque para adicionar a imagem do seu ano'))));
 
   /* meses */
   const sel = UI.visMonth;
@@ -3126,9 +3473,23 @@ function extraForm(x) {
   });
 }
 
+function wordImgForm() {
+  const v = D('vision');
+  const photo = photoField({ imgId: v.wordImg || null, shape: 'wide', link: false, defaultMode: 'orig' });
+  formSheet({
+    title: 'Imagem do ano', values: {},
+    top: [h('div', { class: 'field' }, photo.el)],
+    fields: [],
+    onSubmit: async () => {
+      const id = await photo.commit();
+      v.wordImg = id; save('vision'); render();
+    },
+  });
+}
+
 /* ========= navegação e arranque ========= */
-const TABS = [['hoje', 'Hoje'], ['semana', 'Semana'], ['financas', 'Finanças'], ['wishlist', 'Wishlist'], ['listas', 'Listas'], ['links', 'Links'], ['metas', 'Metas'], ['vision', 'Vision Board 2027']];
-const RENDER = { hoje: renderHoje, semana: renderSemana, financas: renderFin, wishlist: renderWish, listas: renderLists, links: renderLinks, metas: renderGoals, vision: renderVision };
+const TABS = [['hoje', 'Hoje'], ['semana', 'Semana'], ['habitos', 'Hábitos'], ['financas', 'Finanças'], ['wishlist', 'Wishlist'], ['listas', 'Listas'], ['links', 'Links'], ['metas', 'Metas'], ['vision', 'Vision Board 2027']];
+const RENDER = { hoje: renderHoje, semana: renderSemana, habitos: renderHabitos, financas: renderFin, wishlist: renderWish, listas: renderLists, links: renderLinks, metas: renderGoals, vision: renderVision };
 
 function render() {
   const root = $('#view');
@@ -3193,8 +3554,11 @@ function openSaveSheet() {
     sync,
     sync ? h('hr', { class: 'sync-hr' }) : null,
     h('h4', { class: 'sync-h' }, 'Visual'),
-    (() => { const w = h('div', { class: 'row', style: 'margin:8px 0 14px' });
+    (() => { const w = h('div', { class: 'row', style: 'margin:8px 0 8px' });
       const draw = () => { w.replaceChildren(...[['sma', 'Cinza e pastel'], ['choco', 'Marrom e rosa']].map(([v, l]) => h('button', { class: 'fchip', type: 'button', 'aria-pressed': currentLook() === v ? 'true' : 'false', onclick: () => { setLook(v); draw(); } }, l))); };
+      draw(); return w; })(),
+    (() => { const w = h('div', { class: 'row', role: 'group', 'aria-label': 'Modo de cor', style: 'margin:0 0 14px' });
+      const draw = () => { w.replaceChildren(...[['light', 'Claro'], ['dark', 'Noturno'], ['auto', 'Automático']].map(([v, l]) => h('button', { class: 'fchip', type: 'button', 'aria-pressed': currentMode() === v ? 'true' : 'false', onclick: () => { setMode(v); draw(); } }, l))); };
       draw(); return w; })(),
     /iPhone|iPad|iPod/.test(navigator.userAgent) && !navigator.standalone ? h('p', { class: 'hint', style: 'margin:0 0 12px' }, 'Dica: para abrir como app, toque em Compartilhar (o quadrado com a seta) e depois em “Adicionar à Tela de Início”.') : null,
     h('p', { style: 'margin:4px 0 12px;font-weight:600' }, FB.ready ? 'Cópia de segurança' : where),
@@ -3219,13 +3583,26 @@ function openSaveSheet() {
 }
 
 function currentLook() { try { return localStorage.getItem('pd_look') === 'choco' ? 'choco' : 'sma'; } catch (e) { return 'sma'; } }
+function currentMode() { try { const m = localStorage.getItem('pd_mode'); return m === 'dark' || m === 'auto' ? m : 'light'; } catch (e) { return 'light'; } }
+function applyMode() {
+  const m = currentMode();
+  const dark = m === 'dark' || (m === 'auto' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+  document.body.classList.toggle('dark', dark);
+  document.documentElement.classList.toggle('dark', dark);
+  const sma = document.body.classList.contains('look-sma');
+  const meta = document.querySelector('meta[name=theme-color]');
+  if (meta) meta.setAttribute('content', dark ? (sma ? '#121214' : '#1f1411') : (sma ? '#f4f4f5' : '#3a2114'));
+}
+function setMode(v) { try { localStorage.setItem('pd_mode', v); } catch (e) { /* ignora */ } applyMode(); }
+try { if (window.matchMedia) window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { if (currentMode() === 'auto') applyMode(); }); } catch (e) { /* ignora */ }
 function setLook(v) {
   try { localStorage.setItem('pd_look', v); } catch (e) { /* ignora */ }
   document.body.classList.toggle('look-sma', v === 'sma');
-  const m = document.querySelector('meta[name=theme-color]'); if (m) m.setAttribute('content', v === 'sma' ? '#f4f4f5' : '#3a2114');
+  applyMode();
 }
 function buildShell() {
   document.body.classList.toggle('look-sma', currentLook() === 'sma');
+  applyMode();
   document.documentElement.lang = 'pt-BR';
   const app = h('div', { class: 'app' },
     h('div', { class: 'brand' }, h('img', { class: 'mascot-brand', src: MASCOT, alt: '' }), h('h1', null, 'Planner')),
