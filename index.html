@@ -775,6 +775,47 @@ body.dark:not(.look-sma) .input::placeholder,body.dark:not(.look-sma) .textarea:
 .sw.on::after{content:"";position:absolute;left:16px;top:9px;width:9px;height:17px;border:solid #fff;border-width:0 3px 3px 0;transform:rotate(45deg);filter:drop-shadow(0 0 2px rgba(0,0,0,.45))}
 .sw-custom{border:0;font-size:22px;font-weight:700;color:#fff}
 .sw:focus-visible,.sw-custom:focus-within{outline:3px solid var(--rose);outline-offset:3px}
+
+/* quadradinhos menores */
+.hsq-grid{grid-template-columns:repeat(7,32px);gap:4px;justify-content:start}
+.hsq{min-height:0;height:32px;aspect-ratio:auto;font-size:11px;border-radius:7px}
+.hsq-dow{font-size:10px}
+.hab{padding:12px 14px 14px}
+.hyear{grid-template-columns:repeat(auto-fill,minmax(190px,1fr))}
+.hyear .hsq-grid{grid-template-columns:repeat(7,24px);gap:3px}
+.hyear .hsq{height:24px;font-size:9.5px;border-radius:5px}
+
+/* boards */
+.bd-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 10px}
+.bd-name{font-size:18px;color:var(--choc);margin-right:auto;min-width:0;overflow-wrap:anywhere}
+.bd-tools{display:flex;flex-wrap:wrap;gap:6px}
+.bd-zoom{display:flex;align-items:center;gap:4px}
+.bd-canvas{position:relative;height:calc(100vh - 230px);min-height:420px;overflow:auto;border:2px solid var(--pink-line);border-radius:18px;background-color:var(--pink-bg);
+  background-image:radial-gradient(circle,var(--pink-line) 1.2px,transparent 1.6px);background-size:24px 24px;background-attachment:local;overscroll-behavior:contain}
+.bd-wrap{position:relative}
+.bd-stage{position:absolute;left:0;top:0;transform-origin:0 0}
+.bd-card{position:absolute;border-radius:12px;background:var(--bc,#fff);box-shadow:0 2px 8px rgba(0,0,0,.14);display:flex;flex-direction:column;overflow:hidden;border:1px solid rgba(0,0,0,.08);color:#2a2a2e}
+.bd-strip{height:28px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 4px 0 8px;background:rgba(0,0,0,.07);cursor:grab;touch-action:none;user-select:none}
+.bd-strip:focus-visible{outline:3px solid var(--rose);outline-offset:-3px}
+.bd-grip{font-size:14px;letter-spacing:-3px;opacity:.55}
+.bd-acts{display:flex;gap:2px}
+.bd-b{width:26px;height:24px;border:0;border-radius:6px;background:transparent;cursor:pointer;font-size:15px;line-height:1;color:inherit;padding:0}
+.bd-b:hover{background:rgba(0,0,0,.12)}
+.bd-ta{flex:1;width:100%;border:0;resize:none;background:transparent;padding:8px 10px;font:inherit;font-size:15px;line-height:1.4;outline:none;color:inherit}
+.bd-ta{min-height:0}
+.bd-ta::placeholder{color:rgba(0,0,0,.4)}
+.bd-card.bd-t-text{background:transparent;box-shadow:none;border:1px dashed rgba(120,120,130,.4)}
+.bd-card.bd-t-text .bd-ta{font-size:24px;font-weight:700;color:var(--choc)}
+.bd-card.bd-t-text .bd-strip{background:rgba(120,120,130,.15)}
+.bd-img{flex:1;width:100%;min-height:0;object-fit:cover;display:block;pointer-events:none;background:rgba(0,0,0,.05)}
+.bd-link{padding:10px 12px;display:flex;flex-direction:column;gap:4px;min-height:0;flex:1;overflow:hidden}
+.bd-lt{font-weight:700;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.bd-lu{font-size:12px;opacity:.65}
+.bd-fill{flex:1}
+.bd-rs{position:absolute;right:0;bottom:0;width:22px;height:22px;cursor:nwse-resize;touch-action:none}
+.bd-rs::after{content:"";position:absolute;right:4px;bottom:4px;width:9px;height:9px;border-right:2px solid rgba(0,0,0,.45);border-bottom:2px solid rgba(0,0,0,.45)}
+.bd-rs:focus-visible{outline:3px solid var(--rose)}
+@media(max-width:640px){.bd-canvas{height:calc(100vh - 290px)}.bd-strip{height:32px}.bd-b{width:32px;height:30px}.bd-rs{width:30px;height:30px}}
 /* ===== visual "cinza e pastel" (inspirado no estilo do sleep my angel; só cores, formas e tipografia) =====
    Liga com body.look-sma. Sem essa classe vale o visual marrom e rosa original. */
 body.look-sma{
@@ -1031,6 +1072,7 @@ function reorder(arr, id, overId, after) {
 const ICONS = {
   hoje: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
   habitos: '<rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><path d="M14 17.5l2.5 2.5 4.5-5"/>',
+  boards: '<rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="5" rx="2"/><rect x="13" y="11" width="8" height="10" rx="2"/><rect x="3" y="14" width="8" height="7" rx="2"/>',
   semana: '<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/>',
   financas: '<path d="M4 7h15a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h12"/><circle cx="17" cy="13.5" r="1.3"/>',
   wishlist: '<rect x="3" y="8" width="18" height="4" rx="1"/><path d="M5 12v8a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-8M12 8v13M12 8c-1.5-4-6-4-6-1.5C6 8 9 8 12 8zM12 8c1.5-4 6-4 6-1.5C18 8 15 8 12 8z"/>',
@@ -1073,6 +1115,7 @@ function gripEl() {
 const Store = { data: {}, dirty: new Set(), timer: null, chain: Promise.resolve(), db: null, col: null, imgCol: null, idb: null, mode: 'local', unsynced: new Set(), warn: '', cap: 245000, fb: false };
 const DEFAULTS = {
   habits: () => ({ list: [] }),
+  boards: () => ({ list: [] }),
   topics: () => ({ list: [['geral', '#b69aa8'], ['estudos', '#d9628f'], ['faculdade', '#4a2c1d'], ['trabalho', '#8f5b3e'], ['pessoal', '#f4a7c0'], ['saúde', '#c9507f'], ['finanças', '#6b4230'], ['casa', '#e9a3bd']].map(([name, color], i) => ({ id: 't' + i, name, color })) }),
   fin: () => ({ m: {} }),
   wish: () => ({ folders: [{ id: 'f-def', name: 'Meus desejos', def: true }], items: [] }),
@@ -1522,6 +1565,12 @@ async function deleteFolderFlow({ doc, key, folderId, label, itemsKey, itemName 
   save(key);
   return true;
 }
+function folderMoves(key, fo) {
+  const d = D(key);
+  const mv = (dir, lbl, ch) => h('button', { class: 'icon-btn', type: 'button', 'aria-label': lbl + ' ' + fo.name, title: lbl, disabled: dir < 0 ? d.folders[0].id === fo.id : d.folders[d.folders.length - 1].id === fo.id,
+    onclick: () => { moveInGroup(d.folders, fo.id, dir, () => true); save(key); render(); } }, ch);
+  return [mv(-1, 'Mover para cima:', '↑'), mv(1, 'Mover para baixo:', '↓')];
+}
 function folderNameSheet({ title, current, onSave }) {
   formSheet({
     title, values: { name: current || '' },
@@ -1850,7 +1899,7 @@ function fbSection() {
 const UI = {
   tab: 'hoje', date: todayIso(), week: mondayOf(todayIso()),
   finMonth: ymOf(todayIso()), wFilter: 'all', linkQ: '', visMonth: String(new Date().getMonth() + 1).padStart(2, '0'),
-  addSub: null, habMonth: null, habView: 'mes', listOpen: null, linkPage: {}, calMonth: ymOf(todayIso()), catF: 'all',
+  addSub: null, boardOpen: null, bdZoom: 1, bdScroll: null, linkOpen: null, habMonth: null, habView: 'mes', listOpen: null, linkPage: {}, calMonth: ymOf(todayIso()), catF: 'all',
 };
 const topicsList = () => D('topics').list;
 const catNames = () => topicsList().map(t => t.name);
@@ -2550,6 +2599,7 @@ function wishFolder(d, fo, f) {
     h('div', { class: 'fhead' },
       h('div', { class: 'grow' }, h('h3', null, fo.name), h('div', { class: 'fsum' }, `${items.length} ${items.length === 1 ? 'item' : 'itens'} · ${money(total)} a comprar`)),
       h('div', { class: 'acts' },
+        ...folderMoves('wish', fo),
         h('button', { class: 'btn small', type: 'button', onclick: () => wishForm(null, fo.id) }, '＋ Novo item'),
         h('button', { class: 'btn ghost small', type: 'button', onclick: () => folderNameSheet({ title: 'Renomear pasta', current: fo.name, onSave: n => { fo.name = n; save('wish'); render(); } }) }, 'Renomear'),
         fo.def ? null : h('button', { class: 'btn danger small', type: 'button', onclick: async () => { if (await deleteFolderFlow({ key: 'wish', folderId: fo.id, itemsKey: 'items', itemName: ['item', 'itens'] })) { render(); toast('Pasta excluída. Os itens foram movidos.'); } } }, 'Excluir'))));
@@ -2853,34 +2903,77 @@ function showLink(l) { const d = D('links'); const n = d.links.filter(x => x.fol
 function renderLinks(root) {
   const d = D('links');
   const q = UI.linkQ.trim();
+  const open = UI.linkOpen && d.folders.find(f => f.id === UI.linkOpen);
+  if (UI.linkOpen && !open) UI.linkOpen = null;
+  if (open) return renderLinkFolder(root, d, open);
   root.append(h('header', { class: 'page-head' }, h('h2', null, 'Links'),
-    h('div', { class: 'row center', style: 'margin-top:12px' }, h('button', { class: 'btn big', id: 'new-kfolder', type: 'button', onclick: () => folderNameSheet({ title: 'Nova pasta', onSave: n => { d.folders.push({ id: uid(), name: n }); save('links'); render(); } }) }, '＋ Nova pasta'))));
+    h('div', { class: 'row center', style: 'margin-top:12px' }, h('button', { class: 'btn big', id: 'new-kfolder', type: 'button', onclick: () => linkFolderForm(null) }, '＋ Nova pasta'))));
   const search = h('input', { class: 'input', id: 'link-q', type: 'search', placeholder: 'buscar por título, anotação ou site…', 'aria-label': 'Buscar links', value: UI.linkQ, autocomplete: 'off' });
-  search.addEventListener('input', () => { UI.linkQ = search.value; UI.linkPage = {}; clearTimeout(search._t); search._t = setTimeout(() => { render(); relaunchFocus('#link-q'); const el = $('#link-q'); if (el) nextTick(() => el.setSelectionRange(el.value.length, el.value.length)); }, 220); });
+  search.addEventListener('input', () => { UI.linkQ = search.value; UI.linkPage = {}; clearTimeout(search._t); search._t = setTimeout(() => { render(); relaunchFocus('#link-q'); const el = $('#link-q'); if (el) nextTick(() => el.setSelectionRange(el.value.length, el.value.length)); }, 200); });
   root.append(h('div', { style: 'margin-bottom:16px' }, search));
-  let any = false;
-  d.folders.forEach(fo => {
-    const all = d.links.filter(l => l.folder === fo.id);
-    const ls = q ? all.filter(l => matchLink(l, q)) : all;
-    if (q && !ls.length) return;
-    any = true;
-    const pages = Math.max(1, Math.ceil(ls.length / LINK_PER));
-    const pg = Math.max(0, Math.min(UI.linkPage[fo.id] || 0, pages - 1));
-    UI.linkPage[fo.id] = pg;
-    const shown = ls.slice(pg * LINK_PER, pg * LINK_PER + LINK_PER);
-    root.append(h('section', { class: 'card folder', 'data-dz': 'link', 'data-did': fo.id, 'aria-label': 'Pasta ' + fo.name },
-      h('div', { class: 'fhead' },
-        h('div', { class: 'grow' }, h('h3', null, fo.name), h('div', { class: 'fsum' }, `${ls.length} ${ls.length === 1 ? 'link' : 'links'}` + (pages > 1 ? ` · mostrando ${pg * LINK_PER + 1}–${pg * LINK_PER + shown.length}` : ''))),
-        h('div', { class: 'acts' },
-          h('button', { class: 'btn small', type: 'button', onclick: () => linkForm(null, fo.id) }, '+ Novo link'),
-          h('button', { class: 'btn ghost small', type: 'button', onclick: () => folderNameSheet({ title: 'Renomear pasta', current: fo.name, onSave: n => { fo.name = n; save('links'); render(); } }) }, 'Renomear'),
-          fo.def ? null : h('button', { class: 'btn danger small', type: 'button', onclick: async () => { if (await deleteFolderFlow({ key: 'links', folderId: fo.id, itemsKey: 'links', itemName: ['link', 'links'] })) { render(); toast('Pasta excluída. Os links foram movidos.'); } } }, 'Excluir'))),
-      pages > 1 ? linkPager(fo, pg, pages) : null,
-      ls.length ? shown.map(linkCard) : empty('Nenhum link nesta pasta ainda.'),
-      pages > 1 ? linkPager(fo, pg, pages) : null));
-  });
-  if (q && !any) root.append(h('div', { class: 'card' }, empty('Nenhum link encontrado para essa busca.')));
+  if (q) {
+    const hits = d.links.filter(l => matchLink(l, q));
+    if (!hits.length) root.append(h('div', { class: 'card' }, empty('Nenhum link encontrado para essa busca.')));
+    else root.append(h('section', { class: 'card' }, h('div', { class: 'fsum', style: 'margin-bottom:8px' }, `${hits.length} ${hits.length === 1 ? 'resultado' : 'resultados'}`), hits.slice(0, 50).map(linkCard)));
+    return;
+  }
+  root.append(h('div', { class: 'list-grid' }, d.folders.map((fo, i) => linkTile(d, fo, i, d.folders.length))));
 }
+function linkTile(d, fo, i, n) {
+  const cnt = d.links.filter(l => l.folder === fo.id).length;
+  const mv = (dir, lbl) => h('button', { class: 'icon-btn', type: 'button', 'aria-label': lbl + ' ' + fo.name, disabled: dir < 0 ? i === 0 : i === n - 1,
+    onclick: () => { moveInGroup(D('links').folders, fo.id, dir, () => true); save('links'); render(); } }, dir < 0 ? '‹' : '›');
+  const cover = h('div', { class: 'lt-cover' }, fo.cover ? imgEl(fo.cover, null, '') : h('span', { class: 'lt-ph', 'aria-hidden': 'true' }, (fo.name || '?').trim().charAt(0).toUpperCase()));
+  return h('article', { class: 'lt', 'data-dk': 'lfolder', 'data-did': fo.id, 'aria-label': 'Pasta ' + fo.name },
+    h('button', { class: 'lt-open', type: 'button', 'aria-label': 'Abrir pasta ' + fo.name, onclick: () => { UI.linkOpen = fo.id; window.scrollTo(0, 0); render(); } },
+      cover, h('span', { class: 'lt-name' }, fo.name), h('span', { class: 'lt-sum' }, `${cnt} ${cnt === 1 ? 'link' : 'links'}`)),
+    h('div', { class: 'lt-bar' }, dragHandle('lfolder', fo.id), mv(-1, 'Mover para antes:'), mv(1, 'Mover para depois:'), editBtn('Editar pasta ' + fo.name, () => linkFolderForm(fo))));
+}
+function renderLinkFolder(root, d, fo) {
+  const all = d.links.filter(l => l.folder === fo.id);
+  const pages = Math.max(1, Math.ceil(all.length / LINK_PER));
+  const pg = Math.max(0, Math.min(UI.linkPage[fo.id] || 0, pages - 1));
+  UI.linkPage[fo.id] = pg;
+  const shown = all.slice(pg * LINK_PER, pg * LINK_PER + LINK_PER);
+  root.append(h('header', { class: 'page-head lo-head' },
+    h('button', { class: 'btn ghost small', type: 'button', id: 'link-back', onclick: () => { UI.linkOpen = null; render(); } }, '‹ Links'),
+    h('div', { class: 'lo-title' }, fo.cover ? h('div', { class: 'lo-cover' }, imgEl(fo.cover, null, '')) : null, h('h2', null, fo.name)),
+    h('button', { class: 'btn ghost small', type: 'button', onclick: () => linkFolderForm(fo) }, 'Editar')));
+  root.append(h('section', { class: 'card folder', 'data-dz': 'link', 'data-did': fo.id, 'aria-label': 'Links de ' + fo.name },
+    h('div', { class: 'fhead' },
+      h('div', { class: 'grow' }, h('div', { class: 'fsum' }, `${all.length} ${all.length === 1 ? 'link' : 'links'}` + (pages > 1 ? ` · mostrando ${pg * LINK_PER + 1}–${pg * LINK_PER + shown.length}` : ''))),
+      h('div', { class: 'acts' }, h('button', { class: 'btn small', id: 'new-link', type: 'button', onclick: () => linkForm(null, fo.id) }, '+ Novo link'))),
+    pages > 1 ? linkPager(fo, pg, pages) : null,
+    all.length ? shown.map(linkCard) : empty('Nenhum link nesta pasta ainda.'),
+    pages > 1 ? linkPager(fo, pg, pages) : null));
+}
+function linkFolderForm(fo) {
+  const d = D('links');
+  const isNew = !fo;
+  const photo = photoField({ imgId: fo ? fo.cover : null, shape: 'wide', link: false, defaultMode: 'card' });
+  formSheet({
+    title: isNew ? 'Nova pasta' : 'Editar pasta', values: { name: fo ? fo.name : '' },
+    top: [h('div', { class: 'field' }, h('label', { class: 'fld' }, 'Capa (opcional)'), photo.el)],
+    fields: [{ k: 'name', label: 'Nome da pasta', ph: 'Escreva o nome' }],
+    extra: isNew || fo.def ? [] : [sh => h('button', { class: 'btn danger', type: 'button', onclick: async () => {
+      if (await deleteFolderFlow({ key: 'links', folderId: fo.id, itemsKey: 'links', itemName: ['link', 'links'] })) { if (fo.cover) Img.del(fo.cover); if (UI.linkOpen === fo.id) UI.linkOpen = null; sh.close(); render(); toast('Pasta excluída. Os links foram movidos.'); }
+    } }, 'Excluir pasta')],
+    onSubmit: async v => {
+      if (!v.name) return 'Escreva um nome para a pasta.';
+      const cover = await photo.commit();
+      if (isNew) d.folders.push({ id: uid(), name: v.name, cover });
+      else { fo.name = v.name; fo.cover = cover; }
+      save('links'); render();
+    },
+  });
+}
+DROP.lfolder = ({ id, over }) => {
+  const d = D('links');
+  const tgt = d.folders.find(x => x.id === over.id);
+  if (!tgt || !d.folders.find(x => x.id === id)) return;
+  reorder(d.folders, id, over.id, over.after);
+  save('links'); render();
+};
 function linkCard(l) {
   return h('article', { class: 'lk', 'data-dk': 'link', 'data-did': l.id },
     dragHandle('link', l.id),
@@ -3487,9 +3580,185 @@ function wordImgForm() {
   });
 }
 
+/* ========= Boards (quadro livre, estilo Milanote/Figma) ========= */
+const BD_COLORS = ['#fff3a8', '#ffd1e0', '#cfe8ff', '#d6f5d6', '#e6d9ff', '#ffe0c2', '#ffffff', '#e4e4e7'];
+const BD_STAGE = { w: 2600, h: 1800 };
+const bdZoomOf = () => UI.bdZoom || 1;
+function bdBoard(id) { return D('boards').list.find(b => b.id === id); }
+function bdFix(d) {
+  if (!d || !Array.isArray(d.list)) return;
+  d.list.forEach(b => { if (!Array.isArray(b.cards)) b.cards = []; if (!b.id) b.id = uid(); });
+}
+function renderBoards(root) {
+  const d = D('boards'); bdFix(d);
+  const open = UI.boardOpen && d.list.find(b => b.id === UI.boardOpen);
+  if (UI.boardOpen && !open) UI.boardOpen = null;
+  if (open) return renderBoardOpen(root, open);
+  root.append(h('header', { class: 'page-head' }, h('div', { class: 'sub' }, 'quadros livres para ideias'), h('h2', null, 'Boards'),
+    h('div', { class: 'row center', style: 'margin-top:12px' }, h('button', { class: 'btn big', id: 'new-board', type: 'button', onclick: () => boardForm(null) }, '＋ Novo board'))));
+  if (!d.list.length) { root.append(empty('Nenhum board ainda. Crie um e espalhe notas, imagens e links pelo quadro.')); return; }
+  root.append(h('div', { class: 'list-grid' }, d.list.map((b, i) => boardTile(d, b, i))));
+}
+function boardTile(d, b, i) {
+  const n = d.list.length;
+  const mv = (dir, lbl) => h('button', { class: 'icon-btn', type: 'button', 'aria-label': lbl + ' ' + b.name, disabled: dir < 0 ? i === 0 : i === n - 1,
+    onclick: () => { moveInGroup(D('boards').list, b.id, dir, () => true); save('boards'); render(); } }, dir < 0 ? '‹' : '›');
+  const cover = h('div', { class: 'lt-cover' }, b.cover ? imgEl(b.cover, null, '') : h('span', { class: 'lt-ph', 'aria-hidden': 'true' }, (b.name || '?').trim().charAt(0).toUpperCase()));
+  return h('article', { class: 'lt', 'data-dk': 'board', 'data-did': b.id, 'aria-label': 'Board ' + b.name },
+    h('button', { class: 'lt-open', type: 'button', 'aria-label': 'Abrir board ' + b.name, onclick: () => { UI.boardOpen = b.id; window.scrollTo(0, 0); render(); } },
+      cover, h('span', { class: 'lt-name' }, b.name), h('span', { class: 'lt-sum' }, `${b.cards.length} ${b.cards.length === 1 ? 'item' : 'itens'}`)),
+    h('div', { class: 'lt-bar' }, dragHandle('board', b.id), mv(-1, 'Mover para antes:'), mv(1, 'Mover para depois:'), editBtn('Editar board ' + b.name, () => boardForm(b))));
+}
+DROP.board = ({ id, over }) => { const d = D('boards'); if (!d.list.find(x => x.id === over.id)) return; reorder(d.list, id, over.id, over.after); save('boards'); render(); };
+function boardForm(b) {
+  const d = D('boards');
+  const isNew = !b;
+  const photo = photoField({ imgId: b ? b.cover : null, shape: 'wide', link: false, defaultMode: 'card' });
+  formSheet({
+    title: isNew ? 'Novo board' : 'Editar board', values: { name: b ? b.name : '' },
+    top: [h('div', { class: 'field' }, h('label', { class: 'fld' }, 'Capa (opcional)'), photo.el)],
+    fields: [{ k: 'name', label: 'Nome do board', ph: 'Ex.: moodboard do jogo, ideias do canal' }],
+    extra: isNew ? [] : [sh => h('button', { class: 'btn danger', type: 'button', onclick: async () => {
+      if (await confirmDlg(`Excluir o board “${b.name}” e tudo que está nele (${b.cards.length} ${b.cards.length === 1 ? 'item' : 'itens'})?`)) {
+        if (b.cover) Img.del(b.cover); b.cards.forEach(c => { if (c.img) Img.del(c.img); });
+        d.list = d.list.filter(x => x.id !== b.id); if (UI.boardOpen === b.id) UI.boardOpen = null; save('boards'); sh.close(); render();
+      }
+    } }, 'Excluir board')],
+    onSubmit: async v => {
+      const cover = await photo.commit();
+      const name = v.name || 'Board sem nome';
+      if (isNew) { const nb = { id: uid(), name, cover, cards: [] }; d.list.push(nb); UI.boardOpen = nb.id; }
+      else { b.name = name; b.cover = cover; }
+      save('boards'); render();
+    },
+  });
+}
+function bdStageSize(b) {
+  let w = BD_STAGE.w, hh = BD_STAGE.h;
+  b.cards.forEach(c => { w = Math.max(w, c.x + c.w + 400); hh = Math.max(hh, c.y + c.h + 400); });
+  return { w, h: hh };
+}
+function renderBoardOpen(root, b) {
+  const z = bdZoomOf();
+  const sz = bdStageSize(b);
+  const setZ = v => { UI.bdZoom = Math.max(0.4, Math.min(1.6, Math.round(v * 10) / 10)); render(); };
+  const canvas = h('div', { class: 'bd-canvas', id: 'bd-canvas', tabindex: '0', 'aria-label': 'Quadro ' + b.name });
+  const wrap = h('div', { class: 'bd-wrap', style: `width:${sz.w * z}px;height:${sz.h * z}px` });
+  const stage = h('div', { class: 'bd-stage', style: `width:${sz.w}px;height:${sz.h}px;transform:scale(${z})` });
+  b.cards.slice().sort((a, c) => (a.z || 0) - (c.z || 0)).forEach(c => stage.append(boardCard(b, c, stage)));
+  wrap.append(stage); canvas.append(wrap);
+  const add = (type, lbl) => h('button', { class: 'btn small', type: 'button', id: 'bd-add-' + type, onclick: () => addBoardCard(b, type) }, lbl);
+  root.append(h('div', { class: 'bd-bar' },
+    h('button', { class: 'btn ghost small', type: 'button', id: 'board-back', onclick: () => { UI.boardOpen = null; render(); } }, '‹ Boards'),
+    h('strong', { class: 'bd-name' }, b.name),
+    h('button', { class: 'btn ghost small', type: 'button', onclick: () => boardForm(b) }, 'Editar'),
+    h('div', { class: 'bd-tools', role: 'group', 'aria-label': 'Adicionar ao board' }, add('note', '＋ Nota'), add('text', '＋ Texto'), add('image', '＋ Imagem'), add('link', '＋ Link'), add('color', '＋ Cor')),
+    h('div', { class: 'bd-zoom', role: 'group', 'aria-label': 'Zoom' },
+      h('button', { class: 'icon-btn', type: 'button', 'aria-label': 'Diminuir zoom', onclick: () => setZ(z - 0.1) }, '−'),
+      h('button', { class: 'btn ghost small', type: 'button', 'aria-label': 'Zoom ' + Math.round(z * 100) + '%, voltar a 100%', onclick: () => setZ(1) }, Math.round(z * 100) + '%'),
+      h('button', { class: 'icon-btn', type: 'button', 'aria-label': 'Aumentar zoom', onclick: () => setZ(z + 0.1) }, '+'))));
+  if (!b.cards.length) root.append(h('div', { class: 'hint', style: 'margin:6px 2px' }, 'Quadro vazio. Use os botões acima para adicionar notas, textos, imagens, links e blocos de cor. Arraste pela barrinha de cima de cada item.'));
+  root.append(canvas);
+  if (UI.bdScroll && UI.bdScroll.id === b.id) { canvas.scrollLeft = UI.bdScroll.x; canvas.scrollTop = UI.bdScroll.y; }
+  canvas.addEventListener('scroll', () => { UI.bdScroll = { id: b.id, x: canvas.scrollLeft, y: canvas.scrollTop }; }, { passive: true });
+}
+function addBoardCard(b, type) {
+  const cv = $('#bd-canvas'), z = bdZoomOf();
+  const jitter = () => (b.cards.length % 8) * 36;
+  const px = cv ? Math.round(cv.scrollLeft / z + 40 + jitter()) : 60, py = cv ? Math.round(cv.scrollTop / z + 40 + jitter()) : 60;
+  const mx = Math.max(0, ...b.cards.map(c => c.z || 0)) + 1;
+  const base = { id: uid(), x: px, y: py, z: mx };
+  const put = rec => { b.cards.push({ ...base, ...rec }); save('boards'); render(); };
+  if (type === 'note') put({ type, w: 220, h: 180, color: BD_COLORS[b.cards.length % 5], text: '' });
+  else if (type === 'text') put({ type, w: 280, h: 70, color: 'transparent', text: '' });
+  else if (type === 'color') put({ type, w: 140, h: 140, color: BD_COLORS[(b.cards.length + 1) % 5] });
+  else if (type === 'image') boardImageForm(b, null, base);
+  else if (type === 'link') boardLinkForm(b, null, base);
+}
+function boardImageForm(b, c, base) {
+  const photo = photoField({ imgId: c ? c.img : null, link: false, defaultMode: 'orig' });
+  formSheet({
+    title: c ? 'Trocar imagem' : 'Nova imagem', values: {},
+    top: [h('div', { class: 'field' }, photo.el)], fields: [],
+    onSubmit: async () => {
+      const id = await photo.commit();
+      if (!id) return 'Escolha uma imagem.';
+      let r = 0.75;
+      try { const im = await loadImage(await Img.get(id)); r = im.naturalHeight / im.naturalWidth || 0.75; } catch (e) { /* mantém */ }
+      if (c) { c.img = id; c.h = Math.round(c.w * r); c.r = r; }
+      else b.cards.push({ ...base, type: 'image', img: id, w: 260, h: Math.round(260 * r), r });
+      save('boards'); render();
+    },
+  });
+}
+function boardLinkForm(b, c, base) {
+  formSheet({
+    title: c ? 'Editar link' : 'Novo link', values: c || {},
+    fields: [{ k: 'url', label: 'Link', ph: 'Cole o link', type: 'text' }, { k: 'title', label: 'Título (opcional)' }],
+    onSubmit: v => {
+      const url = normUrl(v.url); if (!url) return 'Cole o link.';
+      const title = v.title || provisionalTitle(url);
+      if (c) { c.url = url; c.title = title; } else b.cards.push({ ...base, type: 'link', w: 260, h: 124, url, title });
+      save('boards'); render();
+    },
+  });
+}
+function boardCard(b, c, stage) {
+  const el = h('div', { class: 'bd-card bd-t-' + c.type, 'data-cid': c.id, style: `left:${c.x}px;top:${c.y}px;width:${c.w}px;height:${c.h}px;z-index:${c.z || 1};--bc:${c.color || '#fff'}` });
+  const place = () => { el.style.left = c.x + 'px'; el.style.top = c.y + 'px'; el.style.width = c.w + 'px'; el.style.height = c.h + 'px'; };
+  const front = () => { const mx = Math.max(0, ...b.cards.map(x => x.z || 0)); if ((c.z || 0) <= mx) { c.z = mx + 1; el.style.zIndex = c.z; } };
+  const strip = h('div', { class: 'bd-strip', tabindex: '0', role: 'button', 'aria-label': 'Mover item. Use as setas do teclado ou arraste.' });
+  strip.append(h('span', { class: 'bd-grip', 'aria-hidden': 'true' }, '⋮⋮'));
+  const acts = h('span', { class: 'bd-acts' });
+  if (c.type === 'note' || c.type === 'color') acts.append(h('button', { class: 'bd-b', type: 'button', 'aria-label': 'Mudar cor', title: 'Mudar cor', onclick: () => { const i = BD_COLORS.indexOf(c.color); c.color = BD_COLORS[(i + 1) % BD_COLORS.length]; el.style.setProperty('--bc', c.color); save('boards'); } }, '◐'));
+  if (c.type === 'image') acts.append(h('button', { class: 'bd-b', type: 'button', 'aria-label': 'Trocar imagem', title: 'Trocar imagem', onclick: () => boardImageForm(b, c) }, '✎'));
+  if (c.type === 'link') acts.append(h('button', { class: 'bd-b', type: 'button', 'aria-label': 'Editar link', title: 'Editar link', onclick: () => boardLinkForm(b, c) }, '✎'));
+  acts.append(h('button', { class: 'bd-b', type: 'button', 'aria-label': 'Excluir item', title: 'Excluir item', onclick: async () => {
+    if (await confirmDlg('Excluir este item do board?')) { if (c.img) Img.del(c.img); b.cards = b.cards.filter(x => x.id !== c.id); save('boards'); render(); }
+  } }, '×'));
+  strip.append(acts); el.append(strip);
+  let body;
+  if (c.type === 'note' || c.type === 'text') {
+    body = h('textarea', { class: 'bd-ta', placeholder: c.type === 'note' ? 'escreva…' : 'texto', 'aria-label': c.type === 'note' ? 'Nota' : 'Texto', spellcheck: 'false' }, c.text || '');
+    body.addEventListener('input', () => { c.text = body.value; clearTimeout(body._t); body._t = setTimeout(() => save('boards'), 400); });
+    body.addEventListener('focus', front);
+  } else if (c.type === 'image') body = c.img ? imgEl(c.img, 'bd-img', 'Imagem do board') : h('div', { class: 'bd-img' });
+  else if (c.type === 'link') body = h('div', { class: 'bd-link' }, h('div', { class: 'bd-lt' }, c.title), h('div', { class: 'bd-lu' }, siteOf(c.url)),
+    h('a', { class: 'btn small', href: c.url, target: '_blank', rel: 'noopener noreferrer' }, 'Abrir'));
+  else body = h('div', { class: 'bd-fill' });
+  el.append(body);
+  /* redimensionar */
+  const rs = h('div', { class: 'bd-rs', role: 'separator', 'aria-label': 'Redimensionar item', tabindex: '0' });
+  el.append(rs);
+  const z = () => bdZoomOf();
+  const drag = (handle, onMove) => handle.addEventListener('pointerdown', e => {
+    if (e.target.closest('button')) return;
+    e.preventDefault(); front();
+    try { handle.setPointerCapture(e.pointerId); } catch (x) { /* ignora */ }
+    const sx = e.clientX, sy = e.clientY, o = { x: c.x, y: c.y, w: c.w, h: c.h };
+    const mv = ev => { onMove((ev.clientX - sx) / z(), (ev.clientY - sy) / z(), o); place(); };
+    const up = () => { handle.removeEventListener('pointermove', mv); handle.removeEventListener('pointerup', up); handle.removeEventListener('pointercancel', up); save('boards'); if (c.x + c.w + 100 > stage.offsetWidth || c.y + c.h + 100 > stage.offsetHeight) render(); };
+    handle.addEventListener('pointermove', mv); handle.addEventListener('pointerup', up); handle.addEventListener('pointercancel', up);
+  });
+  drag(strip, (dx, dy, o) => { c.x = Math.max(0, Math.round(o.x + dx)); c.y = Math.max(0, Math.round(o.y + dy)); });
+  drag(rs, (dx, dy, o) => {
+    c.w = Math.max(100, Math.round(o.w + dx));
+    c.h = c.type === 'image' && c.r ? Math.round(c.w * c.r) : Math.max(60, Math.round(o.h + dy));
+  });
+  strip.addEventListener('keydown', e => {
+    const k = { ArrowLeft: [-10, 0], ArrowRight: [10, 0], ArrowUp: [0, -10], ArrowDown: [0, 10] }[e.key];
+    if (!k) return; e.preventDefault(); c.x = Math.max(0, c.x + k[0]); c.y = Math.max(0, c.y + k[1]); place(); clearTimeout(strip._t); strip._t = setTimeout(() => save('boards'), 300);
+  });
+  rs.addEventListener('keydown', e => {
+    const k = { ArrowLeft: [-10, 0], ArrowRight: [10, 0], ArrowUp: [0, -10], ArrowDown: [0, 10] }[e.key];
+    if (!k) return; e.preventDefault(); c.w = Math.max(100, c.w + k[0]); c.h = c.type === 'image' && c.r ? Math.round(c.w * c.r) : Math.max(60, c.h + k[1]); place(); clearTimeout(rs._t); rs._t = setTimeout(() => save('boards'), 300);
+  });
+  return el;
+}
+
 /* ========= navegação e arranque ========= */
-const TABS = [['hoje', 'Hoje'], ['semana', 'Semana'], ['habitos', 'Hábitos'], ['financas', 'Finanças'], ['wishlist', 'Wishlist'], ['listas', 'Listas'], ['links', 'Links'], ['metas', 'Metas'], ['vision', 'Vision Board 2027']];
-const RENDER = { hoje: renderHoje, semana: renderSemana, habitos: renderHabitos, financas: renderFin, wishlist: renderWish, listas: renderLists, links: renderLinks, metas: renderGoals, vision: renderVision };
+const TABS = [['hoje', 'Hoje'], ['semana', 'Semana'], ['habitos', 'Hábitos'], ['financas', 'Finanças'], ['wishlist', 'Wishlist'], ['listas', 'Listas'], ['links', 'Links'], ['metas', 'Metas'], ['vision', 'Vision Board 2027'], ['boards', 'Boards']];
+const RENDER = { hoje: renderHoje, semana: renderSemana, habitos: renderHabitos, financas: renderFin, wishlist: renderWish, listas: renderLists, links: renderLinks, metas: renderGoals, vision: renderVision, boards: renderBoards };
 
 function render() {
   const root = $('#view');
