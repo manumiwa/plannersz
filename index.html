@@ -816,6 +816,112 @@ body.dark:not(.look-sma) .input::placeholder,body.dark:not(.look-sma) .textarea:
 .bd-rs::after{content:"";position:absolute;right:4px;bottom:4px;width:9px;height:9px;border-right:2px solid rgba(0,0,0,.45);border-bottom:2px solid rgba(0,0,0,.45)}
 .bd-rs:focus-visible{outline:3px solid var(--rose)}
 @media(max-width:640px){.bd-canvas{height:calc(100vh - 290px)}.bd-strip{height:32px}.bd-b{width:32px;height:30px}.bd-rs{width:30px;height:30px}}
+
+/* ===== moodboard (pastas com colagem, subpastas, pins) ===== */
+.mood-shell{width:100%}
+.mood-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:16px;flex-wrap:wrap}
+.mood-heading{min-width:0}
+.mood-title{font-size:27px;font-weight:800;letter-spacing:-.045em;line-height:1.1;color:var(--choc);margin:0}
+.mood-sub{margin:6px 0 0;font-size:12px;color:var(--muted);line-height:1.5}
+.mood-head-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.mood-search{display:flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border:1.5px solid var(--pink-line);border-radius:999px;background:var(--white)}
+.mood-search input{border:0;outline:0;background:transparent;font:inherit;font-size:13px;color:var(--ink);min-width:0;width:170px}
+.mood-btn{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:44px;padding:0 18px;border:1.5px solid var(--pink-line);border-radius:999px;background:var(--white);color:var(--choc);font:inherit;font-size:13px;font-weight:600;white-space:nowrap;cursor:pointer;transition:transform .18s,box-shadow .18s}
+.mood-btn:hover{transform:translateY(-1px);box-shadow:0 5px 16px rgba(60,40,40,.08)}
+.mood-btn-dark{background:var(--choc);border-color:var(--choc);color:var(--white)}
+.mood-icon-btn{display:inline-grid;place-items:center;width:44px;height:44px;border:1.5px solid var(--pink-line);border-radius:50%;background:var(--white);color:var(--choc);font:inherit;font-size:18px;cursor:pointer;flex:none}
+.mood-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
+.mood-chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+.mood-chip{flex:0 0 auto;min-height:40px;padding:0 16px;border:1px solid transparent;border-radius:999px;background:var(--pink);color:var(--muted);font:inherit;font-size:12.5px;font-weight:600;cursor:pointer}
+.mood-chip.active{background:var(--choc);color:var(--white)}
+.mood-count{font-size:12px;color:var(--muted);flex:none}
+.mood-shelf,.mood-folder-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:22px 16px;align-items:start}
+@media(min-width:700px){.mood-shelf,.mood-folder-grid{grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:24px 20px}}
+.mood-board-card,.mood-folder-card{position:relative;min-width:0;border-radius:17px;outline:none;cursor:pointer;transition:transform .18s}
+.mood-board-card:hover,.mood-folder-card:hover{transform:translateY(-3px)}
+.mood-board-card:focus-visible,.mood-folder-card:focus-visible,.mood-pin:focus-visible{outline:2px solid var(--rose);outline-offset:3px}
+.mood-collage{position:relative;display:grid;grid-template-columns:1.55fr 1fr;grid-template-rows:1fr 1fr;gap:3px;width:100%;aspect-ratio:1.06;overflow:hidden;border-radius:16px;background:var(--pink-bg);box-shadow:0 3px 14px rgba(60,40,40,.08)}
+.mood-collage-1{grid-template-columns:1fr;grid-template-rows:1fr}
+.mood-collage-2{grid-template-columns:1fr 1fr;grid-template-rows:1fr}
+.mood-collage .mood-cover:first-child{grid-row:span 2}
+.mood-collage-1 .mood-cover:first-child,.mood-collage-2 .mood-cover:first-child{grid-row:auto}
+.mood-cover{position:relative;min-width:0;min-height:0;overflow:hidden;background:var(--pink)}
+.mood-cover img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.mood-board-card:hover .mood-cover img,.mood-folder-card:hover .mood-cover img{transform:scale(1.03)}
+.mood-collage.is-empty{display:flex;align-items:center;justify-content:center;background:linear-gradient(145deg,var(--pink-soft),var(--pink-bg));color:var(--pink-deep);font-size:28px}
+.mood-folder-card .mood-collage{aspect-ratio:1.2}
+.mood-card-info{padding:10px 3px 0}
+.mood-card-title{display:flex;align-items:center;gap:5px;min-width:0;color:var(--choc);font-size:14px;font-weight:700;letter-spacing:-.015em}
+.mood-card-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mood-card-meta{margin-top:3px;overflow:hidden;color:var(--muted);font-size:11.5px;white-space:nowrap;text-overflow:ellipsis}
+.mood-card-more{position:absolute;top:6px;right:6px;width:44px;height:44px;border:0;border-radius:50%;background:rgba(255,255,255,.88);color:#2a2a2e;font-size:20px;line-height:1;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+@media(hover:hover){.mood-card-more{opacity:0;transition:opacity .15s}.mood-board-card:hover .mood-card-more,.mood-folder-card:hover .mood-card-more,.mood-card-more:focus-visible{opacity:1}}
+.mood-board-cover{position:relative;height:150px;border-radius:18px;overflow:hidden;margin-bottom:14px;background:var(--pink)}
+.mood-board-cover img{width:100%;height:100%;object-fit:cover;display:block}
+.mood-board-cover span{position:absolute;left:12px;bottom:10px;font-size:11px;color:#fff;text-shadow:0 1px 4px rgba(0,0,0,.5)}
+.mood-board-head{display:flex;align-items:flex-start;gap:12px;margin-bottom:18px;flex-wrap:wrap}
+.mood-board-heading{flex:1;min-width:200px}
+.mood-crumbs{display:flex;flex-wrap:wrap;align-items:center;gap:4px;font-size:12px}
+.mood-crumb{border:0;background:none;padding:6px 2px;min-height:32px;font:inherit;font-size:12px;color:var(--muted);cursor:pointer}
+.mood-crumb.is-current{color:var(--choc);font-weight:700}
+.mood-crumb-sep{color:var(--muted);opacity:.5}
+.mood-board-title{font-size:26px;font-weight:800;letter-spacing:-.04em;line-height:1.15;margin:2px 0 0;color:var(--choc);overflow-wrap:anywhere}
+.mood-board-meta{margin:4px 0 0;font-size:12px;color:var(--muted)}
+.mood-board-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.mood-section{margin:0 0 26px}
+.mood-section-head{display:flex;align-items:center;gap:8px;margin-bottom:12px}
+.mood-section-head h2{margin:0;font-size:14px;font-weight:800;letter-spacing:-.02em;color:var(--choc)}
+.mood-section-head span{font-size:12px;color:var(--muted)}
+.mood-section-action{margin-left:auto;min-height:40px;padding:0 14px;border:1px solid var(--pink-line);border-radius:999px;background:var(--white);color:var(--choc);font:inherit;font-size:12.5px;font-weight:600;cursor:pointer}
+.mood-pin-grid{column-width:170px;column-gap:12px}
+@media(max-width:480px){.mood-pin-grid{column-count:2;column-width:auto}}
+.mood-pin{position:relative;margin:0 0 12px;break-inside:avoid;border-radius:14px;overflow:hidden;background:var(--pink);cursor:pointer}
+.mood-pin img{display:block;width:100%;height:auto}
+.mood-pin-veil{position:absolute;inset:auto 0 0 0;display:flex;align-items:flex-end;justify-content:space-between;gap:6px;padding:26px 8px 8px 10px;background:linear-gradient(transparent,rgba(0,0,0,.55));color:#fff;opacity:0;transition:opacity .18s}
+@media(hover:none){.mood-pin-veil{opacity:1;padding-top:14px;background:linear-gradient(transparent,rgba(0,0,0,.35))}}
+.mood-pin:hover .mood-pin-veil,.mood-pin:focus-within .mood-pin-veil{opacity:1}
+.mood-pin-name{font-size:12px;font-weight:600;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.mood-pin-more{flex:none;margin-left:auto;width:44px;height:44px;margin-bottom:-6px;border:0;border-radius:50%;background:rgba(255,255,255,.9);color:#2a2a2e;font-size:20px;line-height:1;cursor:pointer}
+.mood-organize-hint,.mood-inline-empty{font-size:12.5px;color:var(--muted);margin:0 0 12px}
+.mood-organize-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px}
+.mood-organize-tile{position:relative;aspect-ratio:1;border-radius:14px;overflow:hidden;background:var(--pink)}
+.mood-organize-tile img{width:100%;height:100%;object-fit:cover;display:block}
+.mood-tile-index{position:absolute;left:6px;top:6px;min-width:22px;height:22px;display:grid;place-items:center;border-radius:11px;background:rgba(0,0,0,.6);color:#fff;font-size:11px;font-weight:700}
+.mood-tile-tools{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:center;gap:2px;padding:4px;background:linear-gradient(transparent,rgba(0,0,0,.5))}
+.mood-tile-tools button{width:44px;height:44px;border:0;border-radius:50%;background:rgba(255,255,255,.9);color:#2a2a2e;font-size:16px;cursor:pointer;margin:0 -3px}
+.mood-tile-tools button[disabled]{opacity:.35}
+.mood-tile-name{position:absolute;left:8px;right:8px;top:6px;padding-left:28px;font-size:11px;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.6);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mood-empty{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;padding:40px 16px;border:2px dashed var(--pink-line);border-radius:20px;color:var(--muted)}
+.mood-empty strong{color:var(--choc);font-size:15px}
+.mood-empty p{margin:0;font-size:13px}
+.mood-empty-icon{font-size:28px;color:var(--pink-deep)}
+.mood-empty-actions{margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.mood-drop-hint{text-align:center;font-size:12px;color:var(--muted);padding:6px 0 20px}
+.mood-shell.is-dropping{outline:2px dashed var(--rose);outline-offset:6px;border-radius:12px}
+.mood-lightbox{position:fixed;inset:0;z-index:200;background:rgba(15,15,18,.88);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:56px 16px 16px}
+.mood-lb-close{position:absolute;top:calc(8px + env(safe-area-inset-top,0px));right:12px;width:48px;height:48px;border:0;border-radius:50%;background:rgba(255,255,255,.16);color:#fff;font-size:28px;cursor:pointer}
+.mood-lb-fig{margin:0;max-width:100%;display:flex;flex-direction:column;align-items:center;gap:8px;min-height:0}
+.mood-lb-img{max-width:100%;max-height:calc(100vh - 190px);object-fit:contain;border-radius:12px}
+.mood-lb-fig figcaption{color:#fff;font-size:14px}
+.mood-lb-actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+
+/* botão modo escuro + subtópico em símbolo */
+.hero{position:relative}
+.mode-btn{position:absolute;right:12px;top:12px;width:44px;height:44px;border-radius:50%;border:1.5px solid var(--pink-line);background:var(--white);color:var(--choc);font-size:20px;line-height:1;cursor:pointer;z-index:2;display:grid;place-items:center;padding:0}
+.hero-info + .mode-btn{position:static;margin-left:10px;flex:none}
+.sub-add{font-size:20px;font-weight:700;color:var(--choc2)}
+.lrow{gap:2px}
+.lrow .ract{flex-wrap:nowrap;gap:0}
+.lrow .ract .icon-btn{width:40px;height:40px}
+.lrow .arrow{width:30px !important}
+@media(max-width:640px){.lrow .txt{font-size:15.5px}.lrow .ract .icon-btn{width:38px;height:38px}}
+
+.mode-btn{display:none}
+.mode-fab{display:none}
+.mode-tab{margin-top:6px}
+@media(max-width:899px){
+  body.nav-off .mode-fab{display:grid;position:fixed;left:calc(max(10px,env(safe-area-inset-left,0px)) + 54px);top:calc(10px + env(safe-area-inset-top,0px));z-index:60;width:46px;height:46px;place-items:center;border-radius:50%;border:1px solid var(--pink-line);background:var(--white);color:var(--choc);font-size:20px;line-height:1;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.15);padding:0}
+}
 /* ===== visual "cinza e pastel" (inspirado no estilo do sleep my angel; só cores, formas e tipografia) =====
    Liga com body.look-sma. Sem essa classe vale o visual marrom e rosa original. */
 body.look-sma{
@@ -1070,6 +1176,7 @@ function reorder(arr, id, overId, after) {
 
 /* ========= ícones ========= */
 const ICONS = {
+  moon: '<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>',
   hoje: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
   habitos: '<rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><path d="M14 17.5l2.5 2.5 4.5-5"/>',
   boards: '<rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="5" rx="2"/><rect x="13" y="11" width="8" height="10" rx="2"/><rect x="3" y="14" width="8" height="7" rx="2"/>',
@@ -1899,7 +2006,7 @@ function fbSection() {
 const UI = {
   tab: 'hoje', date: todayIso(), week: mondayOf(todayIso()),
   finMonth: ymOf(todayIso()), wFilter: 'all', linkQ: '', visMonth: String(new Date().getMonth() + 1).padStart(2, '0'),
-  addSub: null, boardOpen: null, bdZoom: 1, bdScroll: null, linkOpen: null, habMonth: null, habView: 'mes', listOpen: null, linkPage: {}, calMonth: ymOf(todayIso()), catF: 'all',
+  addSub: null, boardFolder: null, boardMode: 'pins', boardFilter: 'public', boardQ: '', boardOrg: false, boardOpen: null, bdZoom: 1, bdScroll: null, linkOpen: null, habMonth: null, habView: 'mes', listOpen: null, linkPage: {}, calMonth: ymOf(todayIso()), catF: 'all',
 };
 const topicsList = () => D('topics').list;
 const catNames = () => topicsList().map(t => t.name);
@@ -2620,7 +2727,9 @@ function wishCard(it) {
       it.price > 0 ? h('div', null, bar(pct), h('div', { class: 'pct', style: 'margin-top:3px' }, `${money(it.saved || 0)} de ${money(it.price)} (${Math.round(pct)}%)`)) : (it.saved ? h('div', { class: 'pct' }, money(it.saved) + ' guardado') : null),
       h('div', { class: 'acts' },
         it.url ? h('a', { class: 'btn ghost xs', href: it.url, target: '_blank', rel: 'noopener noreferrer' }, 'onde achei') : null,
-        h('button', { class: 'btn ghost xs', type: 'button', onclick: () => wishForm(it) }, 'Editar'))));
+        h('button', { class: 'btn ghost xs', type: 'button', onclick: () => wishForm(it) }, 'Editar'),
+        h('button', { class: 'icon-btn', type: 'button', 'aria-label': 'Mover antes: ' + it.name, title: 'Mover para antes', onclick: () => { moveInGroup(D('wish').items, it.id, -1, x => x.folder === it.folder); save('wish'); render(); } }, '←'),
+        h('button', { class: 'icon-btn', type: 'button', 'aria-label': 'Mover depois: ' + it.name, title: 'Mover para depois', onclick: () => { moveInGroup(D('wish').items, it.id, 1, x => x.folder === it.folder); save('wish'); render(); } }, '→'))));
 }
 function wishForm(it, folderId) {
   const d = D('wish');
@@ -2739,7 +2848,7 @@ function listItem(L, it, idx) {
     h('div', { class: 'txt' }, it.text),
     h('div', { class: 'ract' },
       it.subs.length ? h('button', { class: 'icon-btn arrow', style: 'border:0;background:transparent', type: 'button', 'aria-expanded': it.collapsed ? 'false' : 'true', 'aria-label': it.collapsed ? 'Expandir subtópicos' : 'Recolher subtópicos', onclick: () => { it.collapsed = !it.collapsed; save('lists'); render(); } }, h('span', { style: `display:inline-flex;transition:transform .15s;transform:rotate(${it.collapsed ? -90 : 0}deg)` }, ico('chevron'))) : null,
-      h('button', { class: 'small-link', type: 'button', onclick: () => { UI.addSub = it.id; if (it.collapsed) it.collapsed = false; render(); relaunchFocus('#sub-in'); } }, '+ Subtópico'),
+      h('button', { class: 'icon-btn sub-add', type: 'button', 'aria-label': 'Adicionar subtópico em ' + it.text, title: 'Adicionar subtópico', onclick: () => { UI.addSub = it.id; if (it.collapsed) it.collapsed = false; render(); relaunchFocus('#sub-in'); } }, '⤷'),
       editBtn('Editar item', () => itemForm(L, it))));
   wrap.append(row);
   if (L.mark === 'check' && it.subs.length) wrap.append(h('div', { class: 'subcount' }, `${it.subs.filter(s => s.done).length} de ${it.subs.length} subtópicos feitos`));
@@ -3589,46 +3698,202 @@ function bdFix(d) {
   if (!d || !Array.isArray(d.list)) return;
   d.list.forEach(b => { if (!Array.isArray(b.cards)) b.cards = []; if (!b.id) b.id = uid(); });
 }
+/* ---------- moodboard estilo pinterest ---------- */
+function bdPins(b, folder) { return (b.pins || []).filter(p => (p.folder || null) === (folder || null)); }
+function bdKids(b, parent) { return (b.folders || []).filter(f => (f.parent || null) === (parent || null)); }
+function bdDesc(b, id) { const out = []; const walk = pid => bdKids(b, pid).forEach(f => { out.push(f.id); walk(f.id); }); walk(id); return out; }
+function bdUnder(b, folder) { const ids = new Set([folder || null, ...(folder ? bdDesc(b, folder) : (b.folders || []).map(f => f.id))]); return (b.pins || []).filter(p => ids.has(p.folder || null)); }
+function bdChain(b, id) { const ch = []; let f = (b.folders || []).find(x => x.id === id); while (f) { ch.unshift(f); f = (b.folders || []).find(x => x.id === f.parent); } return ch; }
+function bdPl(n, a, bb) { return `${n} ${n === 1 ? a : bb}`; }
+function bdFix(d) {
+  if (!d || !Array.isArray(d.list)) return;
+  d.list.forEach(b => { if (!Array.isArray(b.cards)) b.cards = []; if (!Array.isArray(b.pins)) b.pins = []; if (!Array.isArray(b.folders)) b.folders = []; if (!b.id) b.id = uid(); });
+}
+function bdCollage(imgs) {
+  const c = imgs.slice(0, 3);
+  if (!c.length) return h('div', { class: 'mood-collage is-empty' }, h('span', { 'aria-hidden': 'true' }, '☾'));
+  return h('div', { class: 'mood-collage mood-collage-' + c.length }, c.map(id => h('div', { class: 'mood-cover' }, imgEl(id, null, ''))));
+}
+async function bdFileToImg(file) {
+  const url = await new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(r.result); r.onerror = rej; r.readAsDataURL(file); });
+  const im = await loadImage(url);
+  const f = Math.min(1, 1400 / Math.max(im.naturalWidth, im.naturalHeight));
+  const cv = document.createElement('canvas'); cv.width = Math.max(1, Math.round(im.naturalWidth * f)); cv.height = Math.max(1, Math.round(im.naturalHeight * f));
+  cv.getContext('2d').drawImage(im, 0, 0, cv.width, cv.height);
+  return { id: await Img.put(canvasToJpeg(cv)), w: cv.width, h: cv.height };
+}
+async function bdAddFiles(b, files, folder) {
+  const list = [...files].filter(f => /^image\//.test(f.type));
+  if (!list.length) { toast('Escolha arquivos de imagem.'); return; }
+  let n = 0;
+  for (const f of list) {
+    try { const r = await bdFileToImg(f); b.pins.push({ id: uid(), img: r.id, w: r.w, h: r.h, title: '', folder: folder || null }); n++; } catch (e) { /* pula */ }
+  }
+  b.updated = Date.now(); save('boards'); render();
+  toast(n ? `${bdPl(n, 'imagem adicionada', 'imagens adicionadas')}` : 'Não consegui ler essas imagens.');
+}
+function bdPickFiles(b, folder) {
+  const inp = h('input', { type: 'file', accept: 'image/*', multiple: true, class: 'sr', tabindex: '-1', 'aria-hidden': 'true' });
+  inp.addEventListener('change', () => { if (inp.files.length) bdAddFiles(b, inp.files, folder); inp.remove(); });
+  document.body.append(inp); inp.click();
+}
 function renderBoards(root) {
   const d = D('boards'); bdFix(d);
   const open = UI.boardOpen && d.list.find(b => b.id === UI.boardOpen);
-  if (UI.boardOpen && !open) UI.boardOpen = null;
-  if (open) return renderBoardOpen(root, open);
-  root.append(h('header', { class: 'page-head' }, h('div', { class: 'sub' }, 'quadros livres para ideias'), h('h2', null, 'Boards'),
-    h('div', { class: 'row center', style: 'margin-top:12px' }, h('button', { class: 'btn big', id: 'new-board', type: 'button', onclick: () => boardForm(null) }, '＋ Novo board'))));
-  if (!d.list.length) { root.append(empty('Nenhum board ainda. Crie um e espalhe notas, imagens e links pelo quadro.')); return; }
-  root.append(h('div', { class: 'list-grid' }, d.list.map((b, i) => boardTile(d, b, i))));
+  if (UI.boardOpen && !open) { UI.boardOpen = null; UI.boardFolder = null; }
+  if (open) {
+    if (UI.boardMode === 'free') return renderBoardFree(root, open);
+    return renderBoardPins(root, open);
+  }
+  const hiddenN = d.list.filter(b => b.hidden).length;
+  const q = (UI.boardQ || '').trim().toLowerCase();
+  const vis = d.list.filter(b => (UI.boardFilter === 'hidden' ? !!b.hidden : !b.hidden) && (!q || b.name.toLowerCase().includes(q)));
+  const search = h('input', { type: 'search', id: 'mood-search', placeholder: 'procurar nas suas pastas', autocomplete: 'off', 'aria-label': 'Procurar nas pastas', value: UI.boardQ || '' });
+  search.addEventListener('input', () => { UI.boardQ = search.value; clearTimeout(search._t); search._t = setTimeout(() => { render(); relaunchFocus('#mood-search'); }, 200); });
+  root.append(h('div', { class: 'mood-shell' },
+    h('header', { class: 'mood-head' },
+      h('div', { class: 'mood-heading' }, h('h1', { class: 'mood-title' }, 'moodboard'), h('p', { class: 'mood-sub' }, 'pastas de referências, imagens e pequenos desejos ‧ seu cantinho de imagens')),
+      h('div', { class: 'mood-head-actions' }, h('label', { class: 'mood-search' }, search), h('button', { class: 'mood-btn mood-btn-dark', id: 'new-board', type: 'button', onclick: () => boardForm(null) }, '＋ nova pasta'))),
+    h('div', { class: 'mood-bar' },
+      h('div', { class: 'mood-chips' }, [['public', 'pastas'], ['hidden', 'ocultas' + (hiddenN ? ' ‧ ' + hiddenN : '')]].map(([k, l]) => h('button', { class: 'mood-chip' + ((UI.boardFilter || 'public') === k ? ' active' : ''), type: 'button', 'aria-pressed': (UI.boardFilter || 'public') === k ? 'true' : 'false', onclick: () => { UI.boardFilter = k; render(); } }, l))),
+      h('span', { class: 'mood-count' }, bdPl(vis.length, 'pasta', 'pastas'))),
+    vis.length ? h('div', { class: 'mood-shelf' }, vis.map(b => bdBoardCard(b)))
+      : h('div', { class: 'mood-empty' }, h('span', { class: 'mood-empty-icon', 'aria-hidden': 'true' }, '✧'), h('strong', null, d.list.length ? 'nada encontrado por aqui' : 'seu moodboard ainda tá vazio'),
+        h('p', null, d.list.length ? 'tenta outro nome ou outra aba.' : 'crie uma pasta e arraste ou escolha imagens para guardar.'))));
 }
-function boardTile(d, b, i) {
-  const n = d.list.length;
-  const mv = (dir, lbl) => h('button', { class: 'icon-btn', type: 'button', 'aria-label': lbl + ' ' + b.name, disabled: dir < 0 ? i === 0 : i === n - 1,
-    onclick: () => { moveInGroup(D('boards').list, b.id, dir, () => true); save('boards'); render(); } }, dir < 0 ? '‹' : '›');
-  const cover = h('div', { class: 'lt-cover' }, b.cover ? imgEl(b.cover, null, '') : h('span', { class: 'lt-ph', 'aria-hidden': 'true' }, (b.name || '?').trim().charAt(0).toUpperCase()));
-  return h('article', { class: 'lt', 'data-dk': 'board', 'data-did': b.id, 'aria-label': 'Board ' + b.name },
-    h('button', { class: 'lt-open', type: 'button', 'aria-label': 'Abrir board ' + b.name, onclick: () => { UI.boardOpen = b.id; window.scrollTo(0, 0); render(); } },
-      cover, h('span', { class: 'lt-name' }, b.name), h('span', { class: 'lt-sum' }, `${b.cards.length} ${b.cards.length === 1 ? 'item' : 'itens'}`)),
-    h('div', { class: 'lt-bar' }, dragHandle('board', b.id), mv(-1, 'Mover para antes:'), mv(1, 'Mover para depois:'), editBtn('Editar board ' + b.name, () => boardForm(b))));
+function bdBoardCard(b) {
+  const imgs = (b.coverPin ? [b.pins.find(p => p.id === b.coverPin)].filter(Boolean) : []).concat(bdUnder(b, null).filter(p => p.id !== b.coverPin)).map(p => p.img);
+  const all = b.cover ? [b.cover, ...imgs] : imgs;
+  const open = () => { UI.boardOpen = b.id; UI.boardFolder = null; UI.boardMode = 'pins'; UI.boardOrg = false; window.scrollTo(0, 0); render(); };
+  const card = h('article', { class: 'mood-board-card', role: 'button', tabindex: '0', 'aria-label': 'Abrir pasta ' + b.name, onclick: e => { if (!e.target.closest('.mood-card-more')) open(); }, onkeydown: e => { if (e.key === 'Enter' && e.target === card) open(); } },
+    bdCollage(all),
+    h('div', { class: 'mood-card-info' }, h('div', { class: 'mood-card-title' }, h('span', { class: 'mood-card-name' }, b.name), b.hidden ? h('span', { class: 'mood-lock', 'aria-label': 'oculta' }, '🔒') : null),
+      h('div', { class: 'mood-card-meta' }, `${bdPl(bdUnder(b, null).length, 'pin', 'pins')} ‧ ${bdPl(b.folders.length, 'subpasta', 'subpastas')}`)),
+    h('button', { class: 'mood-card-more', type: 'button', 'aria-label': 'Opções da pasta ' + b.name, onclick: () => boardForm(b) }, '⋯'));
+  return card;
 }
-DROP.board = ({ id, over }) => { const d = D('boards'); if (!d.list.find(x => x.id === over.id)) return; reorder(d.list, id, over.id, over.after); save('boards'); render(); };
+function renderBoardPins(root, b) {
+  const folder = UI.boardFolder && b.folders.find(f => f.id === UI.boardFolder);
+  if (UI.boardFolder && !folder) UI.boardFolder = null;
+  const fid = folder ? folder.id : null;
+  const kids = bdKids(b, fid), pins = bdPins(b, fid), under = bdUnder(b, fid), chain = folder ? bdChain(b, fid) : [];
+  const coverPin = !folder && b.coverPin ? b.pins.find(p => p.id === b.coverPin) : null;
+  const go = (bid, f) => { UI.boardOpen = bid; UI.boardFolder = f; UI.boardOrg = false; render(); };
+  const crumbs = [h('button', { class: 'mood-crumb', type: 'button', onclick: () => { UI.boardOpen = null; UI.boardFolder = null; render(); } }, 'moodboard'), h('span', { class: 'mood-crumb-sep' }, '/'),
+    folder ? h('button', { class: 'mood-crumb', type: 'button', onclick: () => go(b.id, null) }, b.name) : h('span', { class: 'mood-crumb is-current' }, b.name)];
+  chain.forEach((f, i) => { crumbs.push(h('span', { class: 'mood-crumb-sep' }, '/')); crumbs.push(i === chain.length - 1 ? h('span', { class: 'mood-crumb is-current' }, f.name) : h('button', { class: 'mood-crumb', type: 'button', onclick: () => go(b.id, f.id) }, f.name)); });
+  const back = () => { if (folder) go(b.id, folder.parent || null); else { UI.boardOpen = null; render(); } };
+  const shell = h('div', { class: 'mood-shell mood-shell-board' });
+  if (coverPin) shell.append(h('div', { class: 'mood-board-cover' }, imgEl(coverPin.img, null, ''), h('span', null, 'imagem do cabeçalho')));
+  shell.append(h('div', { class: 'mood-board-head' },
+    h('button', { class: 'mood-icon-btn mood-back', type: 'button', id: 'board-back', 'aria-label': 'Voltar', onclick: back }, '←'),
+    h('div', { class: 'mood-board-heading' }, h('nav', { class: 'mood-crumbs', 'aria-label': 'Caminho' }, crumbs), h('h1', { class: 'mood-board-title' }, folder ? folder.name : b.name),
+      h('p', { class: 'mood-board-meta' }, `sua pasta ‧ ${bdPl(under.length, 'pin', 'pins')} ‧ ${bdPl(b.folders.length, 'subpasta', 'subpastas')}`)),
+    h('div', { class: 'mood-board-actions' },
+      h('button', { class: 'mood-btn', id: 'bd-add-images', type: 'button', onclick: () => bdPickFiles(b, fid) }, '＋ imagens'),
+      h('button', { class: 'mood-btn', id: 'bd-new-folder', type: 'button', onclick: () => bdFolderForm(b, null, fid) }, '＋ subpasta'),
+      folder ? h('button', { class: 'mood-btn', type: 'button', onclick: () => bdFolderForm(b, folder) }, 'editar subpasta') : h('button', { class: 'mood-btn', type: 'button', onclick: () => { UI.boardMode = 'free'; render(); } }, 'quadro livre'),
+      h('button', { class: 'mood-icon-btn', type: 'button', 'aria-label': 'Opções da pasta', onclick: () => boardForm(b) }, '⋯'))));
+  if (kids.length) shell.append(h('section', { class: 'mood-section' }, h('div', { class: 'mood-section-head' }, h('h2', null, 'subpastas'), h('span', null, String(kids.length))),
+    h('div', { class: 'mood-folder-grid' }, kids.map(f => {
+      const c = h('article', { class: 'mood-folder-card', role: 'button', tabindex: '0', 'aria-label': 'Abrir subpasta ' + f.name, onclick: e => { if (!e.target.closest('.mood-card-more')) go(b.id, f.id); }, onkeydown: e => { if (e.key === 'Enter' && e.target === c) go(b.id, f.id); } },
+        bdCollage(bdPins(b, f.id).map(p => p.img).concat(bdUnder(b, f.id).map(p => p.img))),
+        h('div', { class: 'mood-card-info' }, h('div', { class: 'mood-card-title' }, h('span', { class: 'mood-card-name' }, f.name)), h('div', { class: 'mood-card-meta' }, `${bdPl(bdUnder(b, f.id).length, 'pin', 'pins')} ‧ ${bdPl(bdKids(b, f.id).length, 'subpasta', 'subpastas')}`)),
+        h('button', { class: 'mood-card-more', type: 'button', 'aria-label': 'Opções da subpasta ' + f.name, onclick: () => bdFolderForm(b, f) }, '⋯'));
+      return c;
+    }))));
+  const org = UI.boardOrg && pins.length;
+  const sec = h('section', { class: 'mood-section' }, h('div', { class: 'mood-section-head' }, h('h2', null, org ? 'organizando pins' : folder ? 'pins desta pasta' : 'seus pins'), h('span', null, String(pins.length)),
+    pins.length ? h('button', { class: 'mood-section-action', id: 'bd-organize', type: 'button', onclick: () => { UI.boardOrg = !UI.boardOrg; render(); } }, org ? 'pronto' : 'organizar') : null));
+  if (!pins.length) sec.append(kids.length ? h('div', { class: 'mood-inline-empty' }, 'os pins estão nas subpastas acima ‧ toque numa pra abrir ☾')
+    : h('div', { class: 'mood-empty' }, h('span', { class: 'mood-empty-icon', 'aria-hidden': 'true' }, '✦'), h('strong', null, 'essa pasta ainda tá vazia'), h('p', null, 'arraste imagens pra cá ou toque em ＋ imagens.'),
+      h('div', { class: 'mood-empty-actions' }, h('button', { class: 'mood-btn mood-btn-dark', type: 'button', onclick: () => bdPickFiles(b, fid) }, '＋ imagens'))));
+  else if (org) {
+    sec.append(h('p', { class: 'mood-organize-hint' }, 'use as setinhas para mudar a ordem ‧ o primeiro da lista é o primeiro na pasta'),
+      h('div', { class: 'mood-organize-grid' }, pins.map((p, i) => h('div', { class: 'mood-organize-tile', 'data-pid': p.id },
+        imgEl(p.img, null, ''), h('span', { class: 'mood-tile-index' }, String(i + 1)),
+        h('div', { class: 'mood-tile-tools' },
+          h('button', { type: 'button', 'aria-label': 'Mover para antes', disabled: i === 0, onclick: () => bdMovePin(b, p, -1) }, '←'),
+          h('button', { type: 'button', 'aria-label': 'Mover para depois', disabled: i === pins.length - 1, onclick: () => bdMovePin(b, p, 1) }, '→'),
+          h('button', { type: 'button', 'aria-label': 'Opções do pin', onclick: () => bdPinForm(b, p) }, '⋯')),
+        h('span', { class: 'mood-tile-name' }, p.title || 'sem nome')))));
+  } else sec.append(h('div', { class: 'mood-pin-grid' }, pins.map(p => {
+    const f = h('figure', { class: 'mood-pin', role: 'button', tabindex: '0', 'aria-label': p.title || 'Abrir imagem', onclick: e => { if (!e.target.closest('.mood-pin-more')) bdLightbox(b, p); }, onkeydown: e => { if (e.key === 'Enter' && e.target === f) bdLightbox(b, p); } },
+      imgEl(p.img, null, p.title || ''), h('figcaption', { class: 'mood-pin-veil' }, h('span', { class: 'mood-pin-name' }, p.title || ''), h('button', { class: 'mood-pin-more', type: 'button', 'aria-label': 'Opções da imagem', onclick: () => bdPinForm(b, p) }, '⋯')));
+    return f;
+  })));
+  shell.append(sec, h('div', { class: 'mood-drop-hint' }, 'arraste imagens pra cá pra guardar' + (folder ? ` em “${folder.name}”` : '') + ' ‧°✧'));
+  root.append(shell);
+  ['dragenter', 'dragover'].forEach(ev => shell.addEventListener(ev, e => { if ([...(e.dataTransfer?.types || [])].includes('Files')) { e.preventDefault(); shell.classList.add('is-dropping'); } }));
+  shell.addEventListener('dragleave', e => { if (!shell.contains(e.relatedTarget)) shell.classList.remove('is-dropping'); });
+  shell.addEventListener('drop', e => { if (e.dataTransfer?.files?.length) { e.preventDefault(); shell.classList.remove('is-dropping'); bdAddFiles(b, e.dataTransfer.files, fid); } });
+}
+function bdMovePin(b, p, dir) {
+  const sib = bdPins(b, p.folder || null); const i = sib.indexOf(p), j = i + dir;
+  if (j < 0 || j >= sib.length) return;
+  const a = b.pins.indexOf(p), c = b.pins.indexOf(sib[j]);
+  b.pins[a] = sib[j]; b.pins[c] = p; save('boards'); render();
+}
+function bdLightbox(b, p) {
+  const prev = document.activeElement;
+  const close = () => { ov.remove(); document.removeEventListener('keydown', onKey); if (prev && prev.focus) prev.focus(); };
+  const onKey = e => { if (e.key === 'Escape') close(); };
+  const ov = h('div', { class: 'mood-lightbox', role: 'dialog', 'aria-modal': 'true', 'aria-label': p.title || 'Imagem', onclick: e => { if (e.target === ov) close(); } },
+    h('button', { class: 'mood-lb-close', type: 'button', 'aria-label': 'Fechar', onclick: close }, '×'),
+    h('figure', { class: 'mood-lb-fig' }, imgEl(p.img, 'mood-lb-img', p.title || ''), h('figcaption', null, p.title || '')),
+    h('div', { class: 'mood-lb-actions' },
+      h('button', { class: 'mood-btn', type: 'button', onclick: () => { b.coverPin = p.folder ? b.coverPin : p.id; if (p.folder) toast('O cabeçalho usa imagens da pasta principal.'); else { save('boards'); toast('Imagem usada no cabeçalho'); } close(); render(); } }, 'usar no cabeçalho'),
+      h('button', { class: 'mood-btn', type: 'button', onclick: () => { close(); bdPinForm(b, p); } }, 'editar')));
+  document.body.append(ov); ov.querySelector('.mood-lb-close').focus(); document.addEventListener('keydown', onKey);
+}
+function bdPinForm(b, p) {
+  const opts = [{ v: '', l: b.name + ' (principal)' }, ...b.folders.map(f => ({ v: f.id, l: bdChain(b, f.id).map(x => x.name).join(' / ') }))];
+  formSheet({
+    title: 'Editar imagem', values: { title: p.title || '', folder: p.folder || '' },
+    fields: [{ k: 'title', label: 'Nome (opcional)' }, { k: 'folder', label: 'Pasta', type: 'select', options: opts }],
+    extra: [sh => h('button', { class: 'btn danger', type: 'button', onclick: async () => { if (await confirmDlg('Excluir esta imagem?')) { Img.del(p.img); b.pins = b.pins.filter(x => x.id !== p.id); if (b.coverPin === p.id) b.coverPin = null; save('boards'); sh.close(); render(); } } }, 'Excluir imagem')],
+    onSubmit: v => { p.title = v.title; const nf = v.folder || null; if ((p.folder || null) !== nf) { p.folder = nf; b.pins.splice(b.pins.indexOf(p), 1); b.pins.push(p); } b.updated = Date.now(); save('boards'); render(); },
+  });
+}
+function bdFolderForm(b, f, parent) {
+  const isNew = !f;
+  formSheet({
+    title: isNew ? 'Nova subpasta' : 'Editar subpasta', values: { name: f ? f.name : '' },
+    fields: [{ k: 'name', label: 'Nome da subpasta', ph: 'Escreva o nome' }],
+    extra: isNew ? [] : [sh => h('button', { class: 'btn danger', type: 'button', onclick: async () => {
+      const n = bdUnder(b, f.id).length;
+      if (await confirmDlg(n ? `Excluir a subpasta “${f.name}”? As ${n} imagens dela vão para a pasta de cima. Nada é apagado.` : `Excluir a subpasta “${f.name}”?`, 'Excluir subpasta')) {
+        b.pins.forEach(p => { if (p.folder === f.id) p.folder = f.parent || null; });
+        b.folders.forEach(x => { if (x.parent === f.id) x.parent = f.parent || null; });
+        b.folders = b.folders.filter(x => x.id !== f.id); if (UI.boardFolder === f.id) UI.boardFolder = f.parent || null;
+        save('boards'); sh.close(); render();
+      }
+    } }, 'Excluir subpasta')],
+    onSubmit: v => { if (!v.name) return 'Escreva um nome.'; if (isNew) b.folders.push({ id: uid(), name: v.name, parent: parent || null }); else f.name = v.name; save('boards'); render(); },
+  });
+}
 function boardForm(b) {
   const d = D('boards');
   const isNew = !b;
-  const photo = photoField({ imgId: b ? b.cover : null, shape: 'wide', link: false, defaultMode: 'card' });
+  const moves = isNew ? null : h('div', { class: 'field' }, h('label', { class: 'fld' }, 'Posição'), h('div', { class: 'moves' },
+    h('button', { class: 'btn ghost small', type: 'button', onclick: () => { toast(moveInGroup(d.list, b.id, -1, () => true) ? 'Movida para antes' : 'Já é a primeira'); save('boards'); render(); } }, '← Antes'),
+    h('button', { class: 'btn ghost small', type: 'button', onclick: () => { toast(moveInGroup(d.list, b.id, 1, () => true) ? 'Movida para depois' : 'Já é a última'); save('boards'); render(); } }, 'Depois →')));
   formSheet({
-    title: isNew ? 'Novo board' : 'Editar board', values: { name: b ? b.name : '' },
-    top: [h('div', { class: 'field' }, h('label', { class: 'fld' }, 'Capa (opcional)'), photo.el)],
-    fields: [{ k: 'name', label: 'Nome do board', ph: 'Ex.: moodboard do jogo, ideias do canal' }],
-    extra: isNew ? [] : [sh => h('button', { class: 'btn danger', type: 'button', onclick: async () => {
-      if (await confirmDlg(`Excluir o board “${b.name}” e tudo que está nele (${b.cards.length} ${b.cards.length === 1 ? 'item' : 'itens'})?`)) {
-        if (b.cover) Img.del(b.cover); b.cards.forEach(c => { if (c.img) Img.del(c.img); });
-        d.list = d.list.filter(x => x.id !== b.id); if (UI.boardOpen === b.id) UI.boardOpen = null; save('boards'); sh.close(); render();
-      }
-    } }, 'Excluir board')],
-    onSubmit: async v => {
-      const cover = await photo.commit();
-      const name = v.name || 'Board sem nome';
-      if (isNew) { const nb = { id: uid(), name, cover, cards: [] }; d.list.push(nb); UI.boardOpen = nb.id; }
-      else { b.name = name; b.cover = cover; }
+    title: isNew ? 'Nova pasta' : 'Editar pasta', values: { name: b ? b.name : '' },
+    fields: [{ k: 'name', label: 'Nome da pasta', ph: 'Ex.: moodboard do jogo, ideias do canal' }, ...(moves ? [{ k: '_m', type: 'node', node: moves, get: () => null }] : [])],
+    extra: isNew ? [] : [
+      sh => h('button', { class: 'btn ghost', type: 'button', onclick: () => { b.hidden = !b.hidden; save('boards'); sh.close(); UI.boardOpen = null; render(); toast(b.hidden ? 'Pasta oculta. Veja em “ocultas”.' : 'Pasta de volta à vista principal'); } }, b.hidden ? 'Mostrar na vista principal' : 'Ocultar pasta'),
+      sh => h('button', { class: 'btn danger', type: 'button', onclick: async () => {
+        const n = b.pins.length + b.cards.length;
+        if (await confirmDlg(`Excluir a pasta “${b.name}” e tudo que está nela (${bdPl(n, 'item', 'itens')})?`)) {
+          if (b.cover) Img.del(b.cover); b.pins.forEach(p => Img.del(p.img)); b.cards.forEach(c => { if (c.img) Img.del(c.img); });
+          d.list = d.list.filter(x => x.id !== b.id); if (UI.boardOpen === b.id) UI.boardOpen = null; save('boards'); sh.close(); render();
+        }
+      } }, 'Excluir pasta')],
+    onSubmit: v => {
+      const name = v.name || 'Pasta sem nome';
+      if (isNew) { const nb = { id: uid(), name, cards: [], pins: [], folders: [], updated: Date.now() }; d.list.push(nb); UI.boardOpen = nb.id; UI.boardFolder = null; UI.boardMode = 'pins'; }
+      else b.name = name;
       save('boards'); render();
     },
   });
@@ -3638,7 +3903,7 @@ function bdStageSize(b) {
   b.cards.forEach(c => { w = Math.max(w, c.x + c.w + 400); hh = Math.max(hh, c.y + c.h + 400); });
   return { w, h: hh };
 }
-function renderBoardOpen(root, b) {
+function renderBoardFree(root, b) {
   const z = bdZoomOf();
   const sz = bdStageSize(b);
   const setZ = v => { UI.bdZoom = Math.max(0.4, Math.min(1.6, Math.round(v * 10) / 10)); render(); };
@@ -3649,9 +3914,8 @@ function renderBoardOpen(root, b) {
   wrap.append(stage); canvas.append(wrap);
   const add = (type, lbl) => h('button', { class: 'btn small', type: 'button', id: 'bd-add-' + type, onclick: () => addBoardCard(b, type) }, lbl);
   root.append(h('div', { class: 'bd-bar' },
-    h('button', { class: 'btn ghost small', type: 'button', id: 'board-back', onclick: () => { UI.boardOpen = null; render(); } }, '‹ Boards'),
+    h('button', { class: 'btn ghost small', type: 'button', id: 'board-back', onclick: () => { UI.boardMode = 'pins'; render(); } }, '‹ Imagens'),
     h('strong', { class: 'bd-name' }, b.name),
-    h('button', { class: 'btn ghost small', type: 'button', onclick: () => boardForm(b) }, 'Editar'),
     h('div', { class: 'bd-tools', role: 'group', 'aria-label': 'Adicionar ao board' }, add('note', '＋ Nota'), add('text', '＋ Texto'), add('image', '＋ Imagem'), add('link', '＋ Link'), add('color', '＋ Cor')),
     h('div', { class: 'bd-zoom', role: 'group', 'aria-label': 'Zoom' },
       h('button', { class: 'icon-btn', type: 'button', 'aria-label': 'Diminuir zoom', onclick: () => setZ(z - 0.1) }, '−'),
@@ -3861,6 +4125,17 @@ function applyMode() {
   const sma = document.body.classList.contains('look-sma');
   const meta = document.querySelector('meta[name=theme-color]');
   if (meta) meta.setAttribute('content', dark ? (sma ? '#121214' : '#1f1411') : (sma ? '#f4f4f5' : '#3a2114'));
+  syncModeBtn();
+}
+function toggleMode() { setMode(document.body.classList.contains('dark') ? 'light' : 'dark'); }
+function syncModeBtn() {
+  const dark = document.body.classList.contains('dark');
+  document.querySelectorAll('.js-mode').forEach(b => {
+    b.setAttribute('aria-label', dark ? 'Voltar ao modo claro' : 'Ativar o modo escuro');
+    b.setAttribute('aria-pressed', dark ? 'true' : 'false'); b.title = dark ? 'Modo claro' : 'Modo escuro';
+    if (b.classList.contains('mode-tab')) b.replaceChildren(ico(dark ? 'hoje' : 'moon'), dark ? 'Modo claro' : 'Modo escuro');
+    else b.textContent = dark ? '☀' : '☾';
+  });
 }
 function setMode(v) { try { localStorage.setItem('pd_mode', v); } catch (e) { /* ignora */ } applyMode(); }
 try { if (window.matchMedia) window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { if (currentMode() === 'auto') applyMode(); }); } catch (e) { /* ignora */ }
@@ -3895,9 +4170,11 @@ function buildShell() {
     h('div', { class: 'side-brand' }, h('small', null, 'Bem-vinda ao'), h('b', null, 'Planner')),
     h('div', { class: 'nav-in', role: 'tablist' }, TABS.map(([k, l]) =>
       h('button', { class: 'tab', type: 'button', role: 'tab', 'data-tab': k, 'aria-selected': 'false', 'aria-label': l, title: l, onclick: () => go(k) }, ico(k), l))),
+    h('button', { class: 'tab mode-tab js-mode', type: 'button', onclick: toggleMode }),
     h('img', { class: 'mascot-side', src: MASCOT, alt: '' }));
   document.body.prepend(h('div', { class: 'topband' }), hero, app);
-  document.body.append(nav, h('button', { class: 'nav-open', type: 'button', 'aria-label': 'Mostrar o menu', title: 'Mostrar o menu', 'aria-expanded': 'true', onclick: () => setNav(false) }, svgIcon('M4 7h16M4 12h16M4 17h16')));
+  syncModeBtn();
+  document.body.append(nav, h('button', { class: 'mode-fab js-mode', type: 'button', onclick: toggleMode }), h('button', { class: 'nav-open', type: 'button', 'aria-label': 'Mostrar o menu', title: 'Mostrar o menu', 'aria-expanded': 'true', onclick: () => setNav(false) }, svgIcon('M4 7h16M4 12h16M4 17h16')));
   try { if (localStorage.getItem('pd_navoff') === '1') { document.body.classList.add('nav-off'); $('.nav-open').setAttribute('aria-expanded', 'false'); } } catch (e) { /* ignora */ }
 }
 
