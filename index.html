@@ -2715,14 +2715,13 @@ function renderWish(root) {
   const f = UI.wFilter;
   const want = d.items.filter(i => i.status !== 'comprado');
   const totalWant = sum(want, i => i.price);
-  const totalSaved = sum(want, i => i.saved || 0);
   root.append(h('header', { class: 'page-head' },
     h('div', { class: 'sub' }, 'meus desejos de compra'), h('h2', null, 'Wishlist'),
     h('div', { class: 'row center', style: 'margin-top:12px' }, h('button', { class: 'btn big', id: 'new-wfolder', type: 'button', onclick: () => folderNameSheet({ title: 'Nova pasta', onSave: n => { d.folders.push({ id: uid(), name: n }); save('wish'); render(); } }) }, '＋ Nova pasta'))));
   root.append(h('div', { class: 'total-card', role: 'group', 'aria-label': 'Total geral da wishlist' },
     h('div', { style: 'font-weight:700' }, 'Total da wishlist'),
     h('div', { class: 'big', id: 'wish-total' }, money(totalWant)),
-    h('div', { class: 'small' }, `${d.items.length} ${d.items.length === 1 ? 'item' : 'itens'} · ${want.length} para comprar · ${money(totalSaved)} já guardado`)));
+    h('div', { class: 'small' }, `${d.items.length} ${d.items.length === 1 ? 'item' : 'itens'} · ${want.length} para comprar`)));
   const cnt = p => d.items.filter(i => p === 'all' || i.prio === p).length;
   root.append(h('div', { class: 'filters', role: 'group', 'aria-label': 'Filtrar por prioridade' },
     [['all', 'todas'], ['alta', 'alta ' + WP.alta], ['media', 'média ' + WP.media], ['baixa', 'baixa ' + WP.baixa]].map(([v, l]) =>
@@ -2746,7 +2745,6 @@ function wishFolder(d, fo, f) {
   return sec;
 }
 function wishCard(it) {
-  const pct = it.price > 0 ? Math.min(100, ((it.saved || 0) / it.price) * 100) : 0;
   const img = h('div', { class: 'wish-img' }, it.img ? imgEl(it.img, null, it.name) : 'sem foto', dragHandle('wish', it.id));
   const stBtn = h('button', { class: 'chip stbtn ' + (it.status === 'comprado' ? 'ok' : ''), type: 'button', title: 'Alternar entre Quero e Comprado', onclick: () => { it.status = it.status === 'comprado' ? 'quero' : 'comprado'; save('wish'); render(); } }, it.status === 'comprado' ? 'Comprado' : 'Quero');
   return h('article', { class: 'wish-card' + (it.status === 'comprado' ? ' bought' : ''), 'data-dk': 'wish', 'data-did': it.id },
@@ -2755,7 +2753,7 @@ function wishCard(it) {
       h('div', { class: 'wish-name' }, it.name),
       h('div', { class: 'wish-price' }, it.price ? money(it.price) : 'sem preço'),
       h('div', { class: 'row', style: 'gap:6px' }, h('span', { class: 'hearts', 'aria-label': 'Prioridade ' + WP_L[it.prio] }, WP[it.prio]), stBtn),
-      it.price > 0 ? h('div', null, bar(pct), h('div', { class: 'pct', style: 'margin-top:3px' }, `${money(it.saved || 0)} de ${money(it.price)} (${Math.round(pct)}%)`)) : (it.saved ? h('div', { class: 'pct' }, money(it.saved) + ' guardado') : null),
+      null,
       h('div', { class: 'acts' },
         it.url ? h('a', { class: 'btn ghost xs', href: it.url, target: '_blank', rel: 'noopener noreferrer' }, 'onde achei') : null,
         h('button', { class: 'btn ghost xs', type: 'button', onclick: () => wishForm(it) }, 'Editar'),
@@ -2778,7 +2776,6 @@ function wishForm(it, folderId) {
       { k: 'price', label: 'Preço', type: 'money' },
       { k: 'prio', label: 'Prioridade', type: 'pills', options: [{ v: 'alta', l: 'alta ♡♡♡' }, { v: 'media', l: 'média ♡♡' }, { v: 'baixa', l: 'baixa ♡' }] },
       { k: 'status', label: 'Status', type: 'pills', options: [{ v: 'quero', l: 'Quero' }, { v: 'comprado', l: 'Comprado' }] },
-      { k: 'saved', label: 'Valor já guardado', type: 'money' },
       { k: 'url', label: 'Onde achei (link, opcional)', type: 'text', ph: 'Link da loja ou do produto' },
       { k: 'folder', label: 'Pasta', type: 'select', options: d.folders.map(f => ({ v: f.id, l: f.name })) },
       ...(moves ? [{ k: '_m', type: 'node', node: moves, get: () => null }] : []),
@@ -2788,7 +2785,7 @@ function wishForm(it, folderId) {
       let url = v.url;
       if (url && !/^https?:\/\//i.test(url)) url = 'https://' + url;
       const imgId = await photo.commit();
-      const rec = { name: v.name || 'Item sem nome', price: v.price, prio: v.prio, status: v.status, saved: v.saved, url, folder: v.folder, img: imgId };
+      const rec = { name: v.name || 'Item sem nome', price: v.price, prio: v.prio, status: v.status, saved: cur.saved || 0, url, folder: v.folder, img: imgId };
       if (isNew) d.items.push({ id: uid(), ...rec });
       else Object.assign(it, rec);
       save('wish'); render();
