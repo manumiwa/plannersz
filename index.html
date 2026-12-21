@@ -1990,6 +1990,7 @@ async function fbAttach(u) {
     Store.fb = true; Store.cap = 800000;
     Store.col = col; Store.mode = 'cloud';
     Store.imgCol = fbImgs(root.collection('imgs'), u.uid);
+    Store.audioCol = root.collection('audio'); Store.uid = u.uid;
     const { changed, remoteKeys } = mergeRemote(snap.docs.map(s => ({ id: s.id, data: s.data() })));
     for (const k of Object.keys(Store.data)) if (!remoteKeys.has(k) && Store.data[k]._t) Store.dirty.add(k);
     const done = fbSyncedSet(u.uid);
@@ -2009,15 +2010,16 @@ async function fbAttach(u) {
       if (!d) { Store.unsynced.delete(id); continue; }
       try { await withTimeout(Store.imgCol.doc(id).set({ d }), 30000); Store.unsynced.delete(id); } catch (e) { break; }
     }
+    if (window.libSyncUp) libSyncUp();
   } catch (e) {
-    Store.col = null; Store.imgCol = null; Store.mode = 'local';
+    Store.col = null; Store.imgCol = null; Store.audioCol = null; Store.mode = 'local';
     Store.warn = 'Sem conexão com a conta agora. Seus dados estão salvos neste aparelho.';
     setStatus();
   }
 }
 function fbDetach() {
   if (FB.unsub) { FB.unsub(); FB.unsub = null; }
-  Store.col = null; Store.imgCol = null; Store.mode = 'local'; Store.fb = false; Store.cap = 245000; Store.warn = '';
+  Store.col = null; Store.imgCol = null; Store.audioCol = null; Store.mode = 'local'; Store.fb = false; Store.cap = 245000; Store.warn = '';
   setStatus();
 }
 function fbInit() {
@@ -4238,6 +4240,56 @@ function libCover(t, cls) {
   return h('span', { class: 'lib-note', 'aria-hidden': 'true' }, '♪');
 }
 
+
+/* ---------- áudio na conta (sincroniza entre aparelhos) ----------
+   Cada arquivo é partido em pedaços de 700 KB em users/{uid}/audio. Limite de 30 MB por arquivo. */
+const AUD_SZ = 700000, AUD_MAX = 30 * 1024 * 1024;
+const audSynced = () => { try { return new Set(JSON.parse(localStorage.getItem('pd_audsynced_' + Store.uid) || '[]')); } catch (e) { return new Set(); } };
+const audMark = k => { try { const a = audSynced(); a.add(k); localStorage.setItem('pd_audsynced_' + Store.uid, JSON.stringify([...a])); } catch (e) { /* ignora */ } };
+const audPart = (k, i) => Store.audioCol.doc(i ? k + '~' + i : k);
+async function audioUp(key, blob) {
+  const FB_Blob = firebase.firestore.Blob, buf = new Uint8Array(await blob.arrayBuffer()), n = Math.max(1, Math.ceil(buf.length / AUD_SZ));
+  for (let i = n - 1; i >= 1; i--) await withTimeout(audPart(key, i).set({ b: FB_Blob.fromUint8Array(buf.subarray(i * AUD_SZ, (i + 1) * AUD_SZ)) }), 60000);
+  await withTimeout(audPart(key, 0).set({ b: FB_Blob.fromUint8Array(buf.subarray(0, AUD_SZ)), n, type: blob.type || 'audio/mpeg', size: buf.length }), 60000);
+  audMark(key);
+}
+async function audioDown(key, onProg) {
+  const s = await withTimeout(audPart(key, 0).get(), 30000);
+  if (!s.exists) return null;
+  const d = s.data(), n = d.n || 1, parts = [d.b.toUint8Array()];
+  for (let i = 1; i < n; i++) { onProg && onProg(i, n); const p = await withTimeout(audPart(key, i).get(), 60000); if (!p.exists) return null; parts.push(p.data().b.toUint8Array()); }
+  return new Blob(parts, { type: d.type || 'audio/mpeg' });
+}
+async function audioCloudDel(key) {
+  if (!Store.audioCol) return;
+  try { const s = await audPart(key, 0).get(); const n = s.exists ? (s.data().n || 1) : 1; for (let i = 0; i < n; i++) await audPart(key, i).delete(); } catch (e) { /* ignora */ }
+}
+let AUD_BUSY = false;
+async function libSyncUp() {
+  if (AUD_BUSY || !Store.audioCol || !window.firebase) return;
+  AUD_BUSY = true;
+  try {
+    const d = D('library'); libFix(d);
+    const done = audSynced(), todo = d.tracks.filter(t => t.audio && !done.has(t.audio));
+    for (const t of todo) {
+      let blob = null; try { blob = await idbGet('audio', t.audio); } catch (e) { /* ignora */ }
+      if (!blob) continue;
+      if (blob.size > AUD_MAX) { if (!t.big) { t.big = true; toast('“' + t.title + '” passa de 30 MB e não vai sincronizar com os outros aparelhos.'); } continue; }
+      try { toast('Enviando “' + t.title + '” para a sua conta…'); await audioUp(t.audio, blob); toast('“' + t.title + '” já está disponível nos outros aparelhos.'); }
+      catch (e) { toast('Não consegui enviar “' + t.title + '” agora. Tento de novo depois.'); break; }
+    }
+  } finally { AUD_BUSY = false; }
+}
+async function libFetch(key) {
+  if (!Store.audioCol) return false;
+  toast('Baixando da sua conta…');
+  try {
+    const blob = await audioDown(key, (i, n) => { if (i % 4 === 0) toast('Baixando… ' + Math.round(i / n * 100) + '%'); });
+    if (!blob) return false;
+    await idbPut('audio', key, blob); LIB.have.add(key); audMark(key); renderSoon(); return true;
+  } catch (e) { return false; }
+}
+
 /* ---------- player ---------- */
 function libEnsureAudio() {
   if (LIB.audio) return LIB.audio;
@@ -4271,7 +4323,8 @@ async function libLoad() {
   const t = libTrack(LIB.queue[LIB.idx]); if (!t) return;
   const a = libEnsureAudio();
   let blob = null; try { blob = await idbGet('audio', t.audio); } catch (e) { /* ignora */ }
-  if (!blob) { toast('Esse áudio está em outro aparelho. Envie o arquivo aqui para tocar.'); return; }
+  if (!blob && await libFetch(t.audio)) { try { blob = await idbGet('audio', t.audio); } catch (e) { /* ignora */ } }
+  if (!blob) { libAttach(t); return; }
   if (LIB.url) URL.revokeObjectURL(LIB.url);
   LIB.url = URL.createObjectURL(blob); LIB.cur = t;
   a.src = LIB.url;
@@ -4348,7 +4401,7 @@ function libBarSync() {
 /* ---------- tela ---------- */
 function renderLibrary(root) {
   const d = D('library'); libFix(d);
-  if (!window.__libHave) { window.__libHave = true; libHave(); }
+  if (!window.__libHave) { window.__libHave = true; libHave(); setTimeout(libSyncUp, 1500); }
   const sel = UI.libSel && d.playlists.find(p => p.id === UI.libSel) ? UI.libSel : 'all';
   UI.libSel = sel;
   const pl = sel === 'all' ? null : d.playlists.find(p => p.id === sel);
@@ -4404,7 +4457,7 @@ function libCard(t, ids, pl, i) {
       h('button', { class: 'lib-fab lib-edit', type: 'button', 'aria-label': 'Editar ' + t.title, onclick: () => libTrackForm(t) }, '✎'),
       h('button', { class: 'lib-fab lib-playbtn', type: 'button', 'aria-label': 'Tocar ' + t.title, onclick: play }, isCur && LIB.audio && !LIB.audio.paused ? '⏸' : '▶')),
     h('div', { class: 'lib-name' }, t.title || 'Sem título'),
-    h('div', { class: 'lib-sub' }, h('span', { class: 'lib-dot' }), (t.artist || (t.yt ? 'YouTube' : 'áudio')) + (t.audio && !playable ? ' · em outro aparelho' : '')),
+    h('div', { class: 'lib-sub' }, h('span', { class: 'lib-dot' }), (t.artist || (t.yt ? 'YouTube' : 'áudio')) + (t.audio && !playable ? (Store.audioCol ? ' · na sua conta' : ' · em outro aparelho') : '')),
     h('div', { class: 'lib-row' },
       UI.libOrg ? [mv(-1, 'Mover para antes:', '‹'), mv(1, 'Mover para depois:', '›'), !pl ? null : h('button', { class: 'lib-mini', type: 'button', 'aria-label': 'Tirar ' + t.title + ' da playlist', onclick: () => { pl.items = pl.items.filter(x => x !== t.id); save('library'); render(); } }, '−')] : null,
       UI.libOrg ? null : h('button', { class: 'lib-mini lib-addpl', type: 'button', 'aria-label': 'Adicionar ' + t.title + ' a uma playlist', onclick: () => libAddToPl(t) }, '＋')));
@@ -4426,7 +4479,7 @@ function libPickAudio() {
       } catch (e) { toast('Sem espaço ou erro ao guardar ' + f.name); }
     }
     if (UI.libSel && UI.libSel !== 'all') { const pl = d.playlists.find(p => p.id === UI.libSel); if (pl) d.tracks.slice(-n).forEach(t => pl.items.push(t.id)); }
-    save('library'); render(); if (n) toast(bdPl(n, 'áudio guardado', 'áudios guardados') + ' neste aparelho');
+    save('library'); render(); if (n) { toast(bdPl(n, 'áudio guardado', 'áudios guardados')); libSyncUp(); }
   });
   document.body.append(inp); inp.click();
 }
@@ -4471,7 +4524,7 @@ function libTrackForm(t) {
       s => h('button', { class: 'btn danger', type: 'button', onclick: async () => {
         if (await confirmDlg(`Excluir “${t.title}” da library? Ele sai de todas as playlists.`, 'Excluir')) {
           const d = D('library'); if (LIB.cur && LIB.cur.id === t.id) libStop();
-          if (t.audio) { idbDel('audio', t.audio).catch(() => {}); LIB.have.delete(t.audio); }
+          if (t.audio) { idbDel('audio', t.audio).catch(() => {}); LIB.have.delete(t.audio); audioCloudDel(t.audio); }
           if (t.cover) Img.del(t.cover);
           d.tracks = d.tracks.filter(x => x.id !== t.id); d.playlists.forEach(p => { p.items = p.items.filter(x => x !== t.id); }); save('library'); s.close(); render();
         }
@@ -4512,6 +4565,17 @@ function libPlForm(p, addTrack) {
       save('library'); render();
     },
   });
+}
+
+/* áudio enviado em outro aparelho: anexa o arquivo aqui à mesma faixa, sem duplicar */
+function libAttach(t) {
+  const inp = h('input', { type: 'file', accept: 'audio/*,.mp3,.m4a,.aac,.wav,.ogg,.flac,.opus', class: 'sr', tabindex: '-1', 'aria-hidden': 'true' });
+  inp.addEventListener('change', async () => {
+    const f = inp.files[0]; inp.remove(); if (!f) return;
+    try { await idbPut('audio', t.audio, f); LIB.have.add(t.audio); toast('Pronto! Agora esse áudio toca neste aparelho.'); render(); }
+    catch (e) { toast('Não consegui guardar esse arquivo.'); }
+  });
+  document.body.append(inp); toast('Esse áudio foi enviado em outro aparelho. Escolha o mesmo arquivo aqui.'); inp.click();
 }
 
 /* ========= navegação e arranque ========= */
