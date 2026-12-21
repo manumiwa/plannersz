@@ -980,6 +980,52 @@ body.has-player{padding-bottom:150px}
 @media(min-width:900px){body.has-player{padding-bottom:84px}}
 .lib-row .handle{width:44px;height:44px}.lib-row{align-items:center}
 .lib-desc{margin-top:4px;font-size:12px;line-height:1.35;color:var(--muted);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;white-space:pre-line;overflow-wrap:anywhere}
+
+/* board estilo milanote */
+.bd-links{position:absolute;left:0;top:0;z-index:0;overflow:visible;pointer-events:none;color:var(--choc2,#555)}
+.bd-lline{fill:none;stroke:currentColor;stroke-width:2.2;opacity:.8;pointer-events:none}
+.bd-lhit{fill:none;stroke:transparent;stroke-width:16;pointer-events:stroke;cursor:pointer}
+.bd-link-g:hover .bd-lline,.bd-link-g:focus .bd-lline{stroke:var(--rose);opacity:1}
+.bd-link-g{outline:none}
+.bd-tools .btn.on{background:var(--rose);color:#fff}
+.bd-hint-on{margin:6px 2px;color:var(--rose);font-weight:600}
+.bd-card.bd-from{outline:3px solid var(--rose);outline-offset:2px}
+.bd-card.locked .bd-strip{cursor:default}
+.bd-card.bd-t-column{background:var(--bc,#efeaf6);border:1.5px dashed rgba(90,70,130,.35)}
+.bd-colbody{padding:6px 8px 0}
+.bd-coltitle,.bd-tt{width:100%;border:0;background:transparent;font:inherit;font-weight:700;font-size:16px;outline:none;color:inherit;min-height:30px}
+.bd-coltitle::placeholder,.bd-tt::placeholder,.bd-tx::placeholder{color:rgba(0,0,0,.4);font-weight:500}
+.bd-todo{flex:1;min-height:0;display:flex;flex-direction:column;padding:6px 10px 8px;overflow:hidden}
+.bd-thead{display:flex;align-items:center;gap:6px}
+.bd-tc{font-size:12px;opacity:.6;font-variant-numeric:tabular-nums}
+.bd-tl{flex:1;min-height:0;overflow:auto}
+.bd-ti{display:flex;align-items:center;gap:6px;min-height:32px}
+.bd-ti.done .bd-tx{text-decoration:line-through;opacity:.55}
+.bd-tx{flex:1;min-width:0;border:0;background:transparent;font:inherit;font-size:14px;outline:none;color:inherit;padding:4px 0}
+.bd-tcb{width:24px;height:24px;flex:none;border:2px solid rgba(0,0,0,.4);border-radius:7px;background:#fff;color:var(--rose);font-weight:800;cursor:pointer;padding:0;line-height:1}
+.bd-tnew{border-top:1px solid rgba(0,0,0,.1);padding-top:8px}
+
+/* tipografia dos cards */
+.bd-ta,.bd-tt,.bd-tx,.bd-coltitle,.bd-lt{font-family:var(--bf,inherit);font-style:var(--bi,normal);text-align:var(--ba,left)}
+.bd-ta{font-size:var(--bs,15px);font-weight:var(--bw,400)}
+.bd-tx{font-size:var(--bs,14px);font-weight:var(--bw,400)}
+.bd-tt,.bd-coltitle{font-size:calc(var(--bs,15px) + 2px);font-weight:var(--bw,700)}
+.bd-lt{font-size:var(--bs,15px)}
+.bd-card.bd-t-text .bd-ta{font-size:var(--bs,24px);font-weight:var(--bw,700)}
+/* post-it */
+.bd-card.bd-t-postit{border:0;border-radius:3px;transform:rotate(var(--rot,-2deg));box-shadow:0 10px 14px -8px rgba(0,0,0,.4),0 1px 2px rgba(0,0,0,.2);background:var(--bc,#fff176)}
+.bd-card.bd-t-postit .bd-strip{background:rgba(0,0,0,.06);height:24px}
+.bd-card.bd-t-postit .bd-ta{line-height:1.2;padding-top:6px}
+/* seta livre */
+.bd-card.bd-t-arrow{background:transparent;border:0;box-shadow:none;overflow:visible;pointer-events:none}
+.bd-asvg{position:absolute;left:0;top:0;overflow:visible;pointer-events:none}
+.bd-ahit{stroke:transparent;stroke-width:16;pointer-events:none}
+.bd-ah{position:absolute;width:28px;height:28px;border-radius:50%;border:2px solid var(--rose);background:#fff;padding:0;cursor:grab;touch-action:none;pointer-events:auto;opacity:.9}
+.bd-ah.bd-am{background:var(--rose);opacity:.7;width:24px;height:24px;margin:2px}
+.bd-aacts{position:absolute;pointer-events:auto;background:#fff;border:1px solid rgba(0,0,0,.15);border-radius:9px;padding:2px;box-shadow:0 2px 8px rgba(0,0,0,.18);white-space:nowrap}
+@media(max-width:640px){.bd-ah{width:36px;height:36px;margin:-4px}}
+.bd-morebar{display:none;flex:none;justify-content:flex-end;gap:2px;padding:2px 4px;background:rgba(0,0,0,.05);border-bottom:1px solid rgba(0,0,0,.06)}
+.bd-card.more .bd-morebar{display:flex}
 /* ===== visual "cinza e pastel" (inspirado no estilo do sleep my angel; só cores, formas e tipografia) =====
    Liga com body.look-sma. Sem essa classe vale o visual marrom e rosa original. */
 body.look-sma{
@@ -3913,7 +3959,7 @@ function bdChain(b, id) { const ch = []; let f = (b.folders || []).find(x => x.i
 function bdPl(n, a, bb) { return `${n} ${n === 1 ? a : bb}`; }
 function bdFix(d) {
   if (!d || !Array.isArray(d.list)) return;
-  d.list.forEach(b => { if (!Array.isArray(b.cards)) b.cards = []; if (!Array.isArray(b.pins)) b.pins = []; if (!Array.isArray(b.folders)) b.folders = []; if (!b.id) b.id = uid(); });
+  d.list.forEach(b => { if (!Array.isArray(b.cards)) b.cards = []; if (!Array.isArray(b.links)) b.links = []; if (!Array.isArray(b.pins)) b.pins = []; if (!Array.isArray(b.folders)) b.folders = []; if (!b.id) b.id = uid(); });
 }
 function bdCollage(imgs) {
   const c = imgs.slice(0, 3);
@@ -4112,6 +4158,90 @@ function bdStageSize(b) {
   b.cards.forEach(c => { w = Math.max(w, c.x + c.w + 400); hh = Math.max(hh, c.y + c.h + 400); });
   return { w, h: hh };
 }
+/* ---------- quadro livre (estilo milanote) ---------- */
+const BD_COLTOP = 64;
+const BD_FONTS = { '': ['Padrão', ''], hand: ['Manuscrita', "'Dancing Script', cursive"], script: ['Caligrafia', "'Allura', cursive"], round: ['Redonda', "'Quicksand', sans-serif"], mono: ['Máquina', "'JetBrains Mono', monospace"] };
+const BD_SIZES = { p: ['P', 13], m: ['M', 15], g: ['G', 20], gg: ['GG', 28] };
+const BD_POSTIT = ['#fff176', '#ffab91', '#a5d6a7', '#81d4fa', '#f8bbd0', '#ce93d8'];
+function bdTypo(el, c) {
+  const f = (BD_FONTS[c.font || ''] || BD_FONTS[''])[1];
+  el.style.setProperty('--bf', f || 'inherit');
+  if (c.fs) el.style.setProperty('--bs', (BD_SIZES[c.fs] || [0, 15])[1] + 'px'); else el.style.removeProperty('--bs');
+  el.style.setProperty('--bw', c.fw ? '800' : '');
+  el.style.setProperty('--bi', c.it ? 'italic' : 'normal');
+  el.style.setProperty('--ba', c.al || 'left');
+}
+function bdTypoForm(c, el) {
+  const cur = c.font || '';
+  formSheet({
+    title: 'Tipografia', values: { font: cur, fs: c.fs || (c.type === 'text' ? 'g' : 'm'), st: c.fw && c.it ? 'bi' : c.fw ? 'b' : c.it ? 'i' : 'n', al: c.al || 'left' },
+    fields: [
+      { k: 'font', label: 'Fonte', type: 'pills', options: Object.entries(BD_FONTS).map(([v, a]) => ({ v, l: a[0] })) },
+      { k: 'fs', label: 'Tamanho', type: 'pills', options: Object.entries(BD_SIZES).map(([v, a]) => ({ v, l: a[0] })) },
+      { k: 'st', label: 'Estilo', type: 'pills', options: [{ v: 'n', l: 'Normal' }, { v: 'b', l: 'Negrito' }, { v: 'i', l: 'Itálico' }, { v: 'bi', l: 'Negrito itálico' }] },
+      { k: 'al', label: 'Alinhamento', type: 'pills', options: [{ v: 'left', l: 'Esquerda' }, { v: 'center', l: 'Centro' }, { v: 'right', l: 'Direita' }] },
+    ],
+    onSubmit: v => { c.font = v.font; c.fs = v.fs; c.fw = v.st.includes('b'); c.it = v.st.includes('i'); c.al = v.al; bdTypo(el, c); save('boards'); },
+  });
+}
+function bdSnap(b) { const a = (UI.bdUndo = UI.bdUndo || {})[b.id] = UI.bdUndo[b.id] || []; a.push(JSON.stringify({ cards: b.cards, links: b.links || [] })); if (a.length > 30) a.shift(); }
+function bdUndoDo(b) {
+  const a = (UI.bdUndo || {})[b.id];
+  if (!a || !a.length) { toast('Nada para desfazer'); return; }
+  const st = JSON.parse(a.pop()); b.cards = st.cards; b.links = st.links; save('boards'); render();
+}
+function bdArrange(b, col) {
+  if (!col) return;
+  const kids = b.cards.filter(k => k.col === col.id).sort((a, c) => a.y - c.y);
+  let y = col.y + BD_COLTOP;
+  kids.forEach(k => { k.x = col.x + 8; k.y = y; k.w = col.w - 16; if (k.type === 'image' && k.r) k.h = Math.round(k.w * k.r); k.z = (col.z || 1) + 1; y += k.h + 8; });
+  col.h = Math.max(180, y - col.y + 4);
+}
+async function bdFileToImg(f) {
+  const url = await readFileAsDataUrl(f);
+  const im = await loadImage(url);
+  if (/^data:image\/gif/i.test(url) && url.length < 6000000) return { id: await Img.put(url), r: im.naturalHeight / im.naturalWidth || 0.75 };
+  const sc = Math.min(1, 1600 / Math.max(im.naturalWidth, im.naturalHeight)), cv = document.createElement('canvas');
+  cv.width = Math.round(im.naturalWidth * sc); cv.height = Math.round(im.naturalHeight * sc);
+  cv.getContext('2d').drawImage(im, 0, 0, cv.width, cv.height);
+  return { id: await Img.put(canvasToJpeg(cv)), r: cv.height / cv.width };
+}
+async function bdDropImages(b, files, px, py) {
+  const imgs = [...files].filter(f => /^image\//.test(f.type)); if (!imgs.length) return;
+  bdSnap(b); let n = 0;
+  for (const f of imgs) {
+    try {
+      const { id, r } = await bdFileToImg(f);
+      b.cards.push({ id: uid(), type: 'image', x: Math.max(0, Math.round(px + n * 30)), y: Math.max(0, Math.round(py + n * 30)), z: Math.max(0, ...b.cards.map(c => c.z || 0)) + 1, w: 260, h: Math.round(260 * r), r, img: id }); n++;
+    } catch (e) { toast('Não consegui ler uma das imagens.'); }
+  }
+  if (n) { save('boards'); render(); }
+}
+function bdEdge(c, tx, ty) {
+  const cx = c.x + c.w / 2, cy = c.y + c.h / 2, dx = tx - cx, dy = ty - cy;
+  if (!dx && !dy) return { x: cx, y: cy };
+  const k = Math.min(dx ? (c.w / 2) / Math.abs(dx) : 1e9, dy ? (c.h / 2) / Math.abs(dy) : 1e9);
+  return { x: cx + dx * k, y: cy + dy * k };
+}
+function bdDrawLinks(b, svg) {
+  const NS = 'http://www.w3.org/2000/svg';
+  svg.replaceChildren();
+  const defs = document.createElementNS(NS, 'defs');
+  defs.innerHTML = '<marker id="bd-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker>';
+  svg.append(defs);
+  (b.links || []).forEach(l => {
+    const a = b.cards.find(c => c.id === l.from), z = b.cards.find(c => c.id === l.to); if (!a || !z) return;
+    const p1 = bdEdge(a, z.x + z.w / 2, z.y + z.h / 2), p2 = bdEdge(z, a.x + a.w / 2, a.y + a.h / 2);
+    const d = `M${p1.x} ${p1.y} L${p2.x} ${p2.y}`;
+    const g = document.createElementNS(NS, 'g'); g.setAttribute('class', 'bd-link-g'); g.setAttribute('role', 'button'); g.setAttribute('tabindex', '0'); g.setAttribute('aria-label', 'Conexão. Ative para remover.');
+    const hit = document.createElementNS(NS, 'path'); hit.setAttribute('d', d); hit.setAttribute('class', 'bd-lhit');
+    const ln = document.createElementNS(NS, 'path'); ln.setAttribute('d', d); ln.setAttribute('class', 'bd-lline'); ln.setAttribute('marker-end', 'url(#bd-arr)');
+    g.append(hit, ln);
+    const rm = async () => { if (await confirmDlg('Remover esta conexão?', 'Remover')) { bdSnap(b); b.links = b.links.filter(x => x.id !== l.id); save('boards'); render(); } };
+    g.addEventListener('click', rm); g.addEventListener('keydown', e => { if (e.key === 'Enter') rm(); });
+    svg.append(g);
+  });
+}
 function renderBoardFree(root, b) {
   const z = bdZoomOf();
   const sz = bdStageSize(b);
@@ -4119,32 +4249,59 @@ function renderBoardFree(root, b) {
   const canvas = h('div', { class: 'bd-canvas', id: 'bd-canvas', tabindex: '0', 'aria-label': 'Quadro ' + b.name });
   const wrap = h('div', { class: 'bd-wrap', style: `width:${sz.w * z}px;height:${sz.h * z}px` });
   const stage = h('div', { class: 'bd-stage', style: `width:${sz.w}px;height:${sz.h}px;transform:scale(${z})` });
-  b.cards.slice().sort((a, c) => (a.z || 0) - (c.z || 0)).forEach(c => stage.append(boardCard(b, c, stage)));
+  const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  svg.setAttribute('class', 'bd-links'); svg.setAttribute('width', sz.w); svg.setAttribute('height', sz.h);
+  stage.append(svg); stage._draw = () => bdDrawLinks(b, svg);
+  b.cards.slice().sort((a, c) => (a.z || 0) - (c.z || 0)).forEach(c => stage.append(c.type === 'arrow' ? boardArrow(b, c, stage) : boardCard(b, c, stage)));
+  bdDrawLinks(b, svg);
   wrap.append(stage); canvas.append(wrap);
+  const pos = e => { const r = wrap.getBoundingClientRect(); return { x: (e.clientX - r.left) / z, y: (e.clientY - r.top) / z }; };
+  canvas.addEventListener('dblclick', e => { if (e.target.closest('.bd-card') || e.target.closest('.bd-link-g') || UI.bdConnect) return; const q = pos(e); addBoardCard(b, 'note', q.x - 110, q.y - 20); });
+  canvas.addEventListener('dragover', e => { if ([...(e.dataTransfer?.types || [])].includes('Files')) e.preventDefault(); });
+  canvas.addEventListener('drop', e => { if (!e.dataTransfer?.files?.length) return; e.preventDefault(); const q = pos(e); bdDropImages(b, e.dataTransfer.files, q.x, q.y); });
+  document.addEventListener('paste', function bdPaste(e) {
+    if (!canvas.isConnected) { document.removeEventListener('paste', bdPaste); return; }
+    if (e.target && e.target.closest && e.target.closest('input,textarea,.sheet')) return;
+    const files = [...(e.clipboardData?.files || [])].filter(f => /^image\//.test(f.type)); if (!files.length) return;
+    e.preventDefault(); bdDropImages(b, files, canvas.scrollLeft / z + 50, canvas.scrollTop / z + 50);
+  });
+  document.addEventListener('keydown', function bdKey(e) {
+    if (!canvas.isConnected) { document.removeEventListener('keydown', bdKey); return; }
+    if (e.key === 'Escape' && UI.bdConnect) { UI.bdConnect = false; UI.bdFrom = null; render(); }
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z' && !e.target.closest('input,textarea')) { e.preventDefault(); bdUndoDo(b); }
+  });
   const add = (type, lbl) => h('button', { class: 'btn small', type: 'button', id: 'bd-add-' + type, onclick: () => addBoardCard(b, type) }, lbl);
   root.append(h('div', { class: 'bd-bar' },
-    h('button', { class: 'btn ghost small', type: 'button', id: 'board-back', onclick: () => { UI.boardMode = 'pins'; render(); } }, '‹ Imagens'),
+    h('button', { class: 'btn ghost small', type: 'button', id: 'board-back', onclick: () => { UI.boardMode = 'pins'; UI.bdConnect = false; UI.bdFrom = null; render(); } }, '‹ Imagens'),
     h('strong', { class: 'bd-name' }, b.name),
-    h('div', { class: 'bd-tools', role: 'group', 'aria-label': 'Adicionar ao board' }, add('note', '＋ Nota'), add('text', '＋ Texto'), add('image', '＋ Imagem'), add('link', '＋ Link'), add('color', '＋ Cor')),
+    h('div', { class: 'bd-tools', role: 'group', 'aria-label': 'Adicionar ao board' }, add('note', '＋ Nota'), add('postit', '＋ Post-it'), add('text', '＋ Texto'), add('arrow', '＋ Seta'), add('todo', '＋ Lista'), add('column', '＋ Coluna'), add('image', '＋ Imagem'), add('link', '＋ Link'), add('color', '＋ Cor')),
+    h('div', { class: 'bd-tools', role: 'group', 'aria-label': 'Ferramentas' },
+      h('button', { class: 'btn small' + (UI.bdConnect ? ' on' : ''), type: 'button', id: 'bd-connect', 'aria-pressed': UI.bdConnect ? 'true' : 'false', onclick: () => { UI.bdConnect = !UI.bdConnect; UI.bdFrom = null; render(); } }, UI.bdConnect ? 'Concluir conexões' : '⤳ Conectar'),
+      h('button', { class: 'btn ghost small', type: 'button', id: 'bd-undo', onclick: () => bdUndoDo(b) }, '↶ Desfazer')),
     h('div', { class: 'bd-zoom', role: 'group', 'aria-label': 'Zoom' },
       h('button', { class: 'icon-btn', type: 'button', 'aria-label': 'Diminuir zoom', onclick: () => setZ(z - 0.1) }, '−'),
       h('button', { class: 'btn ghost small', type: 'button', 'aria-label': 'Zoom ' + Math.round(z * 100) + '%, voltar a 100%', onclick: () => setZ(1) }, Math.round(z * 100) + '%'),
       h('button', { class: 'icon-btn', type: 'button', 'aria-label': 'Aumentar zoom', onclick: () => setZ(z + 0.1) }, '+'))));
-  if (!b.cards.length) root.append(h('div', { class: 'hint', style: 'margin:6px 2px' }, 'Quadro vazio. Use os botões acima para adicionar notas, textos, imagens, links e blocos de cor. Arraste pela barrinha de cima de cada item.'));
+  if (UI.bdConnect) root.append(h('div', { class: 'hint bd-hint-on', role: 'status' }, UI.bdFrom ? 'Agora toque no item de destino.' : 'Toque no item de origem e depois no de destino. Toque numa seta para remover. Esc cancela.'));
+  else if (!b.cards.length) root.append(h('div', { class: 'hint', style: 'margin:6px 2px' }, 'Quadro vazio. Dê dois toques/cliques num ponto livre para criar uma nota, arraste imagens do computador ou cole com Ctrl+V. Use os botões para listas, colunas, links e conexões.'));
   root.append(canvas);
   if (UI.bdScroll && UI.bdScroll.id === b.id) { canvas.scrollLeft = UI.bdScroll.x; canvas.scrollTop = UI.bdScroll.y; }
   canvas.addEventListener('scroll', () => { UI.bdScroll = { id: b.id, x: canvas.scrollLeft, y: canvas.scrollTop }; }, { passive: true });
 }
-function addBoardCard(b, type) {
+function addBoardCard(b, type, ax, ay) {
   const cv = $('#bd-canvas'), z = bdZoomOf();
   const jitter = () => (b.cards.length % 8) * 36;
-  const px = cv ? Math.round(cv.scrollLeft / z + 40 + jitter()) : 60, py = cv ? Math.round(cv.scrollTop / z + 40 + jitter()) : 60;
+  const px = ax != null ? Math.round(ax) : cv ? Math.round(cv.scrollLeft / z + 40 + jitter()) : 60, py = ay != null ? Math.round(ay) : cv ? Math.round(cv.scrollTop / z + 40 + jitter()) : 60;
   const mx = Math.max(0, ...b.cards.map(c => c.z || 0)) + 1;
-  const base = { id: uid(), x: px, y: py, z: mx };
-  const put = rec => { b.cards.push({ ...base, ...rec }); save('boards'); render(); };
+  const base = { id: uid(), x: Math.max(0, px), y: Math.max(0, py), z: mx };
+  const put = rec => { bdSnap(b); b.cards.push({ ...base, ...rec }); save('boards'); UI.bdFocus = base.id; render(); };
   if (type === 'note') put({ type, w: 220, h: 180, color: BD_COLORS[b.cards.length % 5], text: '' });
   else if (type === 'text') put({ type, w: 280, h: 70, color: 'transparent', text: '' });
+  else if (type === 'postit') put({ type, w: 170, h: 170, color: BD_POSTIT[b.cards.length % BD_POSTIT.length], text: '', rot: [-3, 2, -1.5, 3, -2, 1][b.cards.length % 6], font: 'hand', fs: 'g' });
+  else if (type === 'arrow') put({ type, x1: base.x, y1: base.y + 40, x2: base.x + 200, y2: base.y + 40, color: '#3a3a40', dash: false, head: true, w: 200, h: 40 });
   else if (type === 'color') put({ type, w: 140, h: 140, color: BD_COLORS[(b.cards.length + 1) % 5] });
+  else if (type === 'todo') put({ type, w: 260, h: 220, color: '#ffffff', title: '', items: [] });
+  else if (type === 'column') put({ type, w: 280, h: 200, color: '#efeaf6', title: '' });
   else if (type === 'image') boardImageForm(b, null, base);
   else if (type === 'link') boardLinkForm(b, null, base);
 }
@@ -4158,7 +4315,8 @@ function boardImageForm(b, c, base) {
       if (!id) return 'Escolha uma imagem.';
       let r = 0.75;
       try { const im = await loadImage(await Img.get(id)); r = im.naturalHeight / im.naturalWidth || 0.75; } catch (e) { /* mantém */ }
-      if (c) { c.img = id; c.h = Math.round(c.w * r); c.r = r; }
+      bdSnap(b);
+      if (c) { c.img = id; c.h = Math.round(c.w * r); c.r = r; if (c.col) bdArrange(b, b.cards.find(x => x.id === c.col)); }
       else b.cards.push({ ...base, type: 'image', img: id, w: 260, h: Math.round(260 * r), r });
       save('boards'); render();
     },
@@ -4171,61 +4329,200 @@ function boardLinkForm(b, c, base) {
     onSubmit: v => {
       const url = normUrl(v.url); if (!url) return 'Cole o link.';
       const title = v.title || provisionalTitle(url);
+      bdSnap(b);
       if (c) { c.url = url; c.title = title; } else b.cards.push({ ...base, type: 'link', w: 260, h: 124, url, title });
       save('boards'); render();
     },
   });
 }
+function bdTodoBody(b, c) {
+  c.items = c.items || [];
+  const title = h('input', { class: 'bd-tt', placeholder: 'Lista', 'aria-label': 'Título da lista', value: c.title || '' });
+  title.addEventListener('input', () => { c.title = title.value; clearTimeout(title._t); title._t = setTimeout(() => save('boards'), 400); });
+  const count = h('span', { class: 'bd-tc' });
+  const list = h('div', { class: 'bd-tl' });
+  const paint = () => {
+    count.textContent = c.items.length ? c.items.filter(i => i.d).length + '/' + c.items.length : '';
+    list.replaceChildren(...c.items.map(it => {
+      const cb = h('button', { class: 'bd-tcb', type: 'button', role: 'checkbox', 'aria-checked': it.d ? 'true' : 'false', 'aria-label': 'Marcar item' }, it.d ? '✓' : '');
+      cb.addEventListener('click', () => { it.d = !it.d; save('boards'); paint(); });
+      const tx = h('input', { class: 'bd-tx', value: it.t || '', 'aria-label': 'Item' });
+      tx.addEventListener('input', () => { it.t = tx.value; clearTimeout(tx._t); tx._t = setTimeout(() => save('boards'), 400); });
+      const rm = h('button', { class: 'bd-b', type: 'button', 'aria-label': 'Remover item', onclick: () => { c.items = c.items.filter(x => x !== it); save('boards'); paint(); } }, '×');
+      return h('div', { class: 'bd-ti' + (it.d ? ' done' : '') }, cb, tx, rm);
+    }));
+  };
+  const nw = h('input', { class: 'bd-tx bd-tnew', placeholder: '＋ novo item', 'aria-label': 'Novo item da lista' });
+  nw.addEventListener('keydown', e => { if (e.key === 'Enter' && nw.value.trim()) { c.items.push({ id: uid(), t: nw.value.trim(), d: false }); nw.value = ''; save('boards'); paint(); nw.focus(); } });
+  paint();
+  return h('div', { class: 'bd-todo' }, h('div', { class: 'bd-thead' }, title, count), list, nw);
+}
 function boardCard(b, c, stage) {
-  const el = h('div', { class: 'bd-card bd-t-' + c.type, 'data-cid': c.id, style: `left:${c.x}px;top:${c.y}px;width:${c.w}px;height:${c.h}px;z-index:${c.z || 1};--bc:${c.color || '#fff'}` });
-  const place = () => { el.style.left = c.x + 'px'; el.style.top = c.y + 'px'; el.style.width = c.w + 'px'; el.style.height = c.h + 'px'; };
-  const front = () => { const mx = Math.max(0, ...b.cards.map(x => x.z || 0)); if ((c.z || 0) <= mx) { c.z = mx + 1; el.style.zIndex = c.z; } };
-  const strip = h('div', { class: 'bd-strip', tabindex: '0', role: 'button', 'aria-label': 'Mover item. Use as setas do teclado ou arraste.' });
-  strip.append(h('span', { class: 'bd-grip', 'aria-hidden': 'true' }, '⋮⋮'));
+  const el = h('div', { class: 'bd-card bd-t-' + c.type + (c.locked ? ' locked' : '') + (UI.bdFrom === c.id ? ' bd-from' : ''), 'data-cid': c.id, style: `left:${c.x}px;top:${c.y}px;width:${c.w}px;height:${c.h}px;z-index:${c.z || 1};--bc:${c.color || '#fff'}` });
+  bdTypo(el, c); if (c.rot) el.style.setProperty('--rot', c.rot + 'deg');
+  const place = () => { el.style.left = c.x + 'px'; el.style.top = c.y + 'px'; el.style.width = c.w + 'px'; el.style.height = c.h + 'px'; if (stage._draw) stage._draw(); };
+  const front = () => { if (c.type === 'column' || c.col) return; const mx = Math.max(0, ...b.cards.filter(x => x.type !== 'column' && !x.col).map(x => x.z || 0)); if ((c.z || 0) <= mx) { c.z = mx + 1; el.style.zIndex = c.z; } };
+  const strip = h('div', { class: 'bd-strip', tabindex: '0', role: 'button', 'aria-label': (c.locked ? 'Item travado. ' : 'Mover item. Use as setas do teclado ou arraste. ') + (c.type === 'column' ? 'Coluna.' : '') });
+  strip.append(h('span', { class: 'bd-grip', 'aria-hidden': 'true' }, c.locked ? '🔒' : '⋮⋮'));
   const acts = h('span', { class: 'bd-acts' });
-  if (c.type === 'note' || c.type === 'color') acts.append(h('button', { class: 'bd-b', type: 'button', 'aria-label': 'Mudar cor', title: 'Mudar cor', onclick: () => { const i = BD_COLORS.indexOf(c.color); c.color = BD_COLORS[(i + 1) % BD_COLORS.length]; el.style.setProperty('--bc', c.color); save('boards'); } }, '◐'));
-  if (c.type === 'image') acts.append(h('button', { class: 'bd-b', type: 'button', 'aria-label': 'Trocar imagem', title: 'Trocar imagem', onclick: () => boardImageForm(b, c) }, '✎'));
-  if (c.type === 'link') acts.append(h('button', { class: 'bd-b', type: 'button', 'aria-label': 'Editar link', title: 'Editar link', onclick: () => boardLinkForm(b, c) }, '✎'));
-  acts.append(h('button', { class: 'bd-b', type: 'button', 'aria-label': 'Excluir item', title: 'Excluir item', onclick: async () => {
-    if (await confirmDlg('Excluir este item do board?')) { if (c.img) Img.del(c.img); b.cards = b.cards.filter(x => x.id !== c.id); save('boards'); render(); }
-  } }, '×'));
-  strip.append(acts); el.append(strip);
+  const btn = (lbl, ch, fn) => acts.append(h('button', { class: 'bd-b', type: 'button', 'aria-label': lbl, title: lbl, onclick: fn }, ch));
+  const more = h('div', { class: 'bd-morebar' });
+  const mbtn = (lbl, ch, fn) => more.append(h('button', { class: 'bd-b', type: 'button', 'aria-label': lbl, title: lbl, onclick: fn }, ch));
+  if (['note', 'color', 'column', 'todo', 'postit'].includes(c.type)) btn('Mudar cor', '◐', () => { bdSnap(b); const pal = c.type === 'postit' ? BD_POSTIT : BD_COLORS; const i = pal.indexOf(c.color); c.color = pal[(i + 1) % pal.length]; el.style.setProperty('--bc', c.color); save('boards'); });
+  if (['note', 'text', 'postit', 'todo', 'column', 'link'].includes(c.type)) mbtn('Tipografia', 'Aa', () => bdTypoForm(c, el));
+  if (c.type === 'image') btn('Trocar imagem', '✎', () => boardImageForm(b, c));
+  if (c.type === 'link') btn('Editar link', '✎', () => boardLinkForm(b, c));
+  mbtn('Conectar a outro item', '⤳', () => { UI.bdConnect = true; UI.bdFrom = c.id; render(); });
+  if (c.type !== 'column') mbtn('Duplicar item', '⧉', () => { bdSnap(b); const n = JSON.parse(JSON.stringify(c)); n.id = uid(); n.x = c.x + 28; n.y = c.y + 28; n.z = Math.max(0, ...b.cards.map(x => x.z || 0)) + 1; if (n.items) n.items = n.items.map(i => ({ ...i, id: uid() })); delete n.col; b.cards.push(n); save('boards'); render(); });
+  mbtn(c.locked ? 'Destravar item' : 'Travar item', c.locked ? '🔓' : '🔒', () => { bdSnap(b); c.locked = !c.locked; save('boards'); render(); });
+  mbtn('Excluir item', '×', async () => {
+    if (await confirmDlg(c.type === 'column' ? 'Excluir esta coluna? Os itens dentro dela ficam no quadro.' : 'Excluir este item do board?')) {
+      bdSnap(b);
+      if (c.type === 'column') b.cards.forEach(k => { if (k.col === c.id) delete k.col; });
+      const parent = c.col && b.cards.find(x => x.id === c.col);
+      b.cards = b.cards.filter(x => x.id !== c.id); b.links = (b.links || []).filter(l => l.from !== c.id && l.to !== c.id);
+      if (parent) bdArrange(b, parent);
+      save('boards'); render();
+    }
+  });
+  btn('Mais opções', '⋯', () => { UI.bdMore = el.classList.toggle('more') ? c.id : null; });
+  if (UI.bdMore === c.id) el.classList.add('more');
+  strip.append(acts); el.append(strip, more);
   let body;
-  if (c.type === 'note' || c.type === 'text') {
-    body = h('textarea', { class: 'bd-ta', placeholder: c.type === 'note' ? 'escreva…' : 'texto', 'aria-label': c.type === 'note' ? 'Nota' : 'Texto', spellcheck: 'false' }, c.text || '');
+  if (c.type === 'note' || c.type === 'text' || c.type === 'postit') {
+    body = h('textarea', { class: 'bd-ta', placeholder: c.type !== 'text' ? 'escreva…' : 'texto', 'aria-label': c.type === 'text' ? 'Texto' : c.type === 'postit' ? 'Post-it' : 'Nota', spellcheck: 'false' }, c.text || '');
     body.addEventListener('input', () => { c.text = body.value; clearTimeout(body._t); body._t = setTimeout(() => save('boards'), 400); });
     body.addEventListener('focus', front);
+    if (UI.bdFocus === c.id) { UI.bdFocus = null; setTimeout(() => body.focus(), 30); }
   } else if (c.type === 'image') body = c.img ? imgEl(c.img, 'bd-img', 'Imagem do board') : h('div', { class: 'bd-img' });
   else if (c.type === 'link') body = h('div', { class: 'bd-link' }, h('div', { class: 'bd-lt' }, c.title), h('div', { class: 'bd-lu' }, siteOf(c.url)),
     h('a', { class: 'btn small', href: c.url, target: '_blank', rel: 'noopener noreferrer' }, 'Abrir'));
-  else body = h('div', { class: 'bd-fill' });
+  else if (c.type === 'todo') body = bdTodoBody(b, c);
+  else if (c.type === 'column') {
+    const t = h('input', { class: 'bd-coltitle', placeholder: 'Nome da coluna', 'aria-label': 'Nome da coluna', value: c.title || '' });
+    t.addEventListener('input', () => { c.title = t.value; clearTimeout(t._t); t._t = setTimeout(() => save('boards'), 400); });
+    body = h('div', { class: 'bd-colbody' }, t);
+  } else body = h('div', { class: 'bd-fill' });
   el.append(body);
+  /* conectar: toque em dois itens */
+  el.addEventListener('click', e => {
+    if (!UI.bdConnect) return;
+    if (e.target.closest('.bd-acts')) return;
+    e.preventDefault(); e.stopPropagation();
+    if (!UI.bdFrom) { UI.bdFrom = c.id; render(); return; }
+    if (UI.bdFrom === c.id) { UI.bdFrom = null; render(); return; }
+    const ex = (b.links || []).find(l => (l.from === UI.bdFrom && l.to === c.id) || (l.from === c.id && l.to === UI.bdFrom));
+    bdSnap(b);
+    if (ex) { b.links = b.links.filter(l => l !== ex); toast('Conexão removida'); }
+    else { b.links.push({ id: uid(), from: UI.bdFrom, to: c.id }); toast('Conectado'); }
+    UI.bdFrom = null; save('boards'); render();
+  }, true);
   /* redimensionar */
   const rs = h('div', { class: 'bd-rs', role: 'separator', 'aria-label': 'Redimensionar item', tabindex: '0' });
-  el.append(rs);
+  if (!c.locked) el.append(rs);
   const z = () => bdZoomOf();
-  const drag = (handle, onMove) => handle.addEventListener('pointerdown', e => {
-    if (e.target.closest('button')) return;
-    e.preventDefault(); front();
+  const drag = (handle, onMove, onStart, onEnd) => handle.addEventListener('pointerdown', e => {
+    if (e.target.closest('button') || e.target.closest('input') || c.locked || UI.bdConnect) return;
+    e.preventDefault(); front(); bdSnap(b);
     try { handle.setPointerCapture(e.pointerId); } catch (x) { /* ignora */ }
     const sx = e.clientX, sy = e.clientY, o = { x: c.x, y: c.y, w: c.w, h: c.h };
-    const mv = ev => { onMove((ev.clientX - sx) / z(), (ev.clientY - sy) / z(), o); place(); };
-    const up = () => { handle.removeEventListener('pointermove', mv); handle.removeEventListener('pointerup', up); handle.removeEventListener('pointercancel', up); save('boards'); if (c.x + c.w + 100 > stage.offsetWidth || c.y + c.h + 100 > stage.offsetHeight) render(); };
+    if (onStart) onStart(o);
+    let moved = false;
+    const mv = ev => { moved = true; onMove((ev.clientX - sx) / z(), (ev.clientY - sy) / z(), o); place(); };
+    const up = () => {
+      handle.removeEventListener('pointermove', mv); handle.removeEventListener('pointerup', up); handle.removeEventListener('pointercancel', up);
+      if (!moved) { const a = UI.bdUndo[b.id]; a.pop(); return; }
+      let again = onEnd ? onEnd() : false;
+      save('boards');
+      if (again || c.x + c.w + 100 > stage.offsetWidth || c.y + c.h + 100 > stage.offsetHeight) render();
+    };
     handle.addEventListener('pointermove', mv); handle.addEventListener('pointerup', up); handle.addEventListener('pointercancel', up);
   });
-  drag(strip, (dx, dy, o) => { c.x = Math.max(0, Math.round(o.x + dx)); c.y = Math.max(0, Math.round(o.y + dy)); });
+  const moveKids = (dx, dy, o) => o.kids.forEach(k => { k.c.x = Math.max(0, Math.round(k.x + dx)); k.c.y = Math.max(0, Math.round(k.y + dy)); const ke = stage.querySelector(`[data-cid="${k.c.id}"]`); if (ke) { ke.style.left = k.c.x + 'px'; ke.style.top = k.c.y + 'px'; } });
+  drag(strip,
+    (dx, dy, o) => { c.x = Math.max(0, Math.round(o.x + dx)); c.y = Math.max(0, Math.round(o.y + dy)); if (c.type === 'column') moveKids(c.x - o.x, c.y - o.y, o); },
+    o => { if (c.type === 'column') o.kids = b.cards.filter(k => k.col === c.id).map(k => ({ c: k, x: k.x, y: k.y })); },
+    () => {
+      if (c.type === 'column') return false;
+      const cx = c.x + c.w / 2, cy = c.y + c.h / 2;
+      const tgt = b.cards.find(k => k.type === 'column' && k.id !== c.id && cx >= k.x && cx <= k.x + k.w && cy >= k.y && cy <= k.y + k.h);
+      const old = c.col ? b.cards.find(k => k.id === c.col) : null;
+      if (tgt) c.col = tgt.id; else delete c.col;
+      if (old) bdArrange(b, old);
+      if (tgt) bdArrange(b, tgt);
+      return !!(old || tgt);
+    });
   drag(rs, (dx, dy, o) => {
-    c.w = Math.max(100, Math.round(o.w + dx));
+    c.w = Math.max(c.type === 'column' ? 180 : 100, Math.round(o.w + dx));
     c.h = c.type === 'image' && c.r ? Math.round(c.w * c.r) : Math.max(60, Math.round(o.h + dy));
+  }, null, () => {
+    if (c.type === 'column') { bdArrange(b, c); return true; }
+    if (c.col) { bdArrange(b, b.cards.find(k => k.id === c.col)); return true; }
+    return false;
   });
   strip.addEventListener('keydown', e => {
+    if (c.locked) return;
     const k = { ArrowLeft: [-10, 0], ArrowRight: [10, 0], ArrowUp: [0, -10], ArrowDown: [0, 10] }[e.key];
-    if (!k) return; e.preventDefault(); c.x = Math.max(0, c.x + k[0]); c.y = Math.max(0, c.y + k[1]); place(); clearTimeout(strip._t); strip._t = setTimeout(() => save('boards'), 300);
+    if (!k) return; e.preventDefault(); c.x = Math.max(0, c.x + k[0]); c.y = Math.max(0, c.y + k[1]);
+    if (c.type === 'column') b.cards.filter(q => q.col === c.id).forEach(q => { q.x = Math.max(0, q.x + k[0]); q.y = Math.max(0, q.y + k[1]); });
+    place(); clearTimeout(strip._t); strip._t = setTimeout(() => { save('boards'); if (c.type === 'column') render(); }, 300);
   });
   rs.addEventListener('keydown', e => {
     const k = { ArrowLeft: [-10, 0], ArrowRight: [10, 0], ArrowUp: [0, -10], ArrowDown: [0, 10] }[e.key];
     if (!k) return; e.preventDefault(); c.w = Math.max(100, c.w + k[0]); c.h = c.type === 'image' && c.r ? Math.round(c.w * c.r) : Math.max(60, c.h + k[1]); place(); clearTimeout(rs._t); rs._t = setTimeout(() => save('boards'), 300);
   });
+  return el;
+}
+
+function boardArrow(b, c, stage) {
+  const NS = 'http://www.w3.org/2000/svg', PAD = 18;
+  const el = h('div', { class: 'bd-card bd-t-arrow', 'data-cid': c.id, style: `z-index:${c.z || 1}` });
+  const svg = document.createElementNS(NS, 'svg'); svg.setAttribute('class', 'bd-asvg');
+  const hit = document.createElementNS(NS, 'line'), ln = document.createElementNS(NS, 'line'), hd = document.createElementNS(NS, 'polygon');
+  hit.setAttribute('class', 'bd-ahit'); ln.setAttribute('class', 'bd-aline'); hd.setAttribute('class', 'bd-ahead');
+  svg.append(hit, ln, hd); el.append(svg);
+  const mk = (cls, lbl) => h('button', { class: 'bd-ah ' + cls, type: 'button', 'aria-label': lbl, title: lbl });
+  const h1 = mk('', 'Ponta inicial da seta'), h2 = mk('', 'Ponta final da seta'), hm = mk('bd-am', 'Mover seta');
+  const bar = h('span', { class: 'bd-acts bd-aacts' });
+  const btn = (lbl, ch, fn) => bar.append(h('button', { class: 'bd-b', type: 'button', 'aria-label': lbl, title: lbl, onclick: fn }, ch));
+  btn('Mudar cor', '◐', () => { bdSnap(b); const pal = ['#3a3a40', '#e0457b', '#2f7de1', '#2e9e5b', '#e08a1e', '#7a4fd1']; c.color = pal[(pal.indexOf(c.color) + 1) % pal.length]; save('boards'); paint(); });
+  btn('Trocar tracejado', '┅', () => { bdSnap(b); c.dash = !c.dash; save('boards'); paint(); });
+  btn('Ponta da seta', '➤', () => { bdSnap(b); c.head = !c.head; save('boards'); paint(); });
+  btn('Duplicar seta', '⧉', () => { bdSnap(b); const n = { ...c, id: uid(), x1: c.x1 + 28, y1: c.y1 + 28, x2: c.x2 + 28, y2: c.y2 + 28 }; b.cards.push(n); save('boards'); render(); });
+  btn('Excluir seta', '×', async () => { if (await confirmDlg('Excluir esta seta?')) { bdSnap(b); b.cards = b.cards.filter(x => x.id !== c.id); save('boards'); render(); } });
+  el.append(h1, h2, hm, bar);
+  function paint() {
+    const minx = Math.min(c.x1, c.x2) - PAD, miny = Math.min(c.y1, c.y2) - PAD, w = Math.abs(c.x2 - c.x1) + PAD * 2, hh = Math.abs(c.y2 - c.y1) + PAD * 2;
+    c.x = Math.max(0, minx); c.y = Math.max(0, miny); c.w = w; c.h = hh;
+    el.style.left = minx + 'px'; el.style.top = miny + 'px'; el.style.width = w + 'px'; el.style.height = hh + 'px';
+    svg.setAttribute('width', w); svg.setAttribute('height', hh);
+    const X1 = c.x1 - minx, Y1 = c.y1 - miny, X2 = c.x2 - minx, Y2 = c.y2 - miny;
+    const col = c.color || '#3a3a40';
+    [hit, ln].forEach(l => { l.setAttribute('x1', X1); l.setAttribute('y1', Y1); l.setAttribute('x2', X2); l.setAttribute('y2', Y2); });
+    ln.setAttribute('stroke', col); ln.setAttribute('stroke-width', 3); ln.setAttribute('stroke-linecap', 'round'); ln.setAttribute('stroke-dasharray', c.dash ? '8 7' : '');
+    const ang = Math.atan2(Y2 - Y1, X2 - X1), L = 16, W = 8;
+    const bx = X2 - Math.cos(ang) * L, by = Y2 - Math.sin(ang) * L;
+    hd.setAttribute('points', `${X2},${Y2} ${bx - Math.sin(ang) * W},${by + Math.cos(ang) * W} ${bx + Math.sin(ang) * W},${by - Math.cos(ang) * W}`);
+    hd.setAttribute('fill', col); hd.style.display = c.head === false ? 'none' : '';
+    const put = (e, x, y) => { e.style.left = (x - 14) + 'px'; e.style.top = (y - 14) + 'px'; };
+    put(h1, X1, Y1); put(h2, X2, Y2); put(hm, (X1 + X2) / 2, (Y1 + Y2) / 2);
+    bar.style.left = Math.max(0, (X1 + X2) / 2 - 70) + 'px'; bar.style.top = Math.max(0, Math.min(Y1, Y2) - 30) + 'px';
+    if (stage._draw) stage._draw();
+  }
+  const zf = () => bdZoomOf();
+  const track = (handle, move) => handle.addEventListener('pointerdown', e => {
+    e.preventDefault(); bdSnap(b);
+    try { handle.setPointerCapture(e.pointerId); } catch (x) { /* ignora */ }
+    const sx = e.clientX, sy = e.clientY, o = { x1: c.x1, y1: c.y1, x2: c.x2, y2: c.y2 }; let moved = false;
+    const mv = ev => { moved = true; move((ev.clientX - sx) / zf(), (ev.clientY - sy) / zf(), o); paint(); };
+    const up = () => { handle.removeEventListener('pointermove', mv); handle.removeEventListener('pointerup', up); handle.removeEventListener('pointercancel', up); if (!moved) UI.bdUndo[b.id].pop(); else { save('boards'); render(); } };
+    handle.addEventListener('pointermove', mv); handle.addEventListener('pointerup', up); handle.addEventListener('pointercancel', up);
+  });
+  track(h1, (dx, dy, o) => { c.x1 = Math.max(20, Math.round(o.x1 + dx)); c.y1 = Math.max(20, Math.round(o.y1 + dy)); });
+  track(h2, (dx, dy, o) => { c.x2 = Math.max(20, Math.round(o.x2 + dx)); c.y2 = Math.max(20, Math.round(o.y2 + dy)); });
+  track(hm, (dx, dy, o) => { const mx = Math.max(dx, 20 - Math.min(o.x1, o.x2)), my = Math.max(dy, 20 - Math.min(o.y1, o.y2)); c.x1 = Math.round(o.x1 + mx); c.x2 = Math.round(o.x2 + mx); c.y1 = Math.round(o.y1 + my); c.y2 = Math.round(o.y2 + my); });
+  [[h1, -10, 0], [h2, 10, 0]].forEach(([hd2, d]) => hd2.addEventListener('keydown', e => { const k = { ArrowLeft: [-10, 0], ArrowRight: [10, 0], ArrowUp: [0, -10], ArrowDown: [0, 10] }[e.key]; if (!k) return; e.preventDefault(); const t = hd2 === h1 ? ['x1', 'y1'] : ['x2', 'y2']; c[t[0]] = Math.max(20, c[t[0]] + k[0]); c[t[1]] = Math.max(20, c[t[1]] + k[1]); paint(); clearTimeout(hd2._t); hd2._t = setTimeout(() => { save('boards'); render(); }, 300); }));
+  paint();
   return el;
 }
 
