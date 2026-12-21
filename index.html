@@ -1864,7 +1864,7 @@ function photoField({ imgId, shape = '', link = true, defaultMode = 'card', gif 
   const prev = h('div', { class: 'wish-img' });
   const box = h('div', { class: 'photo-box ' + shape }, prev);
   const err = h('div', { class: 'photo-err', role: 'alert', hidden: true });
-  const file = h('input', { type: 'file', accept: 'image/*', class: 'sr', tabindex: '-1', 'aria-hidden': 'true' });
+  const file = h('input', { type: 'file', accept: 'image/*,.gif', class: 'sr', tabindex: '-1', 'aria-hidden': 'true' });
   const linkIn = h('input', { class: 'input sm', placeholder: 'Cole o link da imagem (opcional)', inputmode: 'url', 'aria-label': 'Link da imagem' });
   const showErr = m => { err.textContent = m || ''; err.hidden = !m; };
   const btnUp = h('button', { class: 'btn small', type: 'button', onclick: () => file.click() }, 'Enviar foto');
@@ -2938,7 +2938,7 @@ function wishForm(it, folderId) {
   const d = D('wish');
   const isNew = !it;
   const cur = it || { name: '', price: 0, prio: 'media', status: 'quero', saved: 0, url: '', folder: folderId || d.folders[0].id, img: null };
-  const photo = photoField({ imgId: cur.img, defaultMode: 'card' });
+  const photo = photoField({ imgId: cur.img, defaultMode: 'card', gif: true });
   const moves = isNew ? null : h('div', { class: 'field' }, h('label', { class: 'fld' }, 'Posição na pasta'), h('div', { class: 'moves' },
     h('button', { class: 'btn ghost small', type: 'button', onclick: () => { const same = x => x.folder === it.folder; toast(moveInGroup(d.items, it.id, -1, same) ? 'Movido para antes' : 'Já é o primeiro'); save('wish'); render(); } }, '← Antes'),
     h('button', { class: 'btn ghost small', type: 'button', onclick: () => { const same = x => x.folder === it.folder; toast(moveInGroup(d.items, it.id, 1, same) ? 'Movido para depois' : 'Já é o último'); save('wish'); render(); } }, 'Depois →')));
@@ -3073,7 +3073,7 @@ function listForm(L, folderId) {
   const d = D('lists');
   const isNew = !L;
   const cur = L || { name: '', mark: 'check', folder: folderId || d.folders[0].id, cover: null };
-  const photo = photoField({ imgId: cur.cover, shape: 'wide', link: true, defaultMode: 'card' });
+  const photo = photoField({ imgId: cur.cover, shape: 'wide', link: true, defaultMode: 'card', gif: true });
   const moves = isNew ? null : h('div', { class: 'field' }, h('label', { class: 'fld' }, 'Posição na pasta'), h('div', { class: 'moves' },
     h('button', { class: 'btn ghost small', type: 'button', onclick: () => { toast(moveInGroup(d.lists, L.id, -1, x => x.folder === L.folder) ? 'Movida para antes' : 'Já é a primeira'); save('lists'); render(); } }, '← Antes'),
     h('button', { class: 'btn ghost small', type: 'button', onclick: () => { toast(moveInGroup(d.lists, L.id, 1, x => x.folder === L.folder) ? 'Movida para depois' : 'Já é a última'); save('lists'); render(); } }, 'Depois →')));
@@ -3261,7 +3261,7 @@ function renderLinkFolder(root, d, fo) {
 function linkFolderForm(fo) {
   const d = D('links');
   const isNew = !fo;
-  const photo = photoField({ imgId: fo ? fo.cover : null, shape: 'wide', link: true, defaultMode: 'card' });
+  const photo = photoField({ imgId: fo ? fo.cover : null, shape: 'wide', link: true, defaultMode: 'card', gif: true });
   formSheet({
     title: isNew ? 'Nova pasta' : 'Editar pasta', values: { name: fo ? fo.name : '' },
     top: [h('div', { class: 'field' }, h('label', { class: 'fld' }, 'Capa (opcional)'), photo.el)],
@@ -3712,7 +3712,7 @@ function renderVision(root) {
 function monthCard(v, k) {
   const name = MESES[+k - 1];
   const md = v.months[k] || (v.months[k] = { img: null, text: '', song: '' });
-  const photo = photoField({ imgId: md.img, shape: 'wide', link: true, defaultMode: 'orig' });
+  const photo = photoField({ imgId: md.img, shape: 'wide', link: true, defaultMode: 'orig', gif: true });
   const ta = h('textarea', { class: 'textarea', id: 'm-text', style: 'min-height:150px', placeholder: 'conta como foi esse mês, como se estivesse contando uma história…', value: md.text || '' });
   const song = h('input', { class: 'input', id: 'm-song', placeholder: 'a música ou o álbum que marcou esse mês', value: md.song || '', autocomplete: 'off' });
   const msg = h('span', { class: 'hint', role: 'status' });
@@ -3817,7 +3817,7 @@ function collageCell(v, c) {
 function collagePhotoForm(c) {
   const v = D('vision');
   const isNew = !c;
-  const photo = photoField({ imgId: c ? c.img : null, link: false, defaultMode: 'sq' });
+  const photo = photoField({ imgId: c ? c.img : null, link: false, defaultMode: 'sq', gif: true });
   formSheet({
     title: isNew ? 'Nova foto da colagem' : 'Editar foto', values: c || {},
     top: [h('div', { class: 'field' }, photo.el)],
@@ -3879,7 +3879,7 @@ function extraForm(x) {
 
 function wordImgForm() {
   const v = D('vision');
-  const photo = photoField({ imgId: v.wordImg || null, shape: 'wide', link: true, defaultMode: 'orig' });
+  const photo = photoField({ imgId: v.wordImg || null, shape: 'wide', link: true, defaultMode: 'orig', gif: true });
   formSheet({
     title: 'Imagem do ano', values: {},
     top: [h('div', { class: 'field' }, photo.el)],
@@ -4077,7 +4077,7 @@ function bdFolderForm(b, f, parent) {
 function boardForm(b) {
   const d = D('boards');
   const isNew = !b;
-  const photo = photoField({ imgId: b ? b.cover : null, shape: 'wide', link: true, defaultMode: 'card' });
+  const photo = photoField({ imgId: b ? b.cover : null, shape: 'wide', link: true, defaultMode: 'card', gif: true });
   const moves = isNew ? null : h('div', { class: 'field' }, h('label', { class: 'fld' }, 'Posição'), h('div', { class: 'moves' },
     h('button', { class: 'btn ghost small', type: 'button', onclick: () => { toast(moveInGroup(d.list, b.id, -1, () => true) ? 'Movida para antes' : 'Já é a primeira'); save('boards'); render(); } }, '← Antes'),
     h('button', { class: 'btn ghost small', type: 'button', onclick: () => { toast(moveInGroup(d.list, b.id, 1, () => true) ? 'Movida para depois' : 'Já é a última'); save('boards'); render(); } }, 'Depois →')));
@@ -4145,7 +4145,7 @@ function addBoardCard(b, type) {
   else if (type === 'link') boardLinkForm(b, null, base);
 }
 function boardImageForm(b, c, base) {
-  const photo = photoField({ imgId: c ? c.img : null, link: true, defaultMode: 'orig' });
+  const photo = photoField({ imgId: c ? c.img : null, link: true, defaultMode: 'orig', gif: true });
   formSheet({
     title: c ? 'Trocar imagem' : 'Nova imagem', values: {},
     top: [h('div', { class: 'field' }, photo.el)], fields: [],
