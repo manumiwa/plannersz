@@ -978,6 +978,8 @@ body.dark:not(.look-sma) .input::placeholder,body.dark:not(.look-sma) .textarea:
 .lb-time{font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums;min-width:34px;text-align:center}
 body.has-player{padding-bottom:150px}
 @media(min-width:900px){body.has-player{padding-bottom:84px}}
+.lib-row .handle{width:44px;height:44px}.lib-row{align-items:center}
+.lib-desc{margin-top:4px;font-size:12px;line-height:1.35;color:var(--muted);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;white-space:pre-line;overflow-wrap:anywhere}
 /* ===== visual "cinza e pastel" (inspirado no estilo do sleep my angel; só cores, formas e tipografia) =====
    Liga com body.look-sma. Sem essa classe vale o visual marrom e rosa original. */
 body.look-sma{
@@ -4371,7 +4373,7 @@ function libBar(show) {
     const seek = h('input', { type: 'range', class: 'lb-seek', min: 0, max: 1000, value: 0, 'aria-label': 'Posição do áudio' });
     seek.addEventListener('input', () => { const a = LIB.audio; if (a && a.duration) a.currentTime = a.duration * seek.value / 1000; });
     LIB.bar = h('div', { class: 'lib-bar', id: 'lib-bar', role: 'region', 'aria-label': 'Player', hidden: true },
-      h('div', { class: 'lb-info' }, h('div', { class: 'lb-cover', id: 'lb-cover' }), h('div', { class: 'lb-text' }, h('div', { class: 'lb-title', id: 'lb-title' }), h('div', { class: 'lb-artist', id: 'lb-artist' }))),
+      h('div', { class: 'lb-info' }, h('div', { class: 'lb-cover', id: 'lb-cover' }), h('div', { class: 'lb-text' }, h('div', { class: 'lb-title', id: 'lb-title' }), h('div', { class: 'lb-artist', id: 'lb-artist' }), h('div', { class: 'lb-artist', id: 'lb-desc' }))),
       h('div', { class: 'lb-ctrl' },
         mk('lb-shuf', 'Aleatório', '⇄', () => { LIB.shuffle = !LIB.shuffle; libBarSync(); }),
         mk('lb-prev', 'Anterior', '⏮', libPrev),
@@ -4387,7 +4389,7 @@ function libBar(show) {
 function libBarSync() {
   const a = LIB.audio, bar = LIB.bar; if (!bar || bar.hidden || !a) return;
   const t = LIB.cur; if (!t) return;
-  $('#lb-title').textContent = t.title || 'Áudio'; $('#lb-artist').textContent = t.artist || '';
+  $('#lb-title').textContent = t.title || 'Áudio'; $('#lb-artist').textContent = t.artist || ''; $('#lb-desc').textContent = t.desc || '';
   const cv = $('#lb-cover'); if (cv.dataset.t !== t.id) { cv.dataset.t = t.id; cv.replaceChildren(libCover(t)); }
   const pl = bar.querySelector('.lb-play'); pl.textContent = a.paused ? '▶' : '⏸';
   $('#lb-cur').textContent = libFmt(a.currentTime); $('#lb-dur').textContent = libFmt(a.duration);
@@ -4402,9 +4404,9 @@ function libBarSync() {
 function renderLibrary(root) {
   const d = D('library'); libFix(d);
   if (!window.__libHave) { window.__libHave = true; libHave(); setTimeout(libSyncUp, 1500); }
-  const sel = UI.libSel && d.playlists.find(p => p.id === UI.libSel) ? UI.libSel : 'all';
+  const sel = UI.libSel === 'tracks' || (UI.libSel && d.playlists.find(p => p.id === UI.libSel)) ? UI.libSel : 'all';
   UI.libSel = sel;
-  const pl = sel === 'all' ? null : d.playlists.find(p => p.id === sel);
+  const pl = (sel === 'all' || sel === 'tracks') ? null : d.playlists.find(p => p.id === sel);
   root.append(h('div', { class: 'lib-shell' },
     h('header', { class: 'lib-head' }, h('h1', { class: 'lib-title' }, 'Library'),
       h('div', { class: 'lib-actions' },
@@ -4412,7 +4414,7 @@ function renderLibrary(root) {
         h('button', { class: 'mood-btn', id: 'lib-add-pl', type: 'button', onclick: () => libPlForm(null) }, '＋ Playlist'),
         h('button', { class: 'mood-btn', id: 'lib-org', type: 'button', 'aria-pressed': UI.libOrg ? 'true' : 'false', onclick: () => { UI.libOrg = !UI.libOrg; render(); } }, UI.libOrg ? 'Concluir' : 'Organizar'))),
     h('div', { class: 'mood-chips lib-chips', role: 'group', 'aria-label': 'Playlists' },
-      [{ id: 'all', name: 'Tudo' }, ...d.playlists].map(p => h('button', { class: 'mood-chip' + (sel === p.id ? ' active' : ''), type: 'button', 'aria-pressed': sel === p.id ? 'true' : 'false', onclick: () => { UI.libSel = p.id; render(); } }, p.name)))));
+      [{ id: 'all', name: 'Tudo' }, { id: 'tracks', name: 'Áudios' }, ...d.playlists].map(p => h('button', { class: 'mood-chip' + (sel === p.id ? ' active' : ''), type: 'button', 'aria-pressed': sel === p.id ? 'true' : 'false', onclick: () => { UI.libSel = p.id; render(); } }, p.name)))));
   const shell = root.lastChild;
   if (pl) {
     const ids = pl.items.filter(id => libTrack(id));
@@ -4425,24 +4427,37 @@ function renderLibrary(root) {
     else shell.append(h('div', { class: 'lib-grid' }, ids.map((id, i) => libCard(libTrack(id), ids, pl, i))));
     return;
   }
-  if (d.playlists.length) {
-    shell.append(h('div', { class: 'mood-section-head', style: 'margin-top:18px' }, h('h2', null, 'Playlists'), h('span', null, String(d.playlists.length))),
-      h('div', { class: 'lib-grid' }, d.playlists.map((p, i) => libPlCard(d, p, i))));
+  if (sel === 'tracks') {
+    const all = d.tracks.slice();
+    shell.append(h('div', { class: 'lib-plbar' }, h('span', { class: 'lib-tag' }, 'ÁUDIOS'), h('strong', null, 'Todos os áudios'), h('span', { class: 'lib-count' }, bdPl(all.length, 'item', 'itens')),
+      h('div', { class: 'lib-plbar-act' }, all.length ? h('button', { class: 'mood-btn', type: 'button', onclick: () => libPlayList(all.map(t => t.id), all[0].id) }, 'Tocar tudo') : null,
+        h('button', { class: 'mood-icon-btn', type: 'button', 'aria-label': 'Voltar', onclick: () => { UI.libSel = 'all'; render(); } }, '×'))));
+    if (!all.length) shell.append(h('div', { class: 'mood-empty' }, h('span', { class: 'mood-empty-icon', 'aria-hidden': 'true' }, '♪'), h('strong', null, 'sua library tá vazia'),
+      h('p', null, 'Toque em “Importar áudio” e escolha arquivos (mp3, m4a…). Depois monte suas playlists.')));
+    else shell.append(h('div', { class: 'lib-grid' }, all.map((t, i) => libCard(t, all.map(x => x.id), null, i))));
+    return;
   }
-  const all = d.tracks.slice();
-  shell.append(h('div', { class: 'mood-section-head', style: 'margin-top:22px' }, h('h2', null, 'Todos os áudios'), h('span', null, String(all.length)),
-    all.length > 1 ? h('button', { class: 'mood-section-action', type: 'button', onclick: () => libPlayList(all.map(t => t.id), all[0].id) }, 'tocar tudo') : null));
-  if (!all.length) shell.append(h('div', { class: 'mood-empty' }, h('span', { class: 'mood-empty-icon', 'aria-hidden': 'true' }, '♪'), h('strong', null, 'sua library tá vazia'),
-    h('p', null, 'Envie arquivos de áudio (mp3, m4a…) ou guarde links do YouTube. Crie playlists e toque com a tela bloqueada.')));
-  else shell.append(h('div', { class: 'lib-grid' }, all.map((t, i) => libCard(t, all.map(x => x.id), null, i))));
+  shell.append(h('div', { class: 'lib-grid', style: 'margin-top:16px' },
+    libAllTile(d),
+    d.playlists.map((p, i) => libPlCard(d, p, i))));
+  if (!d.playlists.length) shell.append(h('div', { class: 'mood-empty' }, h('span', { class: 'mood-empty-icon', 'aria-hidden': 'true' }, '♪'), h('strong', null, 'nenhuma playlist ainda'),
+    h('p', null, 'Toque em “＋ Playlist” pra criar. Todos os seus áudios ficam em “Todos os áudios”.')));
+}
+function libAllTile(d) {
+  const first = d.tracks[0];
+  const go = () => { UI.libSel = 'tracks'; render(); };
+  const c = h('article', { class: 'lib-card lib-plcard', id: 'lib-all-tile', role: 'button', tabindex: '0', 'aria-label': 'Abrir todos os áudios', onclick: go, onkeydown: e => { if (e.key === 'Enter') go(); } },
+    h('div', { class: 'lib-cover' }, first ? libCover(first) : h('span', { class: 'lib-note', 'aria-hidden': 'true' }, '♪')),
+    h('div', { class: 'lib-name' }, 'Todos os áudios'), h('div', { class: 'lib-sub' }, bdPl(d.tracks.length, 'item', 'itens')));
+  return c;
 }
 function libPlCard(d, p, i) {
   const first = p.items.map(libTrack).filter(Boolean)[0];
   const cover = h('div', { class: 'lib-cover' }, p.cover ? imgEl(p.cover, null, '') : first ? libCover(first) : h('span', { class: 'lib-note', 'aria-hidden': 'true' }, '♪'));
-  const c = h('article', { class: 'lib-card lib-plcard', role: 'button', tabindex: '0', 'aria-label': 'Abrir playlist ' + p.name, onclick: e => { if (!e.target.closest('button')) { UI.libSel = p.id; render(); } }, onkeydown: e => { if (e.key === 'Enter' && e.target === c) { UI.libSel = p.id; render(); } } },
+  const c = h('article', { class: 'lib-card lib-plcard', 'data-dk': 'lplay', 'data-did': p.id, role: 'button', tabindex: '0', 'aria-label': 'Abrir playlist ' + p.name, onclick: e => { if (!e.target.closest('button')) { UI.libSel = p.id; render(); } }, onkeydown: e => { if (e.key === 'Enter' && e.target === c) { UI.libSel = p.id; render(); } } },
     cover, h('div', { class: 'lib-name' }, p.name), h('div', { class: 'lib-sub' }, bdPl(p.items.filter(libTrack).length, 'item', 'itens')),
     h('button', { class: 'lib-fab', type: 'button', 'aria-label': 'Opções da playlist ' + p.name, onclick: () => libPlForm(p) }, '⋯'),
-    UI.libOrg ? h('div', { class: 'lib-row' },
+    UI.libOrg ? h('div', { class: 'lib-row' }, dragHandle('lplay', p.id),
       h('button', { class: 'lib-mini', type: 'button', 'aria-label': 'Mover playlist ' + p.name + ' para antes', disabled: i === 0, onclick: () => { moveInGroup(d.playlists, p.id, -1, () => true); save('library'); render(); } }, '‹'),
       h('button', { class: 'lib-mini', type: 'button', 'aria-label': 'Mover playlist ' + p.name + ' para depois', disabled: i === d.playlists.length - 1, onclick: () => { moveInGroup(d.playlists, p.id, 1, () => true); save('library'); render(); } }, '›')) : null);
   return c;
@@ -4452,14 +4467,15 @@ function libCard(t, ids, pl, i) {
   const isCur = LIB.cur && LIB.cur.id === t.id;
   const play = () => { if (t.yt) libYtPlay(t); else libPlayList(ids, t.id); };
   const mv = (dir, lbl, ch) => h('button', { class: 'lib-mini', type: 'button', 'aria-label': lbl + ' ' + t.title, disabled: dir < 0 ? i === 0 : i === ids.length - 1, onclick: () => { const a = pl ? pl.items : null; if (!a) { const ts = D('library').tracks; const x = ts.findIndex(q => q.id === t.id), y = x + dir; [ts[x], ts[y]] = [ts[y], ts[x]]; save('library'); render(); return; } const x = a.indexOf(t.id), y = x + dir; [a[x], a[y]] = [a[y], a[x]]; save('library'); render(); } }, ch);
-  return h('article', { class: 'lib-card' + (isCur ? ' playing' : ''), 'data-tid': t.id, 'aria-label': t.title },
+  return h('article', { class: 'lib-card' + (isCur ? ' playing' : ''), 'data-tid': t.id, 'data-dk': pl ? 'ltrack:' + pl.id : 'ltrack', 'data-did': t.id, 'aria-label': t.title },
     h('div', { class: 'lib-cover' }, libCover(t),
       h('button', { class: 'lib-fab lib-edit', type: 'button', 'aria-label': 'Editar ' + t.title, onclick: () => libTrackForm(t) }, '✎'),
       h('button', { class: 'lib-fab lib-playbtn', type: 'button', 'aria-label': 'Tocar ' + t.title, onclick: play }, isCur && LIB.audio && !LIB.audio.paused ? '⏸' : '▶')),
     h('div', { class: 'lib-name' }, t.title || 'Sem título'),
     h('div', { class: 'lib-sub' }, h('span', { class: 'lib-dot' }), (t.artist || (t.yt ? 'YouTube' : 'áudio')) + (t.audio && !playable ? (Store.audioCol ? ' · na sua conta' : ' · em outro aparelho') : '')),
+    t.desc ? h('div', { class: 'lib-desc' }, t.desc) : null,
     h('div', { class: 'lib-row' },
-      UI.libOrg ? [mv(-1, 'Mover para antes:', '‹'), mv(1, 'Mover para depois:', '›'), !pl ? null : h('button', { class: 'lib-mini', type: 'button', 'aria-label': 'Tirar ' + t.title + ' da playlist', onclick: () => { pl.items = pl.items.filter(x => x !== t.id); save('library'); render(); } }, '−')] : null,
+      UI.libOrg ? [dragHandle(pl ? 'ltrack:' + pl.id : 'ltrack', t.id), mv(-1, 'Mover para antes:', '‹'), mv(1, 'Mover para depois:', '›'), !pl ? null : h('button', { class: 'lib-mini', type: 'button', 'aria-label': 'Tirar ' + t.title + ' da playlist', onclick: () => { pl.items = pl.items.filter(x => x !== t.id); save('library'); render(); } }, '−')] : null,
       UI.libOrg ? null : h('button', { class: 'lib-mini lib-addpl', type: 'button', 'aria-label': 'Adicionar ' + t.title + ' a uma playlist', onclick: () => libAddToPl(t) }, '＋')));
 }
 
@@ -4515,9 +4531,9 @@ function libYtPlay(t) {
 function libTrackForm(t) {
   const photo = photoField({ imgId: t.cover, shape: '', link: true, defaultMode: 'sq', gif: true });
   formSheet({
-    title: 'Editar áudio', values: { title: t.title, artist: t.artist || '' },
+    title: 'Editar áudio', values: { title: t.title, artist: t.artist || '', desc: t.desc || '' },
     top: [h('div', { class: 'field' }, h('label', { class: 'fld' }, 'Capa (imagem ou GIF, cole o link ou a imagem)'), photo.el)],
-    fields: [{ k: 'title', label: 'Título' }, { k: 'artist', label: 'Autor (opcional)' }],
+    fields: [{ k: 'title', label: 'Título' }, { k: 'artist', label: 'Autor (opcional)' }, { k: 'desc', label: 'Descrição (opcional)', type: 'textarea', ph: 'Anotações, passo a passo, o que lembrar…' }],
     extra: [
       s => h('button', { class: 'btn ghost', type: 'button', onclick: () => { s.close(); libAddToPl(t); } }, 'Playlists…'),
       ...(t.yt ? [s => h('button', { class: 'btn ghost', type: 'button', onclick: () => { s.close(); libYtForm(t); } }, 'Trocar link')] : []),
@@ -4529,7 +4545,7 @@ function libTrackForm(t) {
           d.tracks = d.tracks.filter(x => x.id !== t.id); d.playlists.forEach(p => { p.items = p.items.filter(x => x !== t.id); }); save('library'); s.close(); render();
         }
       } }, 'Excluir áudio')],
-    onSubmit: async v => { t.title = v.title || 'Sem título'; t.artist = v.artist; t.cover = await photo.commit(); save('library'); if (LIB.cur && LIB.cur.id === t.id) { libMeta(t); const cv = $('#lb-cover'); if (cv) cv.dataset.t = ''; libBarSync(); } render(); },
+    onSubmit: async v => { t.title = v.title || 'Sem título'; t.artist = v.artist; t.desc = (v.desc || '').trim(); t.cover = await photo.commit(); save('library'); if (LIB.cur && LIB.cur.id === t.id) { libMeta(t); const cv = $('#lb-cover'); if (cv) cv.dataset.t = ''; libBarSync(); } render(); },
   });
 }
 function libAddToPl(t) {
@@ -4577,6 +4593,17 @@ function libAttach(t) {
   });
   document.body.append(inp); toast('Esse áudio foi enviado em outro aparelho. Escolha o mesmo arquivo aqui.'); inp.click();
 }
+
+DROP.lplay = ({ id, over }) => { const d = D('library'); if (over.type === 'item') { reorder(d.playlists, id, over.id, over.after); save('library'); render(); } };
+DROP.ltrack = ({ id, over }, kind) => {
+  const d = D('library'), pid = kind.split(':')[1];
+  if (over.type !== 'item') return;
+  const arr = pid ? (d.playlists.find(p => p.id === pid) || {}).items : d.tracks;
+  if (!arr) return;
+  if (pid) { const i = arr.indexOf(id), j = arr.indexOf(over.id); if (i < 0 || j < 0) return; arr.splice(i, 1); arr.splice(arr.indexOf(over.id) + (over.after ? 1 : 0), 0, id); }
+  else reorder(arr, id, over.id, over.after);
+  save('library'); render();
+};
 
 /* ========= navegação e arranque ========= */
 const TABS = [['hoje', 'Hoje'], ['semana', 'Semana'], ['habitos', 'Hábitos'], ['financas', 'Finanças'], ['wishlist', 'Wishlist'], ['listas', 'Listas'], ['links', 'Links'], ['metas', 'Metas'], ['vision', 'Vision Board'], ['boards', 'Boards'], ['library', 'Library']];
